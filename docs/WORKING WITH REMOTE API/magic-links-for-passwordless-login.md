@@ -18,7 +18,7 @@ The Magic Links endpoint allows company managers and owners to log in to the Rem
 
 ## Create Magic Link
 
-The [create magic link](<>) endpoint allows you to create a new magic link for a company admin. Any company manager with a company-scoped access token can create a magic link using this endpoint.
+The [create magic link]() endpoint allows you to create a new magic link for a company admin. Any company manager with a company-scoped access token can create a magic link using this endpoint.
 
 > :information_source: Please note that one API call will generate a magic link for one admin only.
 
@@ -27,22 +27,22 @@ For a successful call, the following parameters need to be provided:
 1. `user_id`: This is a required parameter that takes the company manager’s user ID. This ID can be retrieved by calling the [List Company Managers](https://developer.remote.com/reference/get_index_company_manager) endpoint.
 2. `path`: This represents the URL path to which the user will be redirected after logging in. A few important points to note about this parameter:
 
-   - This is an optional parameter. If a value is not specified, `/dashboard/people/new/full_time` will be used by default.
-   - Maximum length of this string is 255 characters.
-   - The string must begin with a `/` and contain at least one path segment. For example `/dashboard`.
-   - The string value cannot end with a `/`.
-   - Path segments can only include alphanumeric characters, underscore `_`, and hyphen `-`.
-   - An optional query string can be included starting with a `?`.
-   - Query keys and values may include alphanumeric characters, underscore `_`, hyphen `-`, or percent-encoded values (e.g., `%20` for space).
-   - Multiple query key-value pairs can be separated using `&`.
-   - Query keys require at least one valid character. Values are optional, and the `=` sign may be omitted.
+   * This is an optional parameter. If a value is not specified, `/dashboard/people/new/full_time` will be used by default.
+   * Maximum length of this string is 255 characters.
+   * The string must begin with a `/` and contain at least one path segment. For example `/dashboard`.
+   * The string value cannot end with a `/`.
+   * Path segments can only include alphanumeric characters, underscore `_`, and hyphen `-`.
+   * An optional query string can be included starting with a `?`.
+   * Query keys and values may include alphanumeric characters, underscore `_`, hyphen `-`, or percent-encoded values (e.g., `%20` for space).
+   * Multiple query key-value pairs can be separated using `&`.
+   * Query keys require at least one valid character. Values are optional, and the `=` sign may be omitted.
 
    Taking these points into consideration, some valid values for the `path` parameter are:
 
-   - `/dashboard`
-   - `/dashboard/people/new/full_time/663e0b79-c893-45ff-a1b2-f6dcabc098b5`
-   - `/dashboard/people/hiring?filters%5B0%5D%5Bid%5D=exclude_linked_drafts&filters%5B0%5D%5Bvalue%5D=true`
-   - `/dashboard?key=value&foo=bar`
+   * `/dashboard`
+   * `/dashboard/people/new/full_time/663e0b79-c893-45ff-a1b2-f6dcabc098b5`
+   * `/dashboard/people/hiring?filters%5B0%5D%5Bid%5D=exclude_linked_drafts&filters%5B0%5D%5Bvalue%5D=true`
+   * `/dashboard?key=value&foo=bar`
 
 A valid API call looks like this:
 
@@ -67,12 +67,12 @@ This will return a magic link `url` that is the redirection link for that specif
 
 ### Magic links behavior
 
-- If only `user_id` is provided, the user will be redirected to `/dashboard/people/new/full_time/`.
-- If `path` is provided along with the `user_id`, then the user will be redirected to the specified path.
-- If the provided `user_id` does not have permission to access the `path`, the user will be redirected to the default `/dashboard/people/new/full_hire/` path.
-- If the company manager has 2 factor authentication (2FA) enabled, it will be enforced when logging in with magic link.
-- Magic links remain valid even if the user sets a password on Remote platform.
-- Magic links are not supported on mobile devices.
+* If only `user_id` is provided, the user will be redirected to `/dashboard/people/new/full_time/`.
+* If `path` is provided along with the `user_id`, then the user will be redirected to the specified path.
+* If the provided `user_id` does not have permission to access the `path`, the user will be redirected to the default `/dashboard/people/new/full_hire/` path.
+* If the company manager has 2 factor authentication (2FA) enabled, it will be enforced when logging in with magic link.
+* Magic links remain valid even if the user sets a password on Remote platform.
+* Magic links are not supported on mobile devices.
 
 ### Use case
 
