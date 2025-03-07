@@ -5,3 +5,4 @@
 - patch_update_expense
 - get_download_expense_receipt
 - get_download_by_id_expense_receipt
+- expensedeleted
