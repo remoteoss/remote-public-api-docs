@@ -2,3 +2,4 @@
 - post_create_company
 - get_show_company
 - patch_update_company-2
+- patch_update_company
