@@ -16,11 +16,11 @@ The Timesheet API provides a set of endpoints that allow you to manage and track
 
 Key features include:
 
-- **Listing Timesheets**: Retrieve all timesheets associated with your company.
-- **Show Timesheet**: Access detailed information about a specific timesheet by its ID.
-- **Time Tracking**: Breakdown shifts into various categories (e.g., regular hours, overtime, weekend, night hours).
-- **Special Time Types**: Automatically handle time-off and public holiday tracking.
-- **Approve or Decline Timesheet**: Manage timesheets by approving or sending them back for revisions.
+* **Listing Timesheets**: Retrieve all timesheets associated with your company.
+* **Show Timesheet**: Access detailed information about a specific timesheet by its ID.
+* **Time Tracking**: Breakdown shifts into various categories (e.g., regular hours, overtime, weekend, night hours).
+* **Special Time Types**: Automatically handle time-off and public holiday tracking.
+* **Approve or Decline Timesheet**: Manage timesheets by approving or sending them back for revisions.
 
 ## Prerequisites
 
@@ -95,29 +95,29 @@ The API provides an endpoint to retrieve a specific timesheet by its ID. Below i
 }
 ```
 
-- **approval_required**: A boolean indicating whether employer approval is required for this timesheet.
-- **break_hours**: An object containing hours and minutes, representing the total break hours in the timesheet.
-- **holiday_hours**: An object containing hours and minutes, representing the total holiday hours in the timesheet.
-- **night_hours**: An object containing hours and minutes, representing the total night hours in the timesheet.
-- **on_call_hours**: An object containing hours and minutes, representing the total on-call hours in the timesheet.
-- **overtime_hours**: An object containing hours and minutes, representing the total overtime hours in the timesheet.
-- **regular_hours**: An object containing hours and minutes, representing the total regular hours in the timesheet.
-- **weekend_hours**: An object containing hours and minutes, representing the total weekend hours in the timesheet.
-- **total_hours**: An object containing hours and minutes, representing the total number of hours recorded in the timesheet.
-- **country_code**: The country code associated with the timesheet.
-- **employment_id**: The employment ID associated with the timesheet.
-- **start_date**: The start date of the timesheet period.
-- **end_date**: The end date of the timesheet period.
-- **id**: The unique identifier for the timesheet.
-- **notes**: Additional notes attached to the timesheet. 
-- **status**: The current status of the timesheet. Possible values are: `open`, `submitted`, `approved`, `in_calibration`, or `processed`.
-  - `open`: The initial status when employees can edit time tracking and all `*_hours` fields associated with the timesheet. If a timesheet is never submitted for review, it will remain in the `open` state.
-  - `submitted`: Indicates that the employee has submitted the timesheet for review and the `approval_required` flag is set to true.
-  - `approved`: Indicates that the timesheet has been approved.
-  - `in_calibration`: This status means employees can edit time tracking but only if the timesheet was previously submitted and sent back for amendments. When the status changes to `in_calibration`, all automatic fields (`submitted_at`, `submitted_by`, `approved_at`, `approved_by`) are cleared and a new boolean flag `calibrated` is added which is set to true.
-  - `processed`: Indicates that the timesheet has been included in the payroll run and is considered paid. At this point, the timesheet will be locked and can no longer be edited.
-- **submitted_at**: The timestamp indicating when the timesheet was submitted.
-- **time_trackings**: The following section explains this field in detail.
+* **approval\_required**: A boolean indicating whether employer approval is required for this timesheet.
+* **break\_hours**: An object containing hours and minutes, representing the total break hours in the timesheet.
+* **holiday\_hours**: An object containing hours and minutes, representing the total holiday hours in the timesheet.
+* **night\_hours**: An object containing hours and minutes, representing the total night hours in the timesheet.
+* **on\_call\_hours**: An object containing hours and minutes, representing the total on-call hours in the timesheet.
+* **overtime\_hours**: An object containing hours and minutes, representing the total overtime hours in the timesheet.
+* **regular\_hours**: An object containing hours and minutes, representing the total regular hours in the timesheet.
+* **weekend\_hours**: An object containing hours and minutes, representing the total weekend hours in the timesheet.
+* **total\_hours**: An object containing hours and minutes, representing the total number of hours recorded in the timesheet.
+* **country\_code**: The country code associated with the timesheet.
+* **employment\_id**: The employment ID associated with the timesheet.
+* **start\_date**: The start date of the timesheet period.
+* **end\_date**: The end date of the timesheet period.
+* **id**: The unique identifier for the timesheet.
+* **notes**: Additional notes attached to the timesheet. 
+* **status**: The current status of the timesheet. Possible values are: `open`, `submitted`, `approved`, `in_calibration`, or `processed`.
+  * `open`: The initial status when employees can edit time tracking and all `*_hours` fields associated with the timesheet. If a timesheet is never submitted for review, it will remain in the `open` state.
+  * `submitted`: Indicates that the employee has submitted the timesheet for review and the `approval_required` flag is set to true.
+  * `approved`: Indicates that the timesheet has been approved.
+  * `in_calibration`: This status means employees can edit time tracking but only if the timesheet was previously submitted and sent back for amendments. When the status changes to `in_calibration`, all automatic fields (`submitted_at`, `submitted_by`, `approved_at`, `approved_by`) are cleared and a new boolean flag `calibrated` is added which is set to true.
+  * `processed`: Indicates that the timesheet has been included in the payroll run and is considered paid. At this point, the timesheet will be locked and can no longer be edited.
+* **submitted\_at**: The timestamp indicating when the timesheet was submitted.
+* **time\_trackings**: The following section explains this field in detail.
 
 ### TimeTracking
 
@@ -186,19 +186,19 @@ This object represents the first level of breakdown within a timesheet. It provi
 
 This object has the following fields:
 
-- **type**: Specifies the type of time tracking. Possible values are: `regular_hours`, `overtime`, `on_call`, `break`, `time_off`, `public_holiday`.
-- **timezone**: The timezone associated with the time tracking entry.
-- **notes**: Additional notes related to the time tracking entry.
-- **total_hours**: An object containing hours and minutes, representing the total recorded hours in the time tracking entry.
-- **weekend_hours**: An object containing hours and minutes, representing the total weekend hours in the time tracking entry.
-- **holiday_hours**: An object containing hours and minutes, representing the total holiday hours in the time tracking entry.
-- **night_hours**: An object containing hours and minutes, representing the total night hours in the time tracking entry.
-- **clock_in**: The date and time when the shift started (clock-in time).
-- **clock_out**: The date and time when the shift ended (clock-out time).
-- **has_holiday_hours**: A boolean indicating whether the time tracking entry includes holiday hours.
-- **has_night_hours**: A boolean indicating whether the time tracking entry includes night hours.
-- **has_weekend_hours**: A boolean indicating whether the time tracking entry includes weekend hours.
-- **time_breakdown**: An object providing a detailed breakdown of the time tracking entry. It categorizes time into day and night segments and further subdivides these into `holiday`, `regular`, and `weekend` hours.
+* **type**: Specifies the type of time tracking. Possible values are: `regular_hours`, `overtime`, `on_call`, `break`, `time_off`, `public_holiday`.
+* **timezone**: The timezone associated with the time tracking entry.
+* **notes**: Additional notes related to the time tracking entry.
+* **total\_hours**: An object containing hours and minutes, representing the total recorded hours in the time tracking entry.
+* **weekend\_hours**: An object containing hours and minutes, representing the total weekend hours in the time tracking entry.
+* **holiday\_hours**: An object containing hours and minutes, representing the total holiday hours in the time tracking entry.
+* **night\_hours**: An object containing hours and minutes, representing the total night hours in the time tracking entry.
+* **clock\_in**: The date and time when the shift started (clock-in time).
+* **clock\_out**: The date and time when the shift ended (clock-out time).
+* **has\_holiday\_hours**: A boolean indicating whether the time tracking entry includes holiday hours.
+* **has\_night\_hours**: A boolean indicating whether the time tracking entry includes night hours.
+* **has\_weekend\_hours**: A boolean indicating whether the time tracking entry includes weekend hours.
+* **time\_breakdown**: An object providing a detailed breakdown of the time tracking entry. It categorizes time into day and night segments and further subdivides these into `holiday`, `regular`, and `weekend` hours.
 
 > :information_source: Time tracking varies depending on the country. For example, the definition of what counts as a holiday, night shift, and weekend hours is different for every country and is automatically processed by Remote.
 
@@ -271,21 +271,21 @@ In this example, the `type` is set to `overtime`, and the `TimeTracking` entry i
 
 Looking deeper into the `time_breakdown`, the composition of these 16 hours is as follows:
 
-- 1 hour of overtime weekend night hours.
-- 4 hours of overtime night hours.
-- 11 hours of overtime regular hours.
+* 1 hour of overtime weekend night hours.
+* 4 hours of overtime night hours.
+* 11 hours of overtime regular hours.
 
 ### Special cases
 
 There are 2 special types of time tracking: 
 
-- **public_holiday**: Used when the time off that generated the time tracking entry corresponds to a holiday (either automatic or manually recorded).
-- **time_off**: Used for all other types of time-off requests, such as PTO, sick leave, etc.
+* **public\_holiday**: Used when the time off that generated the time tracking entry corresponds to a holiday (either automatic or manually recorded).
+* **time\_off**: Used for all other types of time-off requests, such as PTO, sick leave, etc.
 
 For these special types, it is possible for time tracking entries to overlap. For example, if there is a public holiday on December 25th and an employee works 2 hours of overtime on that day, the system will create:
 
-- One time tracking entry covering the entire day for the public holiday.
-- And another entry for the 2 hours overtime worked on the same day.
+* One time tracking entry covering the entire day for the public holiday.
+* And another entry for the 2 hours overtime worked on the same day.
 
 Special types cannot be manually tracked. They are automatically synced when being added, canceled, or declined.
 
@@ -317,8 +317,8 @@ This endpoint is used to approve a submitted timesheet. It sends a simple respon
 
 A timesheet is automatically approved if either of the following conditions are met:
 
-- The submitted week only includes _regular hours_ - meaning there was no overtime, no night shifts, no weekend hours worked, etc.
-- The `approval_required` flag is not set while submitting the request.
+* The submitted week only includes *regular hours* - meaning there was no overtime, no night shifts, no weekend hours worked, etc.
+* The `approval_required` flag is not set while submitting the request.
 
 Any timesheet that has been automatically approved will have the default user listed in the `approved_by` field.
 
@@ -341,7 +341,7 @@ Here is an example of the response:
 }
 ```
 
-- **sent_back**: A boolean indicating whether this timesheet was sent back by the reviewer.
-- **sent_back_reason**: A string providing the reason why the timesheet was sent back.
+* **sent\_back**: A boolean indicating whether this timesheet was sent back by the reviewer.
+* **sent\_back\_reason**: A string providing the reason why the timesheet was sent back.
 
 > :information_source: If the employer sends the timesheet back for amendments, its status changes to `in_calibration`, and the fields `sent_back` and `sent_back_by` will be flagged to indicate this action.
