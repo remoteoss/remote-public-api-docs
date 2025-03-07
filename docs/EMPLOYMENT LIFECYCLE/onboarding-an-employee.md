@@ -21,13 +21,13 @@ next:
 
 In this guide, you will learn how to:
 
-- Create an employment
+* Create an employment
 
-- Send employment data
+* Send employment data
 
-- Advance the employment through the onboarding process
+* Advance the employment through the onboarding process
 
-- Invite the new hire
+* Invite the new hire
 
 <br />
 
@@ -35,8 +35,8 @@ In this guide, you will learn how to:
 
 Before you get started, ensure that you:
 
-- Are familiar with how to create an employment. If you’re not familiar with how to create an employment, you can [follow this guide to create your first company and first employment](https://www.notion.so/How-to-create-your-first-company-and-employment-a21d8dc07ddd407cbbacb825f318b305?pvs=21).
-- [Have received company consent to act on their behalf](https://www.notion.so/a6bb98bb1d814f85a9b8a9686ef4ba6a?pvs=21). You will need a company-scoped access token to create and manage employments.
+* Are familiar with how to create an employment. If you’re not familiar with how to create an employment, you can [follow this guide to create your first company and first employment](https://www.notion.so/How-to-create-your-first-company-and-employment-a21d8dc07ddd407cbbacb825f318b305?pvs=21).
+* [Have received company consent to act on their behalf](https://www.notion.so/a6bb98bb1d814f85a9b8a9686ef4ba6a?pvs=21). You will need a company-scoped access token to create and manage employments.
 
 # Creating your employment
 
@@ -98,7 +98,7 @@ Head over to the [How JSON Schemas Work](https://www.notion.so/How-JSON-Schemas-
 
 ### Basic Information constraints
 
-**Understanding `provisional_start_date` validations**
+**Understanding`provisional_start_date` validations**
 
 Although JSON Schemas have validation rules for each field, the field `provisional_start_date` does not include all the validation rules because some are too complex to be described in a JSON schema. As such, some validations are only available through the API, when calling the [create employment endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Employments/operation/post_create_employment). The JSON Schema for this field looks similar to the following:
 
@@ -117,19 +117,19 @@ Although JSON Schemas have validation rules for each field, the field `provision
 
 Here’s an explanation for each of those validations:
 
-- Minimum Onboarding Time (MOT): For every supported country, there's a minimum amount of working days Remote needs to effectively onboard an employee before their start date. For example, if today is Sept 19 and the MOT is 3 days, then the selected date needs to be Sept 23 or after. This is included in the JSON Schema as above.
-- Weekends: In some countries, the start date cannot be on a weekend. Additionally, weekends are not the same worldwide. For example, [some countries consider Sunday a working day](https://en.wikipedia.org/wiki/Workweek_and_weekend). This is not included in the JSON Schema yet.
-- Holidays: In some countries, the start date cannot be on a national holiday. This is not included in the JSON Schema yet.
-- Arbitrary days: In some countries, certain days are not allowed. For example, the day before Christmas or New Year’s Eve. This is not included in the JSON Schema yet.
+* Minimum Onboarding Time (MOT): For every supported country, there's a minimum amount of working days Remote needs to effectively onboard an employee before their start date. For example, if today is Sept 19 and the MOT is 3 days, then the selected date needs to be Sept 23 or after. This is included in the JSON Schema as above.
+* Weekends: In some countries, the start date cannot be on a weekend. Additionally, weekends are not the same worldwide. For example, [some countries consider Sunday a working day](https://en.wikipedia.org/wiki/Workweek_and_weekend). This is not included in the JSON Schema yet.
+* Holidays: In some countries, the start date cannot be on a national holiday. This is not included in the JSON Schema yet.
+* Arbitrary days: In some countries, certain days are not allowed. For example, the day before Christmas or New Year’s Eve. This is not included in the JSON Schema yet.
 
 The Remote API validates all the rules above per country. If you send a POST or PATCH to `/employments` with a date that doesn’t comply with all the rules above, the API will return an error, explaining the reason behind it.
 
-- As a visual example, this is how the field looks like in the Remote Platform.  
-    ![Untitled](https://images.ctfassets.net/dlbjkw4rng8s/66Efob2EPm5ReD7E02Th4F/253f94ca83fddf77b8abfde92a0a27a4/image.png)  
-    ![Untitled](https://images.ctfassets.net/dlbjkw4rng8s/GfB0eVmGkej87BLs7tQUQ/615a314e57e628ab1e88b5685eeae44f/image.png)  
+* As a visual example, this is how the field looks like in the Remote Platform.\
+    ![Untitled](https://images.ctfassets.net/dlbjkw4rng8s/66Efob2EPm5ReD7E02Th4F/253f94ca83fddf77b8abfde92a0a27a4/image.png)\
+    ![Untitled](https://images.ctfassets.net/dlbjkw4rng8s/GfB0eVmGkej87BLs7tQUQ/615a314e57e628ab1e88b5685eeae44f/image.png)\
     **UI enhancements:** (coming soon to JSON Schemas). The following features are not included in the JSON Schema. We plan to include it until Q4 2023.
-  - The “Learn more” text in the description.
-  - The additional text “Good to Know”
+  * The “Learn more” text in the description.
+  * The additional text “Good to Know”
 
 <aside>
 ℹ️ Enhancements are in progress for `provisional_start_date` validations. Remote plans to add all the validations described above to the JSON Schema in Q4 2023.
@@ -144,11 +144,11 @@ With the JSON schema describing the basic information, you can submit the data u
 
 Start by sending a `POST` request to `https://gateway.remote-sandbox.com/v1/employments`. The employment you create will be assigned to the **company-scoped access token** of the company you would like to create this employment. Here’s how you can build the request:
 
-- Include the `Authorization` header with a valid company-scoped access token.
-- Include the `Content-Type: application/json` header to indicate the format of the submitted data.
-- Send the required fields encoded in JSON format. Ensure that the `country_code` you’re using is a supported country using the [list countries endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Countries/operation/get_supported_country).
+* Include the `Authorization` header with a valid company-scoped access token.
+* Include the `Content-Type: application/json` header to indicate the format of the submitted data.
+* Send the required fields encoded in JSON format. Ensure that the `country_code` you’re using is a supported country using the [list countries endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Countries/operation/get_supported_country).
 
-The basic information data should be sent through the **basic_information** object:
+The basic information data should be sent through the **basic\_information** object:
 
 ```bash
 $ curl --location \
@@ -186,12 +186,12 @@ $ curl --location \
 ****    }'
 ```
 
-The basic_information object also includes some dynamic fields depending on the country, such as `has_seniority_date`. That’s why using JSON Schemas will be crucial here, to ensure each country has its own dynamic required data.
+The basic\_information object also includes some dynamic fields depending on the country, such as `has_seniority_date`. That’s why using JSON Schemas will be crucial here, to ensure each country has its own dynamic required data.
 
-**Email tips:  
--** For the email parameter, in the Sandbox environment, we recommend setting an email address that is unique and can receive emails, so that you can verify that the employee receives the email as you’d expect**:**
+**Email tips:\
+-** For the email parameter, in the Sandbox environment, we recommend setting an email address that is unique and can receive emails, so that you can verify that the employee receives the email as you’d expec&#x74;**:**
 
-- If you’re using a GMail/GSuite or Outlook email address, you can append custom text to your email address with `+randomtext` to make it unique, but still go to the same inbox. For example, if your company email is `bob@example.com`, you could do `bob+1@example.com` to make it a unique email address, but still have all emails go to your inbox. This is a useful email testing strategy.
+* If you’re using a GMail/GSuite or Outlook email address, you can append custom text to your email address with `+randomtext` to make it unique, but still go to the same inbox. For example, if your company email is `bob@example.com`, you could do `bob+1@example.com` to make it a unique email address, but still have all emails go to your inbox. This is a useful email testing strategy.
 
 <aside>
 ℹ️ If your company-scoped access token has expired, follow the [Refresh Token Flow](https://www.notion.so/Refresh-Token-Flow-7ce74a665fcd4106b8943a0e1d6fd6cf?pvs=21) to obtain a new valid token. You will receive an `Unauthorized` response if it’s expired.
@@ -200,7 +200,7 @@ The basic_information object also includes some dynamic fields depending on the 
 
 ### Parsing the response
 
-- (Click to expand) Here’s an example response you will receive
+* (Click to expand) Here’s an example response you will receive
   ```json
   {
       "data": {
@@ -226,7 +226,7 @@ The basic_information object also includes some dynamic fields depending on the 
 
 The employment was created successfully. Most of the response you receive is equivalent to the data you provided, except for one: `employment_lifecycle_stage`. This field will be important for moving this employment through the different stages of employment. [You can read more about the individual stages here](https://www.notion.so/Employment-Lifecycle-Stages-b315e45ce122402488b715fd8ac91258?pvs=21). We will also make use of `employment_lifecycle_stage` throughout this guide.
 
-Now that we have an employment, we can get started with its onboarding. **Take note of the employment ID, `9fb23136-bb7c-488a-b5dc-37d3b7c9033b`, we’re going to need it later.**
+Now that we have an employment, we can get started with its onboarding. **Take note of the employment ID,`9fb23136-bb7c-488a-b5dc-37d3b7c9033b`, we’re going to need it later.**
 
 # Providing employment details
 
@@ -236,12 +236,12 @@ When you create an employment, its  `employment_lifecycle_stage` is `"employment
 
 You’ll need to provide the following details before the next stage to invite the employee:
 
-- `contract_details`
-- `pricing_plan_details`
+* `contract_details`
+* `pricing_plan_details`
 
 The API documentation gives you details on what’s needed for these two fields. For example, the `contract_details`:
 
-> _Contract information. As its fields vary depending on the country, you must query the Show form schema endpoint passing the country code and contract_details as path parameters._
+> *Contract information. As its fields vary depending on the country, you must query the Show form schema endpoint passing the country code and contract\_details as path parameters.*
 
 ## Fetching the necessary JSON schemas
 
@@ -265,15 +265,15 @@ With the `contract_details` and `pricing_plan_details` JSON Schemas handy, you�
 
 In order to update the employment, you will need to send a `PATCH` request to `/v1/employments/{id}`. Replace the `{id}`  with the ID you got for this employment during the employment creation step (for the employment created in this guide, it was `9fb23136-bb7c-488a-b5dc-37d3b7c9033b`):
 
-- Include the `Authorization` header with a valid company-scoped access token.
-- Include the `Content-Type: application/json` header to indicate the format of the submitted data.
-- Send the fields you’d like to update encoded in JSON format.
+* Include the `Authorization` header with a valid company-scoped access token.
+* Include the `Content-Type: application/json` header to indicate the format of the submitted data.
+* Send the fields you’d like to update encoded in JSON format.
 
 ### Request example
 
-Here’s an example of what details you may be setting for your employment. **Keep in mind that every country has a different fields and they change over time,** so yours might look different than the example here**:**
+Here’s an example of what details you may be setting for your employment. **Keep in mind that every country has a different fields and they change over time,** so yours might look different than the example her&#x65;**:**
 
-- Example
+* Example
   ```bash
   $ curl --location --request PATCH 'https://gateway.remote-sandbox.com//v1/employments/9fb23136-bb7c-488a-b5dc-37d3b7c9033b??actions=no_invite' \
        --header 'Authorization: Bearer eyJhbGci...' \
@@ -331,7 +331,7 @@ The email the employee receives may be slightly different than this one, but it 
 
 ### Validations
 
-When this endpoint is called, some data is invalidated to ensure the employment is still valid. For example, **the `provisional_start_date` is re-validated.** If it’s no longer valid, the endpoint will fail and you’ll need to update the invalid data using the [Update Employment endpoint](https://remote.com/resources/api/reference#operation/patch_update_employment%20(2)).
+When this endpoint is called, some data is invalidated to ensure the employment is still valid. For example, **the`provisional_start_date` is re-validated.** If it’s no longer valid, the endpoint will fail and you’ll need to update the invalid data using the [Update Employment endpoint](https://remote.com/resources/api/reference#operation/patch_update_employment%20\(2\)).
 
 ### Checking the employment status
 
