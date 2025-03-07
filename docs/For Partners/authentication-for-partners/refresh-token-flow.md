@@ -14,14 +14,14 @@ next:
 
 Requesting an `access_token` using the `refresh_token` is similar to other requests to the `/token` endpoint. This time, though, the `grant_type` is `refresh_token`, and the `refresh_token` is sent instead of the `code`.
 
-- Send a `POST` request to `https://gateway.remote.com/auth/oauth2/token`
-- Include the authorization header with basic authentication encoded with Base64:
-  - Encode in Base64 both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
-  - Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
-- Include the `Content-Type: application/x-www-form-urlencoded` header in the request
-- In the payload, you need to fill the grant type:
-  - `grant_type` filled with `refresh_token` — it's a constant value
-  - `refresh_token` filled with the refresh token \*\*previously stored in the client
+* Send a `POST` request to `https://gateway.remote.com/auth/oauth2/token`
+* Include the authorization header with basic authentication encoded with Base64:
+  * Encode in Base64 both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
+  * Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
+* Include the `Content-Type: application/x-www-form-urlencoded` header in the request
+* In the payload, you need to fill the grant type:
+  * `grant_type` filled with `refresh_token` — it's a constant value
+  * `refresh_token` filled with the refresh token \*\*previously stored in the client
 
 ## Request example
 
