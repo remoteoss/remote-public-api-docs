@@ -4,3 +4,4 @@
 - get_index_work_authorization_request
 - work_authorizationcancelled
 - work_authorizationdeclined_by_remote
+- work_authorizationdeclined_by_manager
