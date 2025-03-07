@@ -16,7 +16,7 @@ In this documentation, you will learn how JSON schemas work by following a real 
 
 You’ll also learn how to create a UI form using that JSON Schema with a JavaScript library called [json-schema-form](https://github.com/remoteoss/json-schema-form) that Remote created and uses internally on the Remote Platform.
 
-# Prerequisites
+# Prerequisites 
 
 Before you get started, ensure that you:
 
@@ -67,7 +67,8 @@ $ curl --location \
 
 > :warning: The response you receive may be 1000+ lines for any given schema. For convenience, we’ve included the full example here, **but you should always make a request to the[show form schema endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Countries/operation/get_show_form_country)  to obtain the latest schemas, as they’re dynamic and will change over time.**
 
-<details> <summary> Click to expand the entire response payload.</summary> 
+<details> 
+<summary> Click to expand the entire response payload.</summary> 
 
 ```json
 	{
@@ -1234,7 +1235,8 @@ $ curl --location \
 
 Since the response is quite long, let’s take a look at the `equity_compensation` property, which makes use of many of the JSON schema features. Here’s what it looks like:
 
-<details> <summary> Click to expand the `equity_compensation` property. </summary>
+<details>
+ <summary> Click to expand the `equity_compensation` property. </summary>
 
 ```json
 "equity_compensation": {
@@ -1562,7 +1564,8 @@ If you open the “Console” in the Codesandbox “Browser”, you can see the 
 
 Here’s what the Fields format looks like for the `equity_compensation` property we were looking at earlier. 
 
-<details> <summary> Click to expand. </summary>
+<details> 
+<summary> Click to expand. </summary>
 
 ```json
 {
