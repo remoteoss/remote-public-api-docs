@@ -16,9 +16,9 @@ next:
 
 In this guide, you will learn how:
 
-- To create offboardings
-- Confidential requests work
-- Handle paid time off accuracy
+* To create offboardings
+* Confidential requests work
+* Handle paid time off accuracy
 
 # Before you get started
 
@@ -26,7 +26,7 @@ Before you get started, ensure that you have already created an employment.
 
 # Offboarding requests
 
-An Offboarding Request is created when one of the parties wishes to end the employment contract. If initiated by the employer, it's called a _termination request_, while if initiated by the employee, it’s called a _resignation request_. 
+An Offboarding Request is created when one of the parties wishes to end the employment contract. If initiated by the employer, it's called a *termination request*, while if initiated by the employee, it’s called a *resignation request*. 
 
 The Remote API has the capability to create termination requests and show both termination and resignation requests. [Read more about the termination process at Remote.](https://support.remote.com/hc/en-us/articles/4411585179661-Termination-overview-)
 
@@ -34,9 +34,9 @@ The Remote API has the capability to create termination requests and show both t
 
 To create an offboarding, you need to send mandatory parameters as:
 
-- `type`
-- `employment_id`
-- termination details to indicate if the request is `confidential`, its`termination_reason`, the `proposed_termination_date`, and some information regarding the risks related to the termination in `risk_assessment_reasons`  and `will_challenge_termination`.
+* `type`
+* `employment_id`
+* termination details to indicate if the request is `confidential`, its`termination_reason`, the `proposed_termination_date`, and some information regarding the risks related to the termination in `risk_assessment_reasons`  and `will_challenge_termination`.
 
 Next, some parameters are presented in more detail.
 
