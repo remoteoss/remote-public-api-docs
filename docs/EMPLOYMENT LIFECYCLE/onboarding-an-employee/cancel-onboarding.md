@@ -81,5 +81,5 @@ The `GET /v1/employments/{employment_id}` endpoint now includes an additional fi
 
 Common error scenarios include:
 
-- **Invalid Employment ID**: If the provided employment ID does not exist.
-- **Eligibility Violation**: If the employment or contract status does not meet the [eligibility criteria](#eligibility-criteria).
+* **Invalid Employment ID**: If the provided employment ID does not exist.
+* **Eligibility Violation**: If the employment or contract status does not meet the [eligibility criteria](#eligibility-criteria).
