@@ -16,30 +16,30 @@ The Time Off API allows users to manage employee leave requests, including listi
 
 Before creating a time off request, you need to understand the available time off types. To check the types and their details, call the [List Time Off Types](ref:get_timeoff_types_timeoff) endpoint. The available time off types are:
 
-- **paid_time_off**: is the yearly paid vacation days granted to an employee.
-- **sick_leave**: is the leave granted when an employee is too sick to work. These leaves can be paid or unpaid, depending on the company policy.
-- **public_holiday**: is a nationally or regionally recognized day. These leaves are defined by the state or government.
-- **unpaid_leave**: is the type of time off where the employee is not compensated.
-- **extended_leave**: is an absence taken over a longer period of time, e.g. a few months.
-- **in_lieu_time**: is a leave granted to an employee instead of monetary compensation for work done outside of work days/hours, e.g. if an employee worked on a public holiday, they can use this type of time off to take some other day off.
-- **maternity_leave**: is the leave granted to a mother for the birth of her child.
-- **paternity_leave**: is the leave granted to a father for the birth of his child.
-- **parental_leave**: is the leave granted to parents to take care of their children.
-- **bereavement**: is the leave granted to an employee following the death of a close relative. These leaves can be paid or unpaid.
-- **military_leave**: is the leave granted to an employee to perform their military duty.
-- **other**: used for leave types that are not covered by any category mentioned above.
+* **paid\_time\_off**: is the yearly paid vacation days granted to an employee.
+* **sick\_leave**: is the leave granted when an employee is too sick to work. These leaves can be paid or unpaid, depending on the company policy.
+* **public\_holiday**: is a nationally or regionally recognized day. These leaves are defined by the state or government.
+* **unpaid\_leave**: is the type of time off where the employee is not compensated.
+* **extended\_leave**: is an absence taken over a longer period of time, e.g. a few months.
+* **in\_lieu\_time**: is a leave granted to an employee instead of monetary compensation for work done outside of work days/hours, e.g. if an employee worked on a public holiday, they can use this type of time off to take some other day off.
+* **maternity\_leave**: is the leave granted to a mother for the birth of her child.
+* **paternity\_leave**: is the leave granted to a father for the birth of his child.
+* **parental\_leave**: is the leave granted to parents to take care of their children.
+* **bereavement**: is the leave granted to an employee following the death of a close relative. These leaves can be paid or unpaid.
+* **military\_leave**: is the leave granted to an employee to perform their military duty.
+* **other**: used for leave types that are not covered by any category mentioned above.
 
 ## Create Time Off Request
 
 You can create a new time off request using the [Create Time Off](ref:post_create_timeoff) endpoint. This API currently supports the creation of `approved` requests only. To successfully create a new request, following parameters need to be provided:
 
-- `employment_id`: Unique ID of the employee that's requesting time off.
-- `start_date`: The first day of leave.
-- `end_date`: The last day of leave.
+* `employment_id`: Unique ID of the employee that's requesting time off.
+* `start_date`: The first day of leave.
+* `end_date`: The last day of leave.
   > :information_source: In case of a single day leave, the `start_date` and `end_date` will be the same.
-- `timeoff_days`: It is an array of objects that defines the exact hours of the time off days. It takes,
-  - `day` field which is a UTC date in ISO 8601 format. Represents the day of leave.
-  - `hours` is an integer representing the number of hours taken off on that day. Explicitly mentioning the number of hours not worked on a specific day is mandatory. The hours should be between 0 and 8. For weekends or non-work days, hours should be set to 0.  
+* `timeoff_days`: It is an array of objects that defines the exact hours of the time off days. It takes,
+  * `day` field which is a UTC date in ISO 8601 format. Represents the day of leave.
+  * `hours` is an integer representing the number of hours taken off on that day. Explicitly mentioning the number of hours not worked on a specific day is mandatory. The hours should be between 0 and 8. For weekends or non-work days, hours should be set to 0.\
     This array must contain one entry per day, even when creating time off for a single day. For example, if the time off is requested for 7 Dec, 2025, the structure of this request will be:
   ```json
   [
@@ -57,26 +57,26 @@ You can create a new time off request using the [Create Time Off](ref:post_creat
   ]  
   ```
   This field helps in determining the exact number of hours taken off from work so that the payroll can be adjusted accordingly.
-- `timeoff_type`: Defines the type of leave the employee is requesting. This will be a string value from any of the [above mentioned](#list-time-off-types) list.
-- `timezone`: Defines the timezone of the dates that are mentioned in the request.
-- `status`: Shows the current status of the time off request. A time off request can have any of the following statuses:
-  - `requested`: Initial state of a request that's waiting for employer approval.
-  - `approved`: The time off request has been approved by the employer.
+* `timeoff_type`: Defines the type of leave the employee is requesting. This will be a string value from any of the [above mentioned](#list-time-off-types) list.
+* `timezone`: Defines the timezone of the dates that are mentioned in the request.
+* `status`: Shows the current status of the time off request. A time off request can have any of the following statuses:
+  * `requested`: Initial state of a request that's waiting for employer approval.
+  * `approved`: The time off request has been approved by the employer.
     > :information_source: Public holidays are always created with an `approved` status.
-  - `taken`: The approved request has been used by the employee. An approved request is automatically marked as `taken` when the time off date has passed.
-  - `declined`: The request was declined by the employer.
-  - `cancel_requested`: The employee has requested cancellation of a previously approved request.
-  - `canceled`: The request has been canceled.
-- `approved_at`: Timestamp at which the request was accepted.
-- `approver_id`: Unique ID of the user who accepts the request. This ID matches the ID of a user on Remote platform that has the required permissions to approve/decline the time off requests. You can use the [List Company Managers](ref:get_index_company_manager) to fetch a list of these users.
-- `notes`: Additional notes can be added to the request using this field.
+  * `taken`: The approved request has been used by the employee. An approved request is automatically marked as `taken` when the time off date has passed.
+  * `declined`: The request was declined by the employer.
+  * `cancel_requested`: The employee has requested cancellation of a previously approved request.
+  * `canceled`: The request has been canceled.
+* `approved_at`: Timestamp at which the request was accepted.
+* `approver_id`: Unique ID of the user who accepts the request. This ID matches the ID of a user on Remote platform that has the required permissions to approve/decline the time off requests. You can use the [List Company Managers](ref:get_index_company_manager) to fetch a list of these users.
+* `notes`: Additional notes can be added to the request using this field.
 
 ### Attaching Reference Document
 
 The Remote API allows attaching reference documents while creating a time off request as well. The `document` field of this endpoint requires two fields:
 
-- `content`: contains the file's binary encoded using the Base64 algorithm.
-- `name`: represents the filename of the binary file, not the full file path.
+* `content`: contains the file's binary encoded using the Base64 algorithm.
+* `name`: represents the filename of the binary file, not the full file path.
 
 This feature is useful if you want to attach useful documents that solidify your time off request. For example, attaching a doctor's prescription advising complete rest or a death certificate in case of a bereavement leave.
 
@@ -129,7 +129,7 @@ If an `accepted` request needs an update, it can be changed using the [Update Ti
 
 This event is triggered whenever a change is made to an `approved` request using the update time off endpoint. This webhook is sensitive to every change made to a request at any stage.
 
-### timeoff.date_changed webhook
+### timeoff.date\_changed webhook
 
 This event is triggered whenever an employee changes the requested dates of the time off request.
 
