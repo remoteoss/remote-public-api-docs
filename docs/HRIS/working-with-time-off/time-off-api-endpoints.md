@@ -117,22 +117,22 @@ curl --location --request POST \
 
 The important fields in this response are:
 
-- `start_date`: the first day of leave.
-- `end_date`: the last day of leave.
-- `employment_id`: ID of the employee that's requesting time off.
-- [`timeoff_days`](https://developer.remote.com/docs/working-with-time-off-copy#timeoff_days): defines the exact days and hours for the time off request.
-- `timeoff-type`: defines the type of leave (refer to the [section above](https://developer.remote.com/docs/time-off-api-endpoints#check-time-off-request-type) for details).
-- `timezone`: defines the timezone of the dates mentioned in the request.
-- `status`: the current status of this time off request.
-- [`approver_id`](https://developer.remote.com/docs/working-with-time-off-copy#approver_id): ID of the employer who accepts the request.
-- `approved_at`: timestamp at which the request was accepted.
+* `start_date`: the first day of leave.
+* `end_date`: the last day of leave.
+* `employment_id`: ID of the employee that's requesting time off.
+* [`timeoff_days`](https://developer.remote.com/docs/working-with-time-off-copy#timeoff_days): defines the exact days and hours for the time off request.
+* `timeoff-type`: defines the type of leave (refer to the [section above](https://developer.remote.com/docs/time-off-api-endpoints#check-time-off-request-type) for details).
+* `timezone`: defines the timezone of the dates mentioned in the request.
+* `status`: the current status of this time off request.
+* [`approver_id`](https://developer.remote.com/docs/working-with-time-off-copy#approver_id): ID of the employer who accepts the request.
+* `approved_at`: timestamp at which the request was accepted.
 
 ### Attaching Reference Document
 
 The Remote API allows attaching reference document with the create time off request. The `document` field requires two nested fields: 
 
-- `content`: contains the file's binary encoded using the Base64 algorithm.
-- `name`: represents the filename, which contains the base name, not the full file path.
+* `content`: contains the file's binary encoded using the Base64 algorithm.
+* `name`: represents the filename, which contains the base name, not the full file path.
 
 This is useful if you want to attach, let's say, a doctor's prescription telling you to take a rest along with your sick leave request. In this case, attaching additional documents will help get your request accepted easily.
 
