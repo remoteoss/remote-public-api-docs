@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-This guide walks through how to list, create, update, and cancel time off requests using the Remote API. Each time off must belong to a _type_, and all available types are listed in the “Time off types” section below. Additionally, a time off has a _status_ attribute that can assume one out of the six statuses listed in the “Time off status” section.
+This guide walks through how to list, create, update, and cancel time off requests using the Remote API. Each time off must belong to a *type*, and all available types are listed in the “Time off types” section below. Additionally, a time off has a *status* attribute that can assume one out of the six statuses listed in the “Time off status” section.
 
 ## Definitions
 
@@ -31,12 +31,12 @@ curl --location --request GET \
 
 Here is the list of available time off statuses:
 
-- `approved`: The employee time off request was accepted by the employer.
-- `taken`: An approved request has been used.
-- `declined`: The employee time off request was declined by the employer.
-- `requested`: The initial state of a time-off request. This means the request is waiting for employer approval.
-- `cancel requested`: The employee asked the employer to cancel a past time off.
-- `canceled`: Means that the request was canceled.
+* `approved`: The employee time off request was accepted by the employer.
+* `taken`: An approved request has been used.
+* `declined`: The employee time off request was declined by the employer.
+* `requested`: The initial state of a time-off request. This means the request is waiting for employer approval.
+* `cancel requested`: The employee asked the employer to cancel a past time off.
+* `canceled`: Means that the request was canceled.
 
 ### The `approver_id` field
 
@@ -62,7 +62,7 @@ Regardless of that, the `timeoff_days` array must contain one entry per day, eve
 ]
 ```
 
-The number of hours must be an integer between 0 and 8, meaning the number of hours _not worked_ on the referred day.
+The number of hours must be an integer between 0 and 8, meaning the number of hours *not worked* on the referred day.
 
 If the leave period has weekends or other non-workable days, the number of hours must be 0. For example, a leave from Nov 3 to Nov 7 of 2022, would require the following structure:
 
@@ -213,29 +213,15 @@ curl --location --request PATCH \
 
 Below, you can see some flowcharts regarding webhook events that are triggered in the Time Off lifecycle and in the API flow:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/96a8dd2-image_3.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/96a8dd2-image_3.png" />
 
 ### Automatic Holidays
 
 Automatic holidays are national holidays recognized by Remote that are booked automatically for all employees of the country. Here’s the list of the webhook events that can be triggered by this feature:
 
-- `timeoff.approved`: Since automatic holidays are always created with an `approved` status, the webhook event is triggered at this moment.
-- `timeoff.canceled`: Triggered whenever an automatic holiday is removed.
-- `timeoff.date_changed`: Whenever a date is recognized by Remote as a national holiday, it is automatically booked for all employees of that country. This can cause a conflict, as an employee could have previously scheduled PTO that includes this date, and now they are entitled to have it as a holiday instead of a PTO. In this case, the conflict is automatically resolved by having the time off hours of that date changed to take the holiday into consideration, which then triggers the `timeoff.date_changed` event.
+* `timeoff.approved`: Since automatic holidays are always created with an `approved` status, the webhook event is triggered at this moment.
+* `timeoff.canceled`: Triggered whenever an automatic holiday is removed.
+* `timeoff.date_changed`: Whenever a date is recognized by Remote as a national holiday, it is automatically booked for all employees of that country. This can cause a conflict, as an employee could have previously scheduled PTO that includes this date, and now they are entitled to have it as a holiday instead of a PTO. In this case, the conflict is automatically resolved by having the time off hours of that date changed to take the holiday into consideration, which then triggers the `timeoff.date_changed` event.
 
 <aside>
 ℹ️ Depending on the country, not all public holidays are celebrated, or *observed*, on the official date of the holiday. When this happens, it’s called an **observed holiday** – which ensures that employees will be able to enjoy a day off of work, despite the actual holiday landing on a weekend day. In this case, the automatic holiday feature considers the date that the time off actually takes place when creating it.
