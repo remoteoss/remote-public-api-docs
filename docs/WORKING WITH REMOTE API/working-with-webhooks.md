@@ -16,8 +16,8 @@ next:
 
 In this guide, you will learn how to:
 
-- Register and delete a webhook
-- Test webhooks in the sandbox environment
+* Register and delete a webhook
+* Test webhooks in the sandbox environment
 
 ## Before you get started
 
@@ -95,7 +95,7 @@ When developing your integration, you’ll usually be working with a locally run
 <aside>
 🛑 **We only recommend using *ngrok* when testing in the Sandbox environment.** **Do not use the free version of *ngrok* in production**, as ngrok assigns URLs randomly.
 
-If you forget to delete a registered webhook callback after shutting down the _ngrok_ service, your randomly-assigned _ngrok_ URL may get assigned to another free _ngrok_ user, in which case your webhook data would get sent there.
+If you forget to delete a registered webhook callback after shutting down the *ngrok* service, your randomly-assigned *ngrok* URL may get assigned to another free *ngrok* user, in which case your webhook data would get sent there.
 
 </aside>
 
