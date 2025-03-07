@@ -3,3 +3,4 @@
 - patch_update_timeoff
 - get_index_timeoff
 - post_create_timeoff
+- get_timeoff_types_timeoff
