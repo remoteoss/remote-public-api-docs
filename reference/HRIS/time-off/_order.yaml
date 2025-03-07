@@ -8,3 +8,4 @@
 - get_index_timeoff
 - post_create_timeoff
 - timeoffdate_changed
+- timeoffcanceled
