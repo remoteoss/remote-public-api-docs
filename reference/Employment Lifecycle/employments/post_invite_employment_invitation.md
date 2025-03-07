@@ -1,6 +1,6 @@
 ---
 title: Invite employment
-excerpt: >-
+excerpt: >
   Invite an employment to start the self-enrollment.
 
 

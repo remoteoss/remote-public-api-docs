@@ -1,6 +1,6 @@
 ---
 title: Create Incentive
-excerpt: >-
+excerpt: >
   Creates an Incentive.
 
 

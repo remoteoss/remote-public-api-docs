@@ -1,6 +1,6 @@
 ---
 title: Update Incentive
-excerpt: >-
+excerpt: >
   Updates an Incentive.
 
 

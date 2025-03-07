@@ -1,6 +1,7 @@
 ---
 title: List Company Departments
-excerpt: Lists all departments for the authorized company specified in the request.
+excerpt: |
+  Lists all departments for the authorized company specified in the request.
 api:
   file: remote-api.json
   operationId: get_index_company_department

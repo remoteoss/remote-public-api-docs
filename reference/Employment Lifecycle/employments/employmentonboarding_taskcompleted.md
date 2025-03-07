@@ -1,6 +1,6 @@
 ---
 title: employment.onboarding_task.completed
-excerpt: |-
+excerpt: |
   This event is triggered everytime an employment onboarding task
   (Personal profile, Administrative details, Emergency contact,
   Supporting documentation, etc) is completed by an employee during

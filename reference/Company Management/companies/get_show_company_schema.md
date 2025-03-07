@@ -1,6 +1,6 @@
 ---
 title: Show form schema
-excerpt: |-
+excerpt: |
   Returns the json schema of the requested company form.
   Currently only supports the `address_details` form.
 api:

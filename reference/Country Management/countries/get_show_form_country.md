@@ -1,6 +1,6 @@
 ---
 title: Show form schema
-excerpt: >-
+excerpt: >+
   Returns the json schema of a supported form. Possible form names are:
 
   ```
@@ -39,6 +39,7 @@ excerpt: >-
   certain
 
   properties of companies and their current employments.
+
 api:
   file: remote-api.json
   operationId: get_show_form_country

@@ -1,6 +1,6 @@
 ---
 title: Download payslip in the PDF format
-excerpt: >-
+excerpt: >
   Given a Payslip ID, downloads a payslip.
 
   It is important to note that each country has a different payslip format and

@@ -1,6 +1,6 @@
 ---
 title: Create employment
-excerpt: >-
+excerpt: >
   Creates an employment without provisional_start_date validation.
 
 

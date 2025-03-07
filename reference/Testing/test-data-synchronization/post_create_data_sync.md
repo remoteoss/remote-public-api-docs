@@ -1,6 +1,6 @@
 ---
 title: Create test data sync job
-excerpt: >-
+excerpt: >
   Create Test Data Synchronization job that will sync test data to the database
   from production
 

@@ -1,6 +1,6 @@
 ---
 title: Update employment
-excerpt: >-
+excerpt: >
   Updates an employment. Use this endpoint to modify employment states for
   testing
 

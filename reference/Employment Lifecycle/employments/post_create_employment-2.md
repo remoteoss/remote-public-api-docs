@@ -1,6 +1,6 @@
 ---
 title: Create employment
-excerpt: >-
+excerpt: >+
   Creates an employment. We support creating employees and contractors.
 
 
@@ -40,6 +40,7 @@ excerpt: >-
 
   the [json-schema-form](https://remote.com/resources/api/how-json-schemas-work)
   tool.
+
 api:
   file: remote-api.json
   operationId: post_create_employment (2)

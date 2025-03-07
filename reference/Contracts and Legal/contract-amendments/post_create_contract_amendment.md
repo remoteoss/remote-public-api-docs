@@ -1,6 +1,6 @@
 ---
 title: Create Contract Amendment
-excerpt: >-
+excerpt: >+
   Creates a Contract Amendment request.
 
 
@@ -40,6 +40,7 @@ excerpt: >-
 
   the [json-schema-form](https://remote.com/resources/api/how-json-schemas-work)
   tool.
+
 api:
   file: remote-api.json
   operationId: post_create_contract_amendment

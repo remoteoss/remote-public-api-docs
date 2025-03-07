@@ -1,6 +1,6 @@
 ---
 title: offboarding.done
-excerpt: >-
+excerpt: >
   This event is triggered when an offboarding request is done.
 
 

@@ -1,6 +1,6 @@
 ---
 title: List employments
-excerpt: >-
+excerpt: >+
   Lists all employments, except for the deleted ones.
 
 
@@ -40,6 +40,7 @@ excerpt: >-
 
   the [json-schema-form](https://remote.com/resources/api/how-json-schemas-work)
   tool.
+
 api:
   file: remote-api.json
   operationId: get_index_employment

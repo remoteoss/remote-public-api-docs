@@ -1,6 +1,6 @@
 ---
 title: Automatable Contract Amendment
-excerpt: >-
+excerpt: >+
   Check if a contract amendment request is automatable.
 
   If the contract amendment request is automatable, then after submission, it
@@ -45,6 +45,7 @@ excerpt: >-
 
   the [json-schema-form](https://remote.com/resources/api/how-json-schemas-work)
   tool.
+
 api:
   file: remote-api.json
   operationId: post_automatable_contract_amendment

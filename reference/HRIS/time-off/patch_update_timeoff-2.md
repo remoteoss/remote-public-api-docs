@@ -1,6 +1,6 @@
 ---
 title: Update Time Off
-excerpt: >-
+excerpt: >
   Updates a Time Off record.
 
   Warning: Updating the status of a time off through this endpoint is deprecated

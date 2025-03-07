@@ -1,6 +1,6 @@
 ---
 title: Create Recurring Incentive
-excerpt: >-
+excerpt: >
   Create a Recurring Incentive, that is, a monthly paid incentive.
 
 

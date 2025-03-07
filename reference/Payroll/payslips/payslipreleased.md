@@ -1,6 +1,7 @@
 ---
 title: payslip.released
-excerpt: This event is triggered when a payslip is ready and available for an employee.
+excerpt: |
+  This event is triggered when a payslip is ready and available for an employee.
 api:
   file: remote-api.json
   operationId: payslip.released

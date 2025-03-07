@@ -1,7 +1,7 @@
 ---
 title: Create a company
-excerpt: |-
-  Creates a new company.
+excerpt: |2
+    Creates a new company.
 
     ### Creating a company with only the required request body parameters
     When you call this endpoint and omit all the optional parameters in the request body,

@@ -1,6 +1,6 @@
 ---
 title: Get token identity
-excerpt: >-
+excerpt: >
   Shows information about the entities that can be controlled by the current
   auth token.
 api:

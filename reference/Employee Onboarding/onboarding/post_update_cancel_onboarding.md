@@ -1,6 +1,6 @@
 ---
 title: Cancel onboarding
-excerpt: >-
+excerpt: >
   Cancel onboarding.
 
 

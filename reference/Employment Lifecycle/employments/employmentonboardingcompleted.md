@@ -1,6 +1,6 @@
 ---
 title: employment.onboarding.completed
-excerpt: >-
+excerpt: >
   This event is triggered when an employment onboarding is completed and the
 
   employment is set to `active`.

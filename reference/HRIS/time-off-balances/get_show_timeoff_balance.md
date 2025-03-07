@@ -1,6 +1,6 @@
 ---
 title: Show Time Off Balance
-excerpt: >-
+excerpt: >
   Shows the time off balance for the given employment_id.
 
 

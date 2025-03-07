@@ -1,6 +1,6 @@
 ---
 title: Show employment
-excerpt: >-
+excerpt: >+
   Shows all the information of an employment.
 
 
@@ -40,6 +40,7 @@ excerpt: >-
 
   the [json-schema-form](https://remote.com/resources/api/how-json-schemas-work)
   tool.
+
 api:
   file: remote-api.json
   operationId: get_show_employment

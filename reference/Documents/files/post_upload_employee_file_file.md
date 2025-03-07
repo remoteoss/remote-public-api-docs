@@ -1,6 +1,6 @@
 ---
 title: Upload file
-excerpt: |-
+excerpt: |
   Uploads a file associated with a specified employment.
 
   Please contact api-support@remote.com to request access to this endpoint.

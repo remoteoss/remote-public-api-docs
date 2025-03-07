@@ -1,6 +1,6 @@
 ---
 title: Get Employment Profile
-excerpt: >-
+excerpt: >
   Gets necessary information to perform the identity verification of an
   employee.
 api:

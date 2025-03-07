@@ -1,6 +1,6 @@
 ---
 title: Delete an Incentive
-excerpt: |-
+excerpt: |
   Delete an incentive.
 
   `one_time` incentives that have the following status **CANNOT** be deleted:

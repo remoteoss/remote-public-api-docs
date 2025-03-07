@@ -1,6 +1,6 @@
 ---
 title: Create Contractor Invoice Schedules
-excerpt: >-
+excerpt: >
   Creates many invoice schedules records.
 
   It's supposed to return two lists: one containing created records, and another

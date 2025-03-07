@@ -1,6 +1,6 @@
 ---
 title: Show Billing Document
-excerpt: |-
+excerpt: |
   Shows a billing document details.
 
   Please contact api-support@remote.com to request access to this endpoint.

@@ -1,6 +1,6 @@
 ---
 title: Show benefit renewal request schema
-excerpt: >-
+excerpt: >
   Returns the json schema of the `benefit_renewal_request` form for a specific
   request.
 

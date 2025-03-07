@@ -1,6 +1,6 @@
 ---
 title: List Company Managers
-excerpt: >-
+excerpt: >
   List all company managers of an integration. If filtered by the company_id
   param,
 

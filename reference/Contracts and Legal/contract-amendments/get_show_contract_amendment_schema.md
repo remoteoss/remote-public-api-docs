@@ -1,6 +1,6 @@
 ---
 title: Show form schema
-excerpt: >-
+excerpt: >
   Returns the json schema of the `contract_amendment` form for a specific
   employment.
 

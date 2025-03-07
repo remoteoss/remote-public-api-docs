@@ -1,6 +1,6 @@
 ---
 title: Update a company
-excerpt: >-
+excerpt: >
   Given an ID and a request object with new information, updates a company.
 
 

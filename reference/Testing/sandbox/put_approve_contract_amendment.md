@@ -1,6 +1,6 @@
 ---
 title: Approve Contract Amendment
-excerpt: >-
+excerpt: >
   Approves a contract amendment request without the intervention of a Remote
   admin.
 

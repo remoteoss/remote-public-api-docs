@@ -1,6 +1,6 @@
 ---
 title: Cancel Contract Amendment
-excerpt: >-
+excerpt: >
   Use this endpoint to cancel an existing contract amendment request.
 
 

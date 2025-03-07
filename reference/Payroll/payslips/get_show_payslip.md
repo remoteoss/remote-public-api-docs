@@ -1,6 +1,6 @@
 ---
 title: Show payslip
-excerpt: |-
+excerpt: |
   Given an ID, shows a payslip.
 
   Please contact api-support@remote.com to request access to this endpoint.

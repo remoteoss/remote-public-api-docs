@@ -1,6 +1,6 @@
 ---
 title: Creates a Benefit Renewal Request
-excerpt: >-
+excerpt: >
   Creates a Benefit Renewal Request for a specific Benefit Group.
 
   This endpoint is only available in Sandbox, otherwise it will respond with a

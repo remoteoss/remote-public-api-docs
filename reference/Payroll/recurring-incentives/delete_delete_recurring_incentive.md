@@ -1,6 +1,6 @@
 ---
 title: Delete a Recurring Incentive
-excerpt: |-
+excerpt: |
   Delete a Recurring Incentive, that is, a monthly paid incentive.
 
   Internally, Remote schedules upcoming incentives. As such, when you attempt to

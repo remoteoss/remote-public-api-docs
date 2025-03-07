@@ -1,6 +1,6 @@
 ---
 title: List payslips
-excerpt: >-
+excerpt: >
   Lists all payslips belonging to a company. Can also filter for a single
   employment belonging
 
