@@ -33,12 +33,12 @@ When called, this endpoint returns this supported time off types: `paid_time_off
 
 A Time Off request can have one of the following statuses:
 
-- `requested`: Initial state of a request that's waiting for employer approval.
-- `approved`: The request has been approved by the employer.
-- `taken`: The approved request has been used by the employee. An approved request is automatically marked as `taken` when the time off date has passed.
-- `declined`: The request was declined by the employer.
-- `cancel requested`: Employee has requested cancellation of a previously approved request.
-- `canceled`: The request has been canceled.
+* `requested`: Initial state of a request that's waiting for employer approval.
+* `approved`: The request has been approved by the employer.
+* `taken`: The approved request has been used by the employee. An approved request is automatically marked as `taken` when the time off date has passed.
+* `declined`: The request was declined by the employer.
+* `cancel requested`: Employee has requested cancellation of a previously approved request.
+* `canceled`: The request has been canceled.
 
 ## Important Fields
 
@@ -60,8 +60,8 @@ The `start_date` and `end_date` define the duration of the leave. If the leave i
 
 Explicitly mentioning `hours` for these requests is a must. This number reflects the number of hours not worked on the specified day.
 
-- Hours should be between 0 and 8
-- For weekends or non-work days, hours should be set to 0
+* Hours should be between 0 and 8
+* For weekends or non-work days, hours should be set to 0
 
 An example of a multi-day request:
 
@@ -81,21 +81,7 @@ An example of a multi-day request:
 
 The Time Off endpoint supports a few webhooks, the overview of which is explained in this lifecycle diagram.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/0e914b36cd75b7b06a8951fbfb9d2dc5fe060879f3213858a346aded4aec4afe-96a8dd2-image_3.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/0e914b36cd75b7b06a8951fbfb9d2dc5fe060879f3213858a346aded4aec4afe-96a8dd2-image_3.png" />
 
 ### Automatically Approved Time Off
 
@@ -105,8 +91,8 @@ Remote automatically approves national holidays for employees based on their loc
 
 Key webhook events related to this feature include:
 
-- `timeoff.approved`: This event is triggered when an automatic holiday is created.
-- `timeoff.canceled`: This event is triggered when an automatic holiday is removed.
-- `timeoff.date_changed`: Whenever a date is recognized by Remote as a national holiday, it is automatically booked for all employees of that country. This can cause a conflict, as an employee could have previously scheduled PTO that includes this date, and now they are entitled to have it as a holiday instead of a PTO. In this case, the conflict is automatically resolved by having the time off hours of that date changed to take the holiday into consideration, which then triggers the `timeoff.date_changed` event.
+* `timeoff.approved`: This event is triggered when an automatic holiday is created.
+* `timeoff.canceled`: This event is triggered when an automatic holiday is removed.
+* `timeoff.date_changed`: Whenever a date is recognized by Remote as a national holiday, it is automatically booked for all employees of that country. This can cause a conflict, as an employee could have previously scheduled PTO that includes this date, and now they are entitled to have it as a holiday instead of a PTO. In this case, the conflict is automatically resolved by having the time off hours of that date changed to take the holiday into consideration, which then triggers the `timeoff.date_changed` event.
 
 > :information_source: In cases where a public holiday falls on a weekend, or a public holiday is not observed on the exact day, the automatic holiday feature accounts for these shifts when creating time off records. This is called an **Observed holiday**.
