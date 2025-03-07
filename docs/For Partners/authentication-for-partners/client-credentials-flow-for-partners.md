@@ -10,8 +10,7 @@ metadata:
 next:
   description: ''
 ---
-In the section Requesting an ACCESS_TOKEN below, you will find a step-by-step guide with examples of how to get a temporary token and access the API. Frequently Asked Questions about this process are answered in the FAQ section below.
-
+In the section Requesting an ACCESS\_TOKEN below, you will find a step-by-step guide with examples of how to get a temporary token and access the API. Frequently Asked Questions about this process are answered in the FAQ section below.
 
 ## Requesting an `ACCESS_TOKEN`
 
@@ -24,13 +23,13 @@ You can find the API documentation for the `/auth/oauth2/token` endpoint [here](
 
 To request an `ACCESS_TOKEN`, you need to send a `POST` request to our [Authorization Servers](https://www.rfc-editor.org/rfc/rfc6749#section-1.1) according to the following items:
 
-- Send a `POST` request to `https://gateway.remote-sandbox.com/auth/oauth2/token`
-- Include the authorization header with basic authentication encoded with Base64:
-    - Generate the Base64 with both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
-    - Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
-- Include the `Content-Type: application/x-www-form-urlencoded` header in the request
-- In the payload, you need to fill the grant type:
-    - `grant_type` filled with `client_credentials` — it's a constant value
+* Send a `POST` request to `https://gateway.remote-sandbox.com/auth/oauth2/token`
+* Include the authorization header with basic authentication encoded with Base64:
+  * Generate the Base64 with both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
+  * Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
+* Include the `Content-Type: application/x-www-form-urlencoded` header in the request
+* In the payload, you need to fill the grant type:
+  * `grant_type` filled with `client_credentials` — it's a constant value
 
 Assuming your `CLIENT_ID=your_client_id` and `CLIENT_SECRET=your_client_secret`, an example of what your request should look like is shown below.
 
@@ -74,14 +73,14 @@ $ curl --location \
 
 ## FAQ
 
-**I don't have my `CLIENT_ID` or `CLIENT_SECRET` credentials. What should I do?**
+**I don't have my`CLIENT_ID` or `CLIENT_SECRET` credentials. What should I do?**\
 Learn how to get your credentials in the [Getting Started](https://www.notion.so/Getting-Started-982f89e14db14ec5be4f6f1d57c0c852?pvs=21) page.
 
-**Can I use my `ACCESS_TOKEN` more than once?**
+**Can I use my`ACCESS_TOKEN` more than once?**\
 Yes. You can use your `ACCESS_TOKEN` as many times you want. Access is valid for 3600 seconds (one hour).
 
-**How can I know when the `ACCESS_TOKEN` will expire?**
+**How can I know when the`ACCESS_TOKEN` will expire?**\
 The authorization server returns the key `expires_in` together with the access token. So you can easily calculate the expiration time based on the time the request was performed.
 
-**Do I need to wait for my `ACCESS_TOKEN` to expire before requesting a new one?**
+**Do I need to wait for my`ACCESS_TOKEN` to expire before requesting a new one?**\
 No. You can request as many tokens as you need. However, it's important to note that caching the token may save extra requests and reduce response times.
