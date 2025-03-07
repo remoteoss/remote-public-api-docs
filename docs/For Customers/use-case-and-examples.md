@@ -78,7 +78,7 @@ As a people manager, I want to make sure that team members hired through Remote 
 
 Take this a step further by automatically celebrating birthdays in Slack so you never ever forget someone’s special day.
 
-_Similarly, use the Remote API to get an employee’s start date so you can celebrate their work anniversaries._
+*Similarly, use the Remote API to get an employee’s start date so you can celebrate their work anniversaries.*
 
 ## Send an automated welcome email for new hires
 
