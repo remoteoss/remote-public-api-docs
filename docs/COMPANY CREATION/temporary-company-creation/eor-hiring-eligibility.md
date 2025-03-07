@@ -17,37 +17,24 @@ The following schema outlines three categories of signals related to EOR (Employ
 
 ## Signal Categories
 
-- ### Green Level Signals
+* ### Green Level Signals
   Indicate that all checks have been successfully completed, allowing the onboarding process to proceed without further intervention.
-- ### Yellow Level Signals
+* ### Yellow Level Signals
   Indicate that action is required from the employer in order to unblock the onboarding process.
-- ### Red Level Signals
+* ### Red Level Signals
   Indicate that the checks have failed, and no further steps can be taken to remediate the situation.
 
-[block:embed]
-{
-  "html": false,
-  "url": "https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share",
-  "title": "iframe",
-  "provider": "embed.figma.com",
-  "href": "https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share",
-  "typeOfEmbed": "iframe",
-  "height": "450px",
-  "width": "100%",
-  "iframe": true
-}
-[/block]
-
+<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share" title="iframe" provider="embed.figma.com" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share" typeOfEmbed="iframe" height="450px" width="100%" iframe="true" />
 
 ## Event Descriptions
 
-- **company.eor_hiring.verification_completed**: Triggered when the verification for the company is completed, indicating no further actions are required.
-- **employment.eor_hiring.proof_of_payment_accepted**: Triggered when proof of payment is submitted and accepted for an invoice, allowing the employer to proceed with onboarding.
-- **company.eor_hiring.reserve_payment_requested**: Triggered when a reserve payment is required to proceed with the hiring of any employee for the company.
-- **company.eor_hiring.additional_information_required**: Triggered when additional documents or information are needed to expedite the hiring checks.
-- **employment.eor_hiring.invoice_created**: Triggered when an invoice is created, requiring payment before the employee's onboarding can be completed.
-- **company.activated**: Triggered when a company is activated.
-- **company.archived**: Triggered when checks have failed, resulting in the company being archived with no further action possible.
+* **company.eor\_hiring.verification\_completed**: Triggered when the verification for the company is completed, indicating no further actions are required.
+* **employment.eor\_hiring.proof\_of\_payment\_accepted**: Triggered when proof of payment is submitted and accepted for an invoice, allowing the employer to proceed with onboarding.
+* **company.eor\_hiring.reserve\_payment\_requested**: Triggered when a reserve payment is required to proceed with the hiring of any employee for the company.
+* **company.eor\_hiring.additional\_information\_required**: Triggered when additional documents or information are needed to expedite the hiring checks.
+* **employment.eor\_hiring.invoice\_created**: Triggered when an invoice is created, requiring payment before the employee's onboarding can be completed.
+* **company.activated**: Triggered when a company is activated.
+* **company.archived**: Triggered when checks have failed, resulting in the company being archived with no further action possible.
 
 ## Possible scenarios:
 
@@ -57,35 +44,10 @@ The diagram below visually represents possible scenarios. Circles represent user
 
 In this case, the company is created and successfully verified. Since no additional action is needed, the employer is able to proceed with employee onboarding.
 
-[block:embed]
-{
-  "html": false,
-  "url": "https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share",
-  "title": "iframe",
-  "provider": "embed.figma.com",
-  "href": "https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share",
-  "typeOfEmbed": "iframe",
-  "height": "300px",
-  "width": "100%",
-  "iframe": true
-}
-[/block]
-
+<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share" title="iframe" provider="embed.figma.com" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share" typeOfEmbed="iframe" height="300px" width="100%" iframe="true" />
 
 ### Scenario: Additional Steps Required
 
 In this case, the company needs to make a deposit to proceed with onboarding. Additionally, the company must provide documents to verify its status. Once the employer provides the necessary information, creates the employment, and submits proof of payment, onboarding can proceed after the payment is validated.
 
-[block:embed]
-{
-  "html": false,
-  "url": "https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share",
-  "title": "iframe",
-  "provider": "embed.figma.com",
-  "href": "https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share",
-  "typeOfEmbed": "iframe",
-  "height": "400px",
-  "width": "100%",
-  "iframe": true
-}
-[/block]
+<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share" title="iframe" provider="embed.figma.com" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share" typeOfEmbed="iframe" height="400px" width="100%" iframe="true" />
