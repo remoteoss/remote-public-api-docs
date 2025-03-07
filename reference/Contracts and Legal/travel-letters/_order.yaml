@@ -4,3 +4,4 @@
 - get_index_travel_letter_request
 - travel_letterapproved_by_manager
 - travel_letterdeclined_by_manager
+- travel_letterrequested
