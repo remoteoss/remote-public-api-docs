@@ -150,9 +150,9 @@ To retrieve the `address_details` schema for a specific country, you can use thi
 
 The `status` field in the `company` object can have the following values:
 
-- `initiated`: Indicates that a company has been created, but the owner has not completed self-enrollment.
-- `pending`: Indicates that a company has passed the initial step of onboarding after the owner verified their email address. Until the second step of sign-up workflow is completed, the company will stay in `pending` state.
-- `review`: Indicates that a company has finished sign-up but requires reviewal from Remote admin. A company can also be in `review` state if the owner did not accept terms of service. In this state, employers can create employees/contractors but they won't be able to invite them to start onboarding. Their state will stay as `draft`.
-- `active`: Indicates that a company is now active. Employers can now invite employees/contractors to start onboarding and sign the SLA.
+* `initiated`: Indicates that a company has been created, but the owner has not completed self-enrollment.
+* `pending`: Indicates that a company has passed the initial step of onboarding after the owner verified their email address. Until the second step of sign-up workflow is completed, the company will stay in `pending` state.
+* `review`: Indicates that a company has finished sign-up but requires reviewal from Remote admin. A company can also be in `review` state if the owner did not accept terms of service. In this state, employers can create employees/contractors but they won't be able to invite them to start onboarding. Their state will stay as `draft`.
+* `active`: Indicates that a company is now active. Employers can now invite employees/contractors to start onboarding and sign the SLA.
   > :information_source: For companies who had to sign the MSA, before the introduction of Terms of Service, will be marked `active` after the MSA has been signed.
-- `archived`: Indicates that a company has been archived by the Remote admin. Once a company is archived, all company related users will be set to `deleted`.
+* `archived`: Indicates that a company has been archived by the Remote admin. Once a company is archived, all company related users will be set to `deleted`.
