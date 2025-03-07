@@ -18,12 +18,12 @@ There are some terms that appear across all the authorization documentation. Che
 
 This quick glossary is a guide for understanding who and where an operation must take place.
 
-- **User or Company Admin:** This refers to a Remote customer who is signed in as the Admin role in Remote. In OAuth terms, they are the [Resource Owner](https://www.rfc-editor.org/rfc/rfc6749#section-1.1).
-- **[Client Application](https://www.rfc-editor.org/rfc/rfc6749#section-1.1):** This is the piece of software a party uses to interact with the Remote API.
-- **Remote UI:** This term refers to the Remote platform.
-- **[Authorization Server](https://www.rfc-editor.org/rfc/rfc6749#section-1.1):** This is a set of endpoints used for authenticating and authorizing requests to the Remote API.
-- **Remote API:** The set of endpoints a Client Application can use to manage authorized companies. This is the [Resource Server](https://www.rfc-editor.org/rfc/rfc6749#section-1.1).
-- **Client Registration:** The process a Remote API Partner goes through to correctly configure the integration with Remote.
+* **User or Company Admin:** This refers to a Remote customer who is signed in as the Admin role in Remote. In OAuth terms, they are the [Resource Owner](https://www.rfc-editor.org/rfc/rfc6749#section-1.1).
+* **[Client Application](https://www.rfc-editor.org/rfc/rfc6749#section-1.1):** This is the piece of software a party uses to interact with the Remote API.
+* **Remote UI:** This term refers to the Remote platform.
+* **[Authorization Server](https://www.rfc-editor.org/rfc/rfc6749#section-1.1):** This is a set of endpoints used for authenticating and authorizing requests to the Remote API.
+* **Remote API:** The set of endpoints a Client Application can use to manage authorized companies. This is the [Resource Server](https://www.rfc-editor.org/rfc/rfc6749#section-1.1).
+* **Client Registration:** The process a Remote API Partner goes through to correctly configure the integration with Remote.
 
 ## Requesting an Access Token
 
@@ -44,10 +44,10 @@ In the [Client Credentials](https://www.rfc-editor.org/rfc/rfc6749#section-1.3.4
 
 In the [Refresh Token](https://www.rfc-editor.org/rfc/rfc6749#section-1.5) Flow, a Client Application exchanges the `refresh_token` obtained at the end of one of the two flows described below.
 
-- **Connecting to an existing Remote Company**: Used if the Remote API Partner wants to create new employments, time-offs, or update company attributes — for instance, a Remote Company Admin needs to give consent first. In this flow, an existing Remote Company grants the consent to the Remote API Partner for acting on behalf of the user who authorized the integration. Any Company Admin can give consent.  
+* **Connecting to an existing Remote Company**: Used if the Remote API Partner wants to create new employments, time-offs, or update company attributes — for instance, a Remote Company Admin needs to give consent first. In this flow, an existing Remote Company grants the consent to the Remote API Partner for acting on behalf of the user who authorized the integration. Any Company Admin can give consent.\
   ➡️  Learn how to connect to an existing company with the [Authorization Code Flow](https://developer.remote.com/docs/authorization-code-flow).
 
-- **Creating a new Remote Company**: When creating the Remote Company, the Remote API Partner can ask for the OAuth authorization to be executed as well. The proper tokens are returned in the company creation payload, which enables fetching `access_tokens` on behalf of the Company Admin user.  
+* **Creating a new Remote Company**: When creating the Remote Company, the Remote API Partner can ask for the OAuth authorization to be executed as well. The proper tokens are returned in the company creation payload, which enables fetching `access_tokens` on behalf of the Company Admin user.\
   :arrow_right: Learn how to [create a new company with consent](https://developer.remote.com/docs/getting-company-consent).
 
 After going through either of these two flows, you can exchange the `refresh_token` for a valid `access_token` at any time following the [Refresh Token Flow](https://developer.remote.com/docs/refresh-token-flow).
