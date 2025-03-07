@@ -32,7 +32,7 @@ To take your integration a step further, you can use the Remote API to transfer 
 
 **Advanced integration**
 
-For an advanced integration, collect the required onboarding data from both _employers and employees_ directly in your application. With this set up, the Remote API guides employers and employees on all of the country-specific data required to be fully compliant with local requirements. In addition, Remote will take care of validating the employee’s or contractors eligibility to work in the country and handle all of the payroll needs.
+For an advanced integration, collect the required onboarding data from both *employers and employees* directly in your application. With this set up, the Remote API guides employers and employees on all of the country-specific data required to be fully compliant with local requirements. In addition, Remote will take care of validating the employee’s or contractors eligibility to work in the country and handle all of the payroll needs.
 
 ## Sync employee details
 
@@ -98,7 +98,7 @@ Automatically validate against Remote’s list of supported countries and give y
 
 **Advanced integration**
 
-Provide pricing and cost of employment estimates so customers can understand the average cost of hiring in that country. _API support for this use case is coming soon._
+Provide pricing and cost of employment estimates so customers can understand the average cost of hiring in that country. *API support for this use case is coming soon.*
 
 ## Terminate an employee
 
@@ -134,7 +134,7 @@ Employees create time off requests in your application. You send all the require
 
 **Deeper integration**
 
-_API support for additional use cases is coming soon._
+*API support for additional use cases is coming soon.*
 
 ## Manage employee documents
 
@@ -152,7 +152,7 @@ Use the API to share files uploaded on your platform with Remote and record a ti
 
 **Deeper integration**
 
-_API support for additional use cases is coming soon._
+*API support for additional use cases is coming soon.*
 
 ## Give employees access to their payslips
 
