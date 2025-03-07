@@ -5,3 +5,4 @@
 - get_show_contract_amendment_schema
 - contract_amendmentreview_started
 - contract_amendmentdone
+- contract_amendmentcanceled
