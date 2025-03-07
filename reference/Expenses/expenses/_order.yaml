@@ -3,3 +3,4 @@
 - get_download_expense_receipt
 - get_show_expense
 - patch_update_expense-2
+- patch_update_expense
