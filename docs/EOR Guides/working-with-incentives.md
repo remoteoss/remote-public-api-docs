@@ -14,9 +14,9 @@ next:
 
 In this guide, you will learn:
 
-- How to differentiate incentives
-- About the incentive lifecycle
-- How to work with one-time and recurring incentives
+* How to differentiate incentives
+* About the incentive lifecycle
+* How to work with one-time and recurring incentives
 
 # Before you get started
 
@@ -28,12 +28,12 @@ An Incentive represents all the items outside of regular salary that an employer
 
 There are two **payment frequencies**:
 
-- One time - when the incentive is created and paid only once, a single event;
-- Monthly - when the incentive is periodicity, it is called a `Recurring Incentive`. It can repeat for a fixed number of months or it can be indefinite.
+* One time - when the incentive is created and paid only once, a single event;
+* Monthly - when the incentive is periodicity, it is called a `Recurring Incentive`. It can repeat for a fixed number of months or it can be indefinite.
 
 Besides that, each incentive has a **type**. Check the documentation of the [Create Incentive](https://remote.com/resources/api/reference#operation/post_create_incentive) / [Create Recurring Incentive](https://remote.com/resources/api/reference#operation/post_create_recurring_incentive) API Reference to get the updated list of available types. On a side note, not all one-time types are accepted for recurring incentives.
 
-When creating an incentive, it is necessary to provide the `effective_date`, which determines which payroll cycle the incentive will be paid out in. _The incentive is not paid out on the effective date_, but during the next payroll cycle. 
+When creating an incentive, it is necessary to provide the `effective_date`, which determines which payroll cycle the incentive will be paid out in. *The incentive is not paid out on the effective date*, but during the next payroll cycle. 
 
 <aside>
 📅 Since the months don't have the same amount of days, *for recurring incentives*, if the day of the month of `effective_date` is one of [28, 29, 30, 31] it will be transformed to the last day of each month, avoiding the possibility of skipping a month in the recurrence.
