@@ -19,8 +19,8 @@ next:
 
 Before you get started, ensure that
 
-- You have valid credentials. For more details, visit [Authorization for Partners](doc:authentication-for-partners).
-- You have a valid access token using the `client_credentials` grant. For more details, visit [Client Credentials Flow for Partners](doc:client-credentials-flow-for-partners).
+* You have valid credentials. For more details, visit [Authorization for Partners](doc:authentication-for-partners).
+* You have a valid access token using the `client_credentials` grant. For more details, visit [Client Credentials Flow for Partners](doc:client-credentials-flow-for-partners).
 
 <br />
 
@@ -54,21 +54,7 @@ If partners want to also include the Benefits in the Cost Estimation, another en
 
 `v1/cost-calculator/regions/474e92f7-e88d-4847-b861-35a2d81884cf/fields` request results in a larger output, for this example we can use parts of it as below to understand what is needed from this response:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/9c4c74597909de03e49e3fba649a066bbab939051fab1748fff57a0045700a0e-image.png",
-        null,
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/9c4c74597909de03e49e3fba649a066bbab939051fab1748fff57a0045700a0e-image.png" />
 
 ## Required Sections
 
@@ -82,12 +68,12 @@ The output contains the "required" object that tells us which of the available B
 
 ## Identifying the Benefits Slugs
 
-We need the benefit_group_slug and benefit_tier_slug behind each type of the Benefit selected by the user. In this case we will need all 3 types of Benefits' slugs.
+We need the benefit\_group\_slug and benefit\_tier\_slug behind each type of the Benefit selected by the user. In this case we will need all 3 types of Benefits' slugs.
 
 ### Health Insurance example:
 
-- benefit_group_slug: `benefit-d4446a62-e587-4c66-bc1e-63df4d6bb053`
-- benefit_tier_slug: `c9bdad71-670b-4704-bc90-c8f7173e22da` for `Family - Allianz Standard 2024 (Family) - 166 USD - 326 USD/mo`
+* benefit\_group\_slug: `benefit-d4446a62-e587-4c66-bc1e-63df4d6bb053`
+* benefit\_tier\_slug: `c9bdad71-670b-4704-bc90-c8f7173e22da` for `Family - Allianz Standard 2024 (Family) - 166 USD - 326 USD/mo`
 
 ```json Health Insurance Example
 "benefit-d4446a62-e587-4c66-bc1e-63df4d6bb053": {
