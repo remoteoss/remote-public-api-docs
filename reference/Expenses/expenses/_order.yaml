@@ -1,3 +1,4 @@
 - get_index_expense
 - post_create_expense
 - get_download_expense_receipt
+- get_show_expense
