@@ -9,3 +9,4 @@
 - post_create_timeoff
 - timeoffdate_changed
 - timeoffcanceled
+- timeoffapproved
