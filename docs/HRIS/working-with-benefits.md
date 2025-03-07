@@ -98,7 +98,7 @@ By the end, you’ll be able to transform your UI Form using [json-schema-form](
 
 To better help you understand the `benefits` structure, here’s a full JSON Schema example:
 
-- Dummy example JSON Schema (click to expand)
+* Dummy example JSON Schema (click to expand)
     <aside>
     🌐 **Benefits are dynamic** and can change often. All the JSON Schema examples are dummy responses and their values are not a match to reality. The structure is the important part.
   <br />
@@ -109,9 +109,9 @@ To better help you understand the `benefits` structure, here’s a full JSON Sch
 
 **Terminology**
 
-- **Group**: A set of related Tiers we can offer. (eg Health, Retirement, etc)
-- **Tier**: Each option available for a given Group (eg The Health example above has 5 options - Basic_Individual, Basic_Family, Standard_Individual, Standard_Family, Plus_Individual, Plus_Family, and No)
-- **Subgroups**: How the options can be organized, (e.g. In the JSON Schema above, the Health  Group can be organized into “Individual” or “Family”)
+* **Group**: A set of related Tiers we can offer. (eg Health, Retirement, etc)
+* **Tier**: Each option available for a given Group (eg The Health example above has 5 options - Basic\_Individual, Basic\_Family, Standard\_Individual, Standard\_Family, Plus\_Individual, Plus\_Family, and No)
+* **Subgroups**: How the options can be organized, (e.g. In the JSON Schema above, the Health  Group can be organized into “Individual” or “Family”)
 
 ### Groups
 
@@ -170,16 +170,16 @@ A Tier is each option available for a country (Single-Question) or for a group (
 
 Each Tier is declared in `oneOf` and has the following structure:
 
-- `"const"` - String - The id/value stored in the DB
-- `"title"` - String - The representative label of this Tier.
-- `"x-jsf-presentation"`
-  - `description` - String - Tier explanation. Might contain HTML.
-  - `meta` - Object? - Extra details for you to use in your UI Field.
-    - `"detailsUrl"` - String? - URL to page containing all the details of this benefit tier.
-    - `"displayCost"` - String - The cost of this benefit tier
-    - `"displayCostDisclaimer"` - String? - If the cost is not fixed, this sentence explains what additional costs it might include.
-    - `"providerName"` - String? - The name of the benefit provider
-    - `"tierName"` - String - The name of the benefit Tier
+* `"const"` - String - The id/value stored in the DB
+* `"title"` - String - The representative label of this Tier.
+* `"x-jsf-presentation"`
+  * `description` - String - Tier explanation. Might contain HTML.
+  * `meta` - Object? - Extra details for you to use in your UI Field.
+    * `"detailsUrl"` - String? - URL to page containing all the details of this benefit tier.
+    * `"displayCost"` - String - The cost of this benefit tier
+    * `"displayCostDisclaimer"` - String? - If the cost is not fixed, this sentence explains what additional costs it might include.
+    * `"providerName"` - String? - The name of the benefit provider
+    * `"tierName"` - String - The name of the benefit Tier
 
 **Tier Example**
 
@@ -220,9 +220,9 @@ Some groups have tiers that can be organized into subgroups. For example, the gr
 
 These subgroups are documented under the Group `["x-jsf-presentation"].meta`. Each one has the following keys:
 
-- `"id"` - String - The subgroup id
-- `"label"` - String - The visual label
-- `"optionValues"`: Array - Strings matching the value (`const`) of each tier
+* `"id"` - String - The subgroup id
+* `"label"` - String - The visual label
+* `"optionValues"`: Array - Strings matching the value (`const`) of each tier
 
 **Subgroups Example**
 
