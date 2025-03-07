@@ -1,3 +1,4 @@
 - get_show_contract_amendment_schema
 - get_index_contract_amendment
 - post_create_contract_amendment
+- get_show_contract_amendment
