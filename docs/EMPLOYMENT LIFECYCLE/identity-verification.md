@@ -14,7 +14,7 @@ Employers can use this endpoint to verify a new hire's identification.
 
 > :information_source: This is a mandatory step for all new hires in the UK.
 
-On an employee's first day, the [identity_verification.verification_required](ref:identity_verificationverification_required) webhook is triggered notifying the company owner and admin that identity verification is required. Once the notification is received, you can use the [Get Employment Profile](ref:get_get_identity_verification_data_identity_verification) endpoint is used to get details of the employee that needs verification.
+On an employee's first day, the [identity\_verification.verification\_required](ref:identity_verificationverification_required) webhook is triggered notifying the company owner and admin that identity verification is required. Once the notification is received, you can use the [Get Employment Profile](ref:get_get_identity_verification_data_identity_verification) endpoint is used to get details of the employee that needs verification.
 
 ```json
 {
