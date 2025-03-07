@@ -32,7 +32,7 @@ Here are a few examples of input value (what users perceive) vs the API value:
 
 ## Currency
 
-In some endpoints, you’ll be asked to also specify the currency code. Unless said otherwise, the currency code follows the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217) with _three-letter code_. For example, `"EUR"`, `"USD"`, `"GBP"`, etc. 
+In some endpoints, you’ll be asked to also specify the currency code. Unless said otherwise, the currency code follows the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217) with *three-letter code*. For example, `"EUR"`, `"USD"`, `"GBP"`, etc. 
 
 ## JSON Schemas
 
@@ -53,7 +53,7 @@ When working with JSON Schemas, fields asking for a monetary value are identifie
 }
 ```
 
-> :warning: When you submit a monetary value, it MUST contain the cents. If you send 5000, it means 50.00€ (fifty euros), not _five thousand_ euros — Remember to always multiply by 100!
+> :warning: When you submit a monetary value, it MUST contain the cents. If you send 5000, it means 50.00€ (fifty euros), not *five thousand* euros — Remember to always multiply by 100!
 
 ```json
 {
@@ -114,6 +114,6 @@ fields.map(field) => {
 
 When you build your UI Form, always remember the following things, regardless if you use the  [`json-schema-form`](https://github.com/remoteoss/json-schema-form) library or not.
 
-- Before sending an input value to the API, **multiply the input value by 100.** Otherwise, you’ll be sending values 100x smaller than expected.
-- When pre-filling an input from the API, always **divide the API value by 100.** Otherwise, you’ll be showing an input with a value 100x bigger than expected.
-- We highly recommend you have **strong automated tests in your Money fields**, otherwise, you might be sending incorrect values. Imagine paying a salary 100 smaller than expected! 😱
+* Before sending an input value to the API, **multiply the input value by 100.** Otherwise, you’ll be sending values 100x smaller than expected.
+* When pre-filling an input from the API, always **divide the API value by 100.** Otherwise, you’ll be showing an input with a value 100x bigger than expected.
+* We highly recommend you have **strong automated tests in your Money fields**, otherwise, you might be sending incorrect values. Imagine paying a salary 100 smaller than expected! 😱
