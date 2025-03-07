@@ -20,8 +20,8 @@ You’ll also learn how to create a UI form using that JSON Schema with a JavaSc
 
 Before you get started, ensure that you:
 
-- Are familiar with how to create an employment. If you need help in creating an employment, you can [follow this guide to create your first company and first employment](https://www.notion.so/How-to-create-your-first-company-and-employment-a21d8dc07ddd407cbbacb825f318b305?pvs=21). **You will need an employment to follow the examples in this documentation.**
-- [Have received company consent to act on their behalf](https://www.notion.so/a6bb98bb1d814f85a9b8a9686ef4ba6a?pvs=21). You will need a company-scoped access token to create and manage employments.
+* Are familiar with how to create an employment. If you need help in creating an employment, you can [follow this guide to create your first company and first employment](https://www.notion.so/How-to-create-your-first-company-and-employment-a21d8dc07ddd407cbbacb825f318b305?pvs=21). **You will need an employment to follow the examples in this documentation.**
+* [Have received company consent to act on their behalf](https://www.notion.so/a6bb98bb1d814f85a9b8a9686ef4ba6a?pvs=21). You will need a company-scoped access token to create and manage employments.
 
 # Creating a dynamic form with JSON schemas
 
@@ -65,7 +65,7 @@ $ curl --location \
 
 ## Understanding the response for the `contract_details` schema
 
-> :warning: The response you receive may be 1000+ lines for any given schema. For convenience, we’ve included the full example here, **but you should always make a request to the [show form schema endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Countries/operation/get_show_form_country)  to obtain the latest schemas, as they’re dynamic and will change over time.**
+> :warning: The response you receive may be 1000+ lines for any given schema. For convenience, we’ve included the full example here, **but you should always make a request to the[show form schema endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Countries/operation/get_show_form_country)  to obtain the latest schemas, as they’re dynamic and will change over time.**
 
 <details> <summary> Click to expand the entire response payload.</summary> 
 
@@ -1412,7 +1412,7 @@ Next, let’s look at the conditionals defined for this `offer_equity_compensati
 }
 ```
 
-The [`allOf` keyword](https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof)  accepts multiple validation rules. **ALL** must be satisfied. This one only has one conditional, using the [if/then/else](https://json-schema.org/understanding-json-schema/reference/conditionals.html#if-then-else) mechanism. It reads like this:  
+The [`allOf` keyword](https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof)  accepts multiple validation rules. **ALL** must be satisfied. This one only has one conditional, using the [if/then/else](https://json-schema.org/understanding-json-schema/reference/conditionals.html#if-then-else) mechanism. It reads like this:\
 "If the `offer_equity_compensation` property has the value `yes`, then the `equity_cliff`, `equity_vesting_period`, and `number_of_stock_options` are required too. Otherwise these three properties are not allowed to be sent.
 
 > :information_source: Due to the ordering priority given by our JSON schema engine, the `if`, `then`, and `else` properties are not always be in the order shown here. We’ve ordered them here for your convenience.
@@ -1425,15 +1425,15 @@ For more insights about validations, check [Understanding JSON Schema validation
 
 ## Custom Keywords and `x-jsf-*` prefix
 
-JSON Schema's purpose is to _annotate_ and _validate_ the structure of a JSON document, however, currently, it doesn't have any official spec when it comes to _UI representation_.
+JSON Schema's purpose is to *annotate* and *validate* the structure of a JSON document, however, currently, it doesn't have any official spec when it comes to *UI representation*.
 
 That's why you’ll find JSON Schemas with a few extra **custom keywords,** that are parsed by `json-schema-form`. We are currently renaming all the custom keywords to have the [recommended `x-` prefix](https://json-schema.org/blog/posts/custom-annotations-will-continue), plus a scoped prefix `jsf-`. 
 
 List of custom keywords:
 
-- `x-jsf-presentation` - used at each schema property (field). This was previously called `presentation` (migration in progress).
-- `x-jsf-errorMessage` - used at each schema property (field). Previously known as `errorMessage`.
-- `x-jsf-order` - used at each schema root and property of type object (fieldset). This keyword replaced `presentation.position` (migration in progress).
+* `x-jsf-presentation` - used at each schema property (field). This was previously called `presentation` (migration in progress).
+* `x-jsf-errorMessage` - used at each schema property (field). Previously known as `errorMessage`.
+* `x-jsf-order` - used at each schema root and property of type object (fieldset). This keyword replaced `presentation.position` (migration in progress).
 
 We use these keywords to hint UI Libraries how to represent a given field. For example, the `offer_equity_compensation` has the following:
 
@@ -1472,7 +1472,7 @@ To that end, we created the `json-schema-form` library to make it easier for dev
 
 <br />
 
-> :tada: **`json-schema-form` is open-sourced!** Check its Github repo <https://github.com/remoteoss/json-schema-form/> and its [documentation website](https://json-schema-form.vercel.app/)  for installation, demos, guides, and interactive playgrounds.
+> :tada: **`json-schema-form`is open-sourced!** Check its Github repo [https://github.com/remoteoss/json-schema-form/](https://github.com/remoteoss/json-schema-form/) and its [documentation website](https://json-schema-form.vercel.app/)  for installation, demos, guides, and interactive playgrounds.
 
 If you were using the hardcoded version, please follow [this migration guide](https://www.notion.so/Migration-codesandbox-0-1-0-beta-574292e960004813b314e2deb987eefe?pvs=21).
 
@@ -1480,8 +1480,8 @@ If you were using the hardcoded version, please follow [this migration guide](ht
 
 In this example, we will investigate how the library works with JSON schemas using a codesandbox demo. The demo uses React, but there’s no requirement for you to do so.
 
-- 🕹 [Codesandbox demo](https://codesandbox.io/s/json-schema-form-getting-started-z3sls) - Fork it to follow along more easily.
-- 🎥 [Video walkthrough](https://www.loom.com/share/bcbe8bcdbacf4f7c9ec5bf1608c49451) - An alternative to the written docs below.
+* 🕹 [Codesandbox demo](https://codesandbox.io/s/json-schema-form-getting-started-z3sls) - Fork it to follow along more easily.
+* 🎥 [Video walkthrough](https://www.loom.com/share/bcbe8bcdbacf4f7c9ec5bf1608c49451) - An alternative to the written docs below.
 
 The demo already comes with a sample schema, located in the `schema.json` file. Its contents are a fragment of what you receive as a response from the [show form schema endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Countries/operation/get_show_form_country).
 
@@ -1554,7 +1554,7 @@ function myForm() {
 
 > :information_source: In the Codesandbox, we use a library called [Formik](https://formik.org/docs/api/formik)  to render our form, but this is not required. You can even use `json-schema-form` in the backend on a Node server, as it’s framework-agnostic!
 
-The `validate` prop callback is called by Formik whenever the values in our form fields change. Use it to call `handleValidation`, which dynamically _mutates_ the `fields` and returns any errors to be passed back to Formik.
+The `validate` prop callback is called by Formik whenever the values in our form fields change. Use it to call `handleValidation`, which dynamically *mutates* the `fields` and returns any errors to be passed back to Formik.
 
 ### Fields
 
