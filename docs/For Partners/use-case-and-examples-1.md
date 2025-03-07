@@ -16,9 +16,9 @@ Curious what you can accomplish with the Remote API? This page describes a few o
 
 Allow your customers to hire global employees and contractors directly from your application. Remote will handle local compliance, payroll, and benefits. 
 
-_Ideal for:_ 
+*Ideal for:* 
 
-- _Applicant tracking systems or HRIS systems that can’t support onboarding and payroll for global employees and contractors._
+* *Applicant tracking systems or HRIS systems that can’t support onboarding and payroll for global employees and contractors.*
 
 **Sample scenario**
 
@@ -34,15 +34,15 @@ To take your integration a step further and use the Remote API to transfer all r
 
 **Advanced integration**
 
-For an advanced integration, collect the required onboarding data from both employers _and employees_ directly in your application. With this set up, the Remote API guides employers and employees on all of the country-specific data required to be fully compliant with local requirements. In addition, Remote will take care of validating the employee’s or contractors eligibility to work in the country and handle all of the payroll needs.
+For an advanced integration, collect the required onboarding data from both employers *and employees* directly in your application. With this set up, the Remote API guides employers and employees on all of the country-specific data required to be fully compliant with local requirements. In addition, Remote will take care of validating the employee’s or contractors eligibility to work in the country and handle all of the payroll needs.
 
 ## **Sync employee details**
 
 Sync employee updates across platforms to streamline data maintenance for HR teams..
 
-_Ideal for:_
+*Ideal for:*
 
-- _Any system that aims to be the SSoT for employee data, regardless of the employee’s location_
+* *Any system that aims to be the SSoT for employee data, regardless of the employee’s location*
 
 **Sample scenario**
 
@@ -64,9 +64,9 @@ Build a white label integration that allows employers and employees to update an
 
 Growing customers may not know who to turn to for Employer of Record services. Referral partnerships can be a great option for sharing these opportunities and helping your customers solve their top challenges quickly, but often they are still faced with the hassle of manually re-entering all of their company details into another platform. Eliminate duplicate data entry for customers and help them hire their first global employee faster. The Remote API can allow your customers to onboard with Remote directly from within your own user interface. 
 
-_Ideal for:_ 
+*Ideal for:* 
 
-- _Any vendors that have customers with global hiring needs._
+* *Any vendors that have customers with global hiring needs.*
 
 **Sample scenario**
 
@@ -88,9 +88,9 @@ For an advanced integration, use the Remote API to collect the company’s billi
 
 Remote can hire and manage employees in over 60 countries. Let your customers know what  options they have when using Remote’s employer of record services.
 
-_Ideal for:_
+*Ideal for:*
 
-- _Talent marketplaces, HRIS systems, and payroll companies_
+* *Talent marketplaces, HRIS systems, and payroll companies*
 
 **Sample scenario**
 
@@ -106,15 +106,15 @@ Automatically validate against Remote’s list of supported countries and give y
 
 **Advanced integration**
 
-Provide pricing and cost of employment estimates so customers can understand the average cost of hiring in that country. _API support for this use case is coming soon._
+Provide pricing and cost of employment estimates so customers can understand the average cost of hiring in that country. *API support for this use case is coming soon.*
 
 ## Terminate an employee
 
 Be the source of truth for managing employees globally. Allow your customers to terminate employees directly in your application and let Remote take care of offboarding the employee and handling payroll adjustments in compliance with local labor laws.
 
-_Ideal for:_
+*Ideal for:*
 
-- _HRIS systems and payroll companies_
+* *HRIS systems and payroll companies*
 
 **Sample scenario**
 
@@ -132,9 +132,9 @@ Show status updates within your application so employers can see when the employ
 
 Employers need to track time off requests for compliance purposes and payroll in the countries where they hire. Save employees the hassle of manually duplicating their time off requests in multiple systems by syncing their requests.
 
-_Ideal for:_
+*Ideal for:*
 
-- _Leave tracking applications and HRIS systems_
+* *Leave tracking applications and HRIS systems*
 
 **Sample scenario**
 
@@ -146,15 +146,15 @@ Employees create time off requests in your application. You send all the require
 
 **Deeper integration**
 
-_API support for additional use cases is coming soon._
+*API support for additional use cases is coming soon.*
 
 ## Manage employee documents
 
 Documents such as proof of eligibility to work and documentation required by local employment and tax agencies sometimes need to be shared across multiple company systems. The Remote API allows you to upload and share files associated with a specific employee.
 
-_Ideal for:_
+*Ideal for:*
 
-- _HRIS systems_
+* *HRIS systems*
 
 **Sample scenario**
 
@@ -166,15 +166,15 @@ Use the API to share files uploaded on your platform with Remote and record a ti
 
 **Deeper integration**
 
-_API support for additional use cases is coming soon._
+*API support for additional use cases is coming soon.*
 
 ## Give employees access to their payslips
 
 Employees hired through Remote can access their payslips for each pay period within the Remote platform but with our API, you can also make their payslips available on your application.
 
-_Ideal for:_
+*Ideal for:*
 
-- _HRIS systems and payroll companies_
+* *HRIS systems and payroll companies*
 
 **Sample scenario**
 
@@ -192,9 +192,9 @@ Display employee payslips directly in your application so that employees don’t
 
 For any of the use cases described above, you can use Remote’s SSO endpoint whenever you need to redirect an employee to Remote to complete a task. With this endpoint, you can create a more seamless user experience by skipping the user login step in Remote. 
 
-_Ideal for:_
+*Ideal for:*
 
-- _Any Remote API partner_
+* *Any Remote API partner*
 
 **Sample scenario**
 
@@ -212,9 +212,9 @@ Use the SSO endpoint to redirect employees to a specific page or form in Remote,
 
 If you’re building an advanced integration with Remote you have the option of handling billing on Remote’s behalf. Customers will receive a single invoice from you that includes all of your services as well as the employment costs and fees payable to Remote. This mitigates the need to create one invoice for local employees and a separate invoice for global employees. This is perfect for white label integrations, where all user roles can complete all Remote-related tasks in your application.
 
-_Ideal for:_
+*Ideal for:*
 
-- _HRIS systems and payroll companies_
+* *HRIS systems and payroll companies*
 
 **Sample scenario**
 
@@ -228,9 +228,9 @@ Use the Remote API to get a billing CSV showing a detailed breakdown of employme
 
 When you launch an approved integration with Remote, your company is added to our platform as an integration partner entity. When your customers authorize the integration using Remote’s OAuth2.0 consent flow, the customer becomes associated with your partner entity. As an integration partner, you can use the Remote API to check which companies have enabled your integration and retrieve details such as the company’s account status and ID in Remote.
 
-_Ideal for:_
+*Ideal for:*
 
-- _Any Remote API partner_
+* *Any Remote API partner*
 
 **Sample scenario**
 
