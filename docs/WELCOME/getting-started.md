@@ -18,14 +18,14 @@ Whether you’re looking to offer new solutions to your customers or building a 
 
 Easily consolidate and share global employee data across your HR Tech stack with Remote API for Customers.  
 
-- [Obtaining access token](doc:authorization-for-customers)
-- [Use Case and Examples](doc:use-case-and-examples)
-- [Quick Start Guide](doc:quick-start-guide)
+* [Obtaining access token](doc:authorization-for-customers)
+* [Use Case and Examples](doc:use-case-and-examples)
+* [Quick Start Guide](doc:quick-start-guide)
 
 ## For Remote Partners
 
 Enable your platform with global employment with Remote Embedded
 
-- [Getting Started](doc:getting-started-1)
-- [Use Case and Examples](doc:use-case-and-examples-1)
-- [Request access to Partner Credentials](https://docs.google.com/forms/d/e/1FAIpQLSdcJjRcNL456sHxcsaL9IPKitRdza2PBrMxHGAUYjLjE7OMUw/viewform)
+* [Getting Started](doc:getting-started-1)
+* [Use Case and Examples](doc:use-case-and-examples-1)
+* [Request access to Partner Credentials](https://docs.google.com/forms/d/e/1FAIpQLSdcJjRcNL456sHxcsaL9IPKitRdza2PBrMxHGAUYjLjE7OMUw/viewform)
