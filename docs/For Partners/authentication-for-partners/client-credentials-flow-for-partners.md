@@ -20,13 +20,13 @@ In the section Requesting an `ACCESS_TOKEN` below, you will find a step-by-step 
 
 To request an `ACCESS_TOKEN`, you need to send a `POST` request to our [Authorization Servers](https://www.rfc-editor.org/rfc/rfc6749#section-1.1) according to the following items:
 
-- Send a `POST` request to `https://gateway.remote-sandbox.com/auth/oauth2/token`.
-- Include the authorization header with basic authentication encoded with Base64:
-  - Generate the Base64 with both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
-  - Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
-- Include the `Content-Type: application/x-www-form-urlencoded` header in the request.
-- In the payload, you need to fill the grant type:
-  - `grant_type` filled with `client_credentials` — it's a constant value
+* Send a `POST` request to `https://gateway.remote-sandbox.com/auth/oauth2/token`.
+* Include the authorization header with basic authentication encoded with Base64:
+  * Generate the Base64 with both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
+  * Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
+* Include the `Content-Type: application/x-www-form-urlencoded` header in the request.
+* In the payload, you need to fill the grant type:
+  * `grant_type` filled with `client_credentials` — it's a constant value
 
 Assuming your `CLIENT_ID=your_client_id` and `CLIENT_SECRET=your_client_secret`, an example of what your request should look like is shown below:
 
