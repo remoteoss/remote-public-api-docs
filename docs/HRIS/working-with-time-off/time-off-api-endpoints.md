@@ -28,7 +28,8 @@ https://gateway.remote-sandbox.com/v1/timeoff/types
 
 The response of this call will be the following.
 
-<details><summary>Click to view the response.</summary>
+<details>
+<summary>Click to view the response.</summary>
 
 ```json
 {
@@ -247,4 +248,4 @@ curl --request GET \
      --url https://gateway.remote-sandbox.com/v1/timeoff/<timeoff_id> \
      --header 'Authorization: Bearer <your_token>' \
      --header 'accept: application/json'
-```
+``` 
