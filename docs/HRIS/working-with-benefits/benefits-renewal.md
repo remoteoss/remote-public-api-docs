@@ -16,9 +16,9 @@ This API handles the creation, management, and interaction with Benefits Renewal
 
 You work at a global tech company that's looking to expand its operations across multiple countries. As part of the hiring workflow, your company offers region-specific benefits such as health insurance, retirement plans, meal allowances, etc. Using the Benefits Renewal API, your company can:
 
-- Track and manage renewal deadlines for employee benefits in different countries.
-- Ensure compliance with local regulations by locking benefit tiers post-renewal.
-- Provide employees with up-to-date and relevant benefit options during onboarding.
+* Track and manage renewal deadlines for employee benefits in different countries.
+* Ensure compliance with local regulations by locking benefit tiers post-renewal.
+* Provide employees with up-to-date and relevant benefit options during onboarding.
 
 ## List all benefit renewal requests
 
@@ -149,5 +149,5 @@ After reviewing all options, your HR team from France selects a new health insur
 ## Practical use cases
 
 1. **Global compliance management**: A company uses the Remote API to maintain compliance with local benefit laws, such as locking tiers post-renewal in Brazil or providing opt-out options in the U.S.
-2. ** Automated HR workflows**: A company's HR portal fetches schemas dynamically using the `/schema` endpoint, ensuring forms are always up-to-date with the latest benefit tiers.
+2. **Automated HR workflows** : A company's HR portal fetches schemas dynamically using the `/schema` endpoint, ensuring forms are always up-to-date with the latest benefit tiers.
 3. **Streamlined renewal approvals**: Your company's manager in Argentina track renewal deadlines and submit updates for employee retirement plans using the `/submit` endpoint, eliminating manual follow-ups.
