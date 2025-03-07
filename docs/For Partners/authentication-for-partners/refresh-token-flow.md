@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-<br>
+<br/>
 
 Requesting an `access_token` using the `refresh_token` is similar to other requests to the `/token` endpoint. This time, though, the `grant_type` is `refresh_token`, and the `refresh_token` is sent instead of the `code`.
 
