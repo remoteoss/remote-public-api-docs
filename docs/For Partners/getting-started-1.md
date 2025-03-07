@@ -20,8 +20,8 @@ The Remote API is composed of a set of RESTful resources protected by [OAuth2](h
 
 Below is a list of everything you need to start using our API:
 
-- `CLIENT_ID` and `CLIENT_SECRET` keys received from Remote and stored securely.
-- Ability to reach Remote's servers and fully authenticate using your credentials, according to the [Authentication](https://www.notion.so/Auth-Authorization-for-Partners-ee33e02816a64705a0add6c9c3a27597?pvs=21) instructions we’ve provided.
+* `CLIENT_ID` and `CLIENT_SECRET` keys received from Remote and stored securely.
+* Ability to reach Remote's servers and fully authenticate using your credentials, according to the [Authentication](https://www.notion.so/Auth-Authorization-for-Partners-ee33e02816a64705a0add6c9c3a27597?pvs=21) instructions we’ve provided.
 
 ## How to get `CLIENT_ID` and `CLIENT_SECRET`?
 
