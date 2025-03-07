@@ -16,11 +16,11 @@ A JSON Schema is a blueprint that defines the structure and requirements for dat
 
 ### Key Benefits
 
-- Data consistency: Helps reduce errors by ensuring data follows a specific structure.
-- Validation: Enables data validation on both the client and server sides.
-- Clear documentation: Serves as self-explanatory documentation, making integration easier.
-- Automation: Can generate user interfaces like forms automatically.
-- Flexibility: Allows UI customizations.
+* Data consistency: Helps reduce errors by ensuring data follows a specific structure.
+* Validation: Enables data validation on both the client and server sides.
+* Clear documentation: Serves as self-explanatory documentation, making integration easier.
+* Automation: Can generate user interfaces like forms automatically.
+* Flexibility: Allows UI customizations.
 
 ### Driving Global Expansion with Speed and Precision
 
@@ -32,10 +32,10 @@ With Remote’s dynamic JSON Schemas, our partners can launch in 100+ countries 
 
 We use JSON Schemas extensively within Remote to power key aspects of our platform:
 
-- Country-specific forms: For generating and validating forms tailored to local requirements.
-- Knowledge base structuring: Organizing country-specific information efficiently.
-- API consistency: Ensuring uniform data structures across our APIs.
-- Unified validation engine: A single source of truth for data validation across services.
+* Country-specific forms: For generating and validating forms tailored to local requirements.
+* Knowledge base structuring: Organizing country-specific information efficiently.
+* API consistency: Ensuring uniform data structures across our APIs.
+* Unified validation engine: A single source of truth for data validation across services.
 
 This internal use reinforces data integrity and streamlines our processes.
 
@@ -43,13 +43,13 @@ This internal use reinforces data integrity and streamlines our processes.
 
 We understand the need for control over data structures. Here's how we're building that:
 
-- API access for integration: Use our APIs to integrate forms and data directly into your systems.
-- [Customization options](https://json-schema-form.vercel.app/?path=/docs/api-reference-modify--docs): We offer an open-source JavaScript library, [json-schema-form](https://github.com/remoteoss/json-schema-form) to generate the UI form based on JSON Schemas. It allows you to customize existing fields, create new fields, and much more. You can tailor attributes like field titles, validation rules, and presentation details to suit specific use cases, ensuring the forms align with your business requirements.
+* API access for integration: Use our APIs to integrate forms and data directly into your systems.
+* [Customization options](https://json-schema-form.vercel.app/?path=/docs/api-reference-modify--docs): We offer an open-source JavaScript library, [json-schema-form](https://github.com/remoteoss/json-schema-form) to generate the UI form based on JSON Schemas. It allows you to customize existing fields, create new fields, and much more. You can tailor attributes like field titles, validation rules, and presentation details to suit specific use cases, ensuring the forms align with your business requirements.
 
 ### Our Commitment to Partners
 
 We aim to:
 
-- Improve continuously: We're enhancing our tools based on your feedback.
-- Communicate openly: We'll keep you informed about updates and changes.
-- Collaborate effectively: We value your input and strive to meet your needs.
+* Improve continuously: We're enhancing our tools based on your feedback.
+* Communicate openly: We'll keep you informed about updates and changes.
+* Collaborate effectively: We value your input and strive to meet your needs.
