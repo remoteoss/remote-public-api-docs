@@ -109,14 +109,14 @@ The first step in setting up cost estimation is to know which countries are acti
 
 In this response you have:
 
-- `code`: Represents the code of the country.
-- `name`: Represents the name of the country.
-- `currency`: Represents an object that contains fields to define the currency of that country. These fields are the code, name, symbol, and slug of the currency.
-- `region_slug`: A country can have multiple regions and sub-regions. This string represents a more specific geographical region within a country.
-- `child_regions`: Represents an object that contains details about sub-regions inside a country, if any. These fields are the code, name, status, and slug of the child region that are used to identify a part of the region.
-- `has_additional_fields`: This flag indicates whether a country requires additional information beyond the basic fields in the cost calculator.
-- `availability`: This flag shows the current status of the company.
-- `original_country_slug`: This string is a code that represents the entire country.
+* `code`: Represents the code of the country.
+* `name`: Represents the name of the country.
+* `currency`: Represents an object that contains fields to define the currency of that country. These fields are the code, name, symbol, and slug of the currency.
+* `region_slug`: A country can have multiple regions and sub-regions. This string represents a more specific geographical region within a country.
+* `child_regions`: Represents an object that contains details about sub-regions inside a country, if any. These fields are the code, name, status, and slug of the child region that are used to identify a part of the region.
+* `has_additional_fields`: This flag indicates whether a country requires additional information beyond the basic fields in the cost calculator.
+* `availability`: This flag shows the current status of the company.
+* `original_country_slug`: This string is a code that represents the entire country.
 
 ## Fetch additional fields
 
@@ -187,28 +187,28 @@ The request body requires the following parameters:
 
 In this request, you have:
 
-- `employer_currency_slug`: Represents the currency slug of the employer.
-- `employments`: Contains the employment object for which cost estimation is required. Multiple employments can be mentioned but at least one is required.
-  - `age`: Age of the employee for which cost estimation is required.
-  - `annual_gross_salary`: Refers to the decided annual salary of the employee.
-  - `annual_gross_salary_in_employer_currency`: Refers to the same gross annual salary but in the employer’s currency.
-  - `benefits`: Is an array that specifies employee benefits through `benefit_group_slug` and `benefit_tier_slug`. These values can be retrieved by calling the [get employment benefit offers](https://developer.remote.com/reference/get_index_benefit_offer) endpoint.
-  - `employment_term`: Determines the type of employment the employee is going to be hired for. The choice is between `fixed` and `indefinite`.
-  - `region_slug`: This is a required parameter that represents a specific geographical region within a country.
-  - `regional_to_employer_exchange_rate`: Represents the exchange rate used to convert amounts from a regional/local currency to the employer's billing currency.
-  - `title`: This is a string that you can use to give the employment a suitable title.
-- `include_benefits`: When set to true, it includes `annual_benefits_total` and `monthly_benefits_total` within `employer_currency_costs` and `regional_currency_costs`. These amounts are reflected in the overall estimate totals.
-- `include_cost_breakdown`: When set to true, it includes detailed breakdown for annual and monthly contributions breakdown and extra statutory payments breakdown.
+* `employer_currency_slug`: Represents the currency slug of the employer.
+* `employments`: Contains the employment object for which cost estimation is required. Multiple employments can be mentioned but at least one is required.
+  * `age`: Age of the employee for which cost estimation is required.
+  * `annual_gross_salary`: Refers to the decided annual salary of the employee.
+  * `annual_gross_salary_in_employer_currency`: Refers to the same gross annual salary but in the employer’s currency.
+  * `benefits`: Is an array that specifies employee benefits through `benefit_group_slug` and `benefit_tier_slug`. These values can be retrieved by calling the [get employment benefit offers](https://developer.remote.com/reference/get_index_benefit_offer) endpoint.
+  * `employment_term`: Determines the type of employment the employee is going to be hired for. The choice is between `fixed` and `indefinite`.
+  * `region_slug`: This is a required parameter that represents a specific geographical region within a country.
+  * `regional_to_employer_exchange_rate`: Represents the exchange rate used to convert amounts from a regional/local currency to the employer's billing currency.
+  * `title`: This is a string that you can use to give the employment a suitable title.
+* `include_benefits`: When set to true, it includes `annual_benefits_total` and `monthly_benefits_total` within `employer_currency_costs` and `regional_currency_costs`. These amounts are reflected in the overall estimate totals.
+* `include_cost_breakdown`: When set to true, it includes detailed breakdown for annual and monthly contributions breakdown and extra statutory payments breakdown.
 
 When you make the call with the required parameters, you will receive a response that includes for each employment:
 
-- Country and region details
-- Employer currency costs, including:
-  - Annual and monthly gross salary
-  - Benefits breakdown (if requested)
-  - Contributions breakdown
-  - Management fees
-  - Total costs
-- Regional currency costs with the same breakdowns as above
+* Country and region details
+* Employer currency costs, including:
+  * Annual and monthly gross salary
+  * Benefits breakdown (if requested)
+  * Contributions breakdown
+  * Management fees
+  * Total costs
+* Regional currency costs with the same breakdowns as above
 
 If you want to download this estimate, you can provide the same data in the [create PDF of cost estimation](https://developer.remote.com/reference/post_create_estimation_pdf) endpoint and get a base64 encoded PDF file.
