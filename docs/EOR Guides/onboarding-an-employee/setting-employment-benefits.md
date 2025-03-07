@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-<br>
+<br/>
 
 # Overview
 
@@ -99,13 +99,12 @@ By the end, you’ll be able to transform your UI Form using [json-schema-form](
 To better help you understand the `benefits` structure, here’s a full JSON Schema example:
 
 * Dummy example JSON Schema (click to expand)
-    <aside>
+<aside>
     🌐 **Benefits are dynamic** and can change often. All the JSON Schema examples are dummy responses and their values are not a match to reality. The structure is the important part.
-  <br>
-    </aside>
-  <br>
-  ```
-  ```
+ </aside>
+<br/>
+    
+  <br/>
 
 **Terminology**
 
@@ -270,7 +269,6 @@ These subgroups are documented under the Group `["x-jsf-presentation"].meta`. Ea
 <aside>
 🚧 ⚠️ You must have at least version **0.4.0-beta.0** of `json-schema-form`
 Related: [[json-schema-form] Usage at Remote](https://www.notion.so/json-schema-form-Usage-at-Remote-4f390236948b4b2e8b7350ebcd488ca6?pvs=21)
-
 </aside>
 
 The following demo uses React with Formik. Check [the codesandbox](https://codesandbox.io/s/json-schema-form-getting-started-z3sls?file=/src/App.js) and look for the component `FancyBenefitComponent` and how it is integrated into `createHeadlessForm()`.
