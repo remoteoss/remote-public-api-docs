@@ -28,14 +28,14 @@ This endpoint is used to define new custom fields for a company. Here's an examp
 
 In this request, you have:
 
-- `data_entry_access`: defines who can add and edit data in a custom field. Possible values are: `company_admin_only`, `employee`, or `everyone`.
-- `required`: is a boolean that defines whether this field is mandatory to fill out or not.
-- `type`: defines the type of the custom field that is being created. There are multiple types. These types are divided into three main parameters:
-  - **General fields**: supports `string`, `text`, `integer`, `date`, `boolean`, `percentage`, `decimal`, and `link`.
-  - **Single select fields**: supports choosing an item from a list. It requires a metadata object with an array of string options.
-  - **Currency fields**: supports adding currency. It requires a metadata object specifying the ISO code of the currency. For example, for US dollars, the value entered would be `USD`.
-- `visibility_scope`: determines who can view the custom field. Possible values are: `company_admin_only` and `everyone`.
-- `name`: The desired name of the custom field.
+* `data_entry_access`: defines who can add and edit data in a custom field. Possible values are: `company_admin_only`, `employee`, or `everyone`.
+* `required`: is a boolean that defines whether this field is mandatory to fill out or not.
+* `type`: defines the type of the custom field that is being created. There are multiple types. These types are divided into three main parameters:
+  * **General fields**: supports `string`, `text`, `integer`, `date`, `boolean`, `percentage`, `decimal`, and `link`.
+  * **Single select fields**: supports choosing an item from a list. It requires a metadata object with an array of string options.
+  * **Currency fields**: supports adding currency. It requires a metadata object specifying the ISO code of the currency. For example, for US dollars, the value entered would be `USD`.
+* `visibility_scope`: determines who can view the custom field. Possible values are: `company_admin_only` and `everyone`.
+* `name`: The desired name of the custom field.
 
 > :information_source: When a custom field is created through UI, you have the option to set **Profile section** as **personal details** or **job**, but through API, custom fields are automatically assigned to the **job** profile section.
 
@@ -67,8 +67,8 @@ To make a successful call, you need to know the custom ID of that specific custo
 
 There are a few important points to understand here:
 
-- For type `currency`, values need to be provided in cents as decimals (e.g., $10.50 = 1050.00).
-- For single select option, the `value` refers to the ID of the actual value. You can retrieve this ID by calling the [Lists custom fields definitions](ref:get_index_employment_custom_field) endpoint. The response will contain a snippet similar to the following:
+* For type `currency`, values need to be provided in cents as decimals (e.g., $10.50 = 1050.00).
+* For single select option, the `value` refers to the ID of the actual value. You can retrieve this ID by calling the [Lists custom fields definitions](ref:get_index_employment_custom_field) endpoint. The response will contain a snippet similar to the following:
   ```json
   "options": [
       {
@@ -84,11 +84,11 @@ There are a few important points to understand here:
   ```
   So, instead of using the label `your option 1`, you need to use the `value` instead. 
 
-**Example**: You are an admin who created a _health insurance deduction_ field with type `currency`. You can use this endpoint to add a value to it for a specific employee by passing the value in cents ($50 = 5000.00) to ensure accurate record keeping.
+**Example**: You are an admin who created a *health insurance deduction* field with type `currency`. You can use this endpoint to add a value to it for a specific employee by passing the value in cents ($50 = 5000.00) to ensure accurate record keeping.
 
-## custom_field.value_updated Webhook
+## custom\_field.value\_updated Webhook
 
-Every time there is an update in a custom field's value, the [custom_field.value_updated](ref:custom_fieldvalue_updated) webhook is triggered. It sends an object with the `employment_id` and `custom_field_id` of the custom field that was changed.
+Every time there is an update in a custom field's value, the [custom\_field.value\_updated](ref:custom_fieldvalue_updated) webhook is triggered. It sends an object with the `employment_id` and `custom_field_id` of the custom field that was changed.
 
 > :information_source: When updates are made through UI, the object is sent with the changed as well as as all unchanged fields. In that case, this webhook is only triggered for the values that were changed.
 
