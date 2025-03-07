@@ -20,12 +20,12 @@ Merge manages these integrations end-to-end and provides tools that give full vi
 
 ## Key Benefit of Building with Merge for Partners
 
-- **Easy onboarding: **Your customers seamlessly authorize integrations via a drop-in UI component—Merge Link—in your product.
-- **Continuous syncing: **Data can be synced in real time for each of your customers’ integrations.
-- **Bi-directional flow:** Merge supports read and write capabilities.
-- **One data model:** "Common Models" provide normalized, constantly synced data for all your integrations.
-- **Integrations management:** A full suite of tools—including logs, issue detection, scopes, and more—provide full visibility and control over each of your integrations.
-- **Custom fields: **Access any data you need, including custom fields. Anything you can do by building directly, you can do with Merge. 
+* **Easy onboarding:** Your customers seamlessly authorize integrations via a drop-in UI component—Merge Link—in your product.
+* **Continuous syncing:** Data can be synced in real time for each of your customers’ integrations.
+* **Bi-directional flow:** Merge supports read and write capabilities.
+* **One data model:** "Common Models" provide normalized, constantly synced data for all your integrations.
+* **Integrations management:** A full suite of tools—including logs, issue detection, scopes, and more—provide full visibility and control over each of your integrations.
+* **Custom fields:** Access any data you need, including custom fields. Anything you can do by building directly, you can do with Merge. 
 
 ## Get started
 
