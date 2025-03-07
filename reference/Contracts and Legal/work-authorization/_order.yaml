@@ -3,3 +3,4 @@
 - patch_update_work_authorization_request
 - get_index_work_authorization_request
 - work_authorizationapproved_by_manager
+- work_authorizationcancelled
