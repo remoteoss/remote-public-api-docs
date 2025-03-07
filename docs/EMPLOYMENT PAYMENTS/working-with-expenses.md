@@ -14,8 +14,8 @@ next:
 
 In this guide, you will learn:
 
-- Possible operations that can be performed on an expense
-- Meaning of the response fields
+* Possible operations that can be performed on an expense
+* Meaning of the response fields
 
 ## Before you get started
 
@@ -148,9 +148,9 @@ $ // receipt.pdf binary file content
 
 You can receive notifications for changes in expenses by subscribing to the following events:
 
-- `expense.submitted` , triggered when an approved expense is submitted to Remote;
-- `expense.updated` , triggered for any modification of an expense, except when it is deleted;
-- `expense.deleted` , triggered when an expense is deleted by an employee.
+* `expense.submitted` , triggered when an approved expense is submitted to Remote;
+* `expense.updated` , triggered for any modification of an expense, except when it is deleted;
+* `expense.deleted` , triggered when an expense is deleted by an employee.
 
 It is important to note that when an employee modifies a declined expense, it will be moved back to the `pending` status and then both `expense.submitted` and `expense.updated` events will be triggered.
 
