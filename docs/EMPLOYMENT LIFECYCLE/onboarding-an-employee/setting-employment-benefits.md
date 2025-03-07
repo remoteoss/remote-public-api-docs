@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-<br>
+<br/>
 
 # Overview
 
@@ -101,9 +101,9 @@ To better help you understand the `benefits` structure, here’s a full JSON Sch
 * Dummy example JSON Schema (click to expand)
     <aside>
     🌐 **Benefits are dynamic** and can change often. All the JSON Schema examples are dummy responses and their values are not a match to reality. The structure is the important part.
-  <br>
+  <br/>
     </aside>
-  <br>
+  <br/>
   ```
   ```
 
