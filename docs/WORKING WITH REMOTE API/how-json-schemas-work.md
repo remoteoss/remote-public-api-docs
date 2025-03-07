@@ -20,8 +20,8 @@ You’ll also learn how to create a UI form using that JSON Schema with a JavaSc
 
 Before you get started, ensure that you:
 
-- Are familiar with how to create an employment. If you’re not familiar with how to create an employment, you can [follow this guide to create your first company and first employment](https://www.notion.so/How-to-create-your-first-company-and-employment-a21d8dc07ddd407cbbacb825f318b305?pvs=21). **You will need an employment to follow the examples in this documentation.**
-- [Have received company consent to act on their behalf](https://www.notion.so/a6bb98bb1d814f85a9b8a9686ef4ba6a?pvs=21). You will need a company-scoped access token to create and manage employments.
+* Are familiar with how to create an employment. If you’re not familiar with how to create an employment, you can [follow this guide to create your first company and first employment](https://www.notion.so/How-to-create-your-first-company-and-employment-a21d8dc07ddd407cbbacb825f318b305?pvs=21). **You will need an employment to follow the examples in this documentation.**
+* [Have received company consent to act on their behalf](https://www.notion.so/a6bb98bb1d814f85a9b8a9686ef4ba6a?pvs=21). You will need a company-scoped access token to create and manage employments.
 
 # Creating a dynamic form with JSON schemas
 
@@ -75,7 +75,7 @@ $ curl --location \
 
 </aside>
 
-- (Click to expand) The entire response payload.
+* (Click to expand) The entire response payload.
   ```json
   {
     "data": {
@@ -1239,7 +1239,7 @@ $ curl --location \
 
 Since the response is quite long, let’s take a look at the `equity_compensation` property, which makes use of many of the JSON schema features. Here’s what it looks like:
 
-- (Click to expand) The `equity_compensation` property.
+* (Click to expand) The `equity_compensation` property.
   ```json
   "equity_compensation": {
     "description": "This is for tracking purposes only. Employment agreements will not include equity compensation. To offer equity, you need to work with your own lawyers and accountants to set up a plan that covers your team members.",
@@ -1337,7 +1337,7 @@ Let’s break that down. First, we have the `title` and `description`:
 }
 ```
 
-The `[title` and `description`](<https://json-schema.org/draft/2020-12/json-schema-validation.html#section-9.1>) can be used if you’re displaying this field on a UI to collect data from employees. They’re informational and don’t have any other purpose.
+The `[title` and `description`]\([https://json-schema.org/draft/2020-12/json-schema-validation.html#section-9.1](https://json-schema.org/draft/2020-12/json-schema-validation.html#section-9.1)) can be used if you’re displaying this field on a UI to collect data from employees. They’re informational and don’t have any other purpose.
 
 ### Type and properties
 
@@ -1412,7 +1412,7 @@ Next, let’s look at the conditionals defined for this `offer_equity_compensati
 }
 ```
 
-The `[allOf` keyword](<https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof>) accepts multiple validation rules. **ALL** must be satisfied. This one only has one conditional, using the [if/then/else](https://json-schema.org/understanding-json-schema/reference/conditionals.html#if-then-else) mechanism. It reads like this:
+The `[allOf` keyword]\([https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof](https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof)) accepts multiple validation rules. **ALL** must be satisfied. This one only has one conditional, using the [if/then/else](https://json-schema.org/understanding-json-schema/reference/conditionals.html#if-then-else) mechanism. It reads like this:
 
 If the `offer_equity_compensation` property has the value `yes`,
 
@@ -1427,28 +1427,28 @@ Otherwise, these three properties are not allowed to be sent.
 
 ### **Watch out for additional conditionals**
 
-Usually, you’ll find a lot of validation rules in a JSON Schema. At Remote we use the `[allOf`, `oneOf`, and `anyOf` keywords](<https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof>) to compose multiple validations.
+Usually, you’ll find a lot of validation rules in a JSON Schema. At Remote we use the `[allOf`, `oneOf`, and `anyOf` keywords]\([https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof](https://json-schema.org/understanding-json-schema/reference/combining.html?highlight=allof#allof)) to compose multiple validations.
 
 For more insights about validations, check [Understanding JSON Schema validation errors](https://www.notion.so/Understanding-JSON-Schema-validation-errors-1452e8fd25394d92b0f539619d757e37?pvs=21).
 
 ## Custom Keywords and `x-jsf-*` prefix
 
-JSON Schema's purpose is to _annotate_ and _validate_ the structure of a JSON document, however, currently, it doesn't have any official spec when it comes to _UI representation_.
+JSON Schema's purpose is to *annotate* and *validate* the structure of a JSON document, however, currently, it doesn't have any official spec when it comes to *UI representation*.
 
 That's why you’ll find JSON Schemas with a few extra **custom keywords,** that are parsed by `json-schema-form`. We are currently renaming all the custom keywords to have the [recommended `x-` prefix](https://json-schema.org/blog/posts/custom-annotations-will-continue), plus a scoped prefix `jsf-`. 
 
 List of custom keywords:
 
-- `x-jsf-presentation` - used at each schema property (field)
-  - Previously called `presentation` (migration in progress)
-- `x-jsf-errorMessage` - used at each schema property (field)
-  - Previously called `errorMessage`
-- `x-jsf-order` - used at each schema root and property of type object (fieldset).
-  - Replaced `presentation.position` (migration in progress)
+* `x-jsf-presentation` - used at each schema property (field)
+  * Previously called `presentation` (migration in progress)
+* `x-jsf-errorMessage` - used at each schema property (field)
+  * Previously called `errorMessage`
+* `x-jsf-order` - used at each schema root and property of type object (fieldset).
+  * Replaced `presentation.position` (migration in progress)
 
 ### Custom Keywords and `x-jsf-` prefix
 
-JSON Schema's purpose is to _annotate_ and _validate_ the structure of a JSON document, however, currently, it doesn't have any official spec when it comes to _UI representation_.
+JSON Schema's purpose is to *annotate* and *validate* the structure of a JSON document, however, currently, it doesn't have any official spec when it comes to *UI representation*.
 
 That's why you’ll find a few extra **custom keywords,** such as `x-jsf-presentation`.  These keywords are not part of the JSON schema specification, that’s why the use the [recommended `x-` prefix](https://json-schema.org/blog/posts/custom-annotations-will-continue). 
 
@@ -1506,8 +1506,8 @@ If you were using the hardcoded version, please follow the migration guide:
 
 In this example, we will investigate how the library works with JSON schemas using a codesandbox demo. The demo uses React, but there’s no requirement for you to do so.
 
-- 🕹 [Codesandbox demo](https://codesandbox.io/s/json-schema-form-getting-started-z3sls) - Fork it to follow along more easily.
-- 🎥 [Video walkthrough](https://www.loom.com/share/bcbe8bcdbacf4f7c9ec5bf1608c49451) - An alternative to the written docs below.
+* 🕹 [Codesandbox demo](https://codesandbox.io/s/json-schema-form-getting-started-z3sls) - Fork it to follow along more easily.
+* 🎥 [Video walkthrough](https://www.loom.com/share/bcbe8bcdbacf4f7c9ec5bf1608c49451) - An alternative to the written docs below.
 
 The demo already comes with a sample schema, located in the `schema.json` file. Its contents are a fragment of what you receive as a response from the [show form schema endpoint](https://gateway.remote.com/v1/docs/openapi.html#tag/Countries/operation/get_show_form_country).
 
@@ -1583,13 +1583,13 @@ function myForm() {
 
 </aside>
 
-The `validate` prop callback is called by Formik whenever the values in our form fields change. Use it to call `handleValidation`, which dynamically _mutates_ the `fields` and returns any errors to be passed back to Formik.
+The `validate` prop callback is called by Formik whenever the values in our form fields change. Use it to call `handleValidation`, which dynamically *mutates* the `fields` and returns any errors to be passed back to Formik.
 
 ### Fields
 
 If you open the “Console” in the Codesandbox “Browser”, you can see the `fields` logged.
 
-- Here’s what the Fields format looks like for the `equity_compensation` property we were looking at earlier (click to expand)
+* Here’s what the Fields format looks like for the `equity_compensation` property we were looking at earlier (click to expand)
   ```json
   {
     "inputType": "fieldset",
@@ -1776,7 +1776,7 @@ JSON Schema errors might be hard to interpret. We highly recommend you check [js
 
 Below it’s a JSON Schema based on the `equity_compensation`. Let’s see some possible errors:
 
-- JSON Schema example
+* JSON Schema example
   ```json
   {
     "properties": {
@@ -1960,7 +1960,7 @@ Explanation: The data is valid, so there are no errors.
 // Other validators: "equity_cliff: is invalid"
 ```
 
-Explanation: When a JSON Schema declares a property as `false`, (in this case inside the `else` conditional) it means it’s not allowed, even as `null`. In this case, as offer_equity_compensation is `"no"`, the equity_cliff is disallowed.
+Explanation: When a JSON Schema declares a property as `false`, (in this case inside the `else` conditional) it means it’s not allowed, even as `null`. In this case, as offer\_equity\_compensation is `"no"`, the equity\_cliff is disallowed.
 
 ```json
 {
