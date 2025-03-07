@@ -14,8 +14,8 @@ next:
 
 In this guide, you will learn how to:
 
-- Register, update and delete a webhook
-- Test webhooks in the sandbox environment
+* Register, update and delete a webhook
+* Test webhooks in the sandbox environment
 
 ## Prerequisites
 
@@ -86,8 +86,8 @@ To test a webhook in sandbox, you can use the `POST /sandbox/webhook-callbacks/t
 
 When developing your integration, you’ll usually be working with a locally running server. Your local server will typically accept connections `http://localhost:xxxx`, but our servers can’t send webhooks directly to your local server since your local server is not exposed to the Internet. We recommend using a reverse proxy or a tunneling service such as [ngrok](https://ngrok.com/docs/secure-tunnels/tunnels/http-tunnels#local-https) to forward requests to your local server.
 
-> :red_circle: **We only recommend using _ngrok_ when testing in the Sandbox environment. Do not use the free version of _ngrok_ in production**, as ngrok assigns URLs randomly.  
-> If you forget to delete a registered webhook callback after shutting down the _ngrok_ service, your randomly-assigned _ngrok_ URL may get assigned to another free _ngrok_ user, in which case your webhook data would get sent there.
+> :red_circle: **We only recommend using*ngrok* when testing in the Sandbox environment. Do not use the free version of *ngrok* in production**, as ngrok assigns URLs randomly.\
+> If you forget to delete a registered webhook callback after shutting down the *ngrok* service, your randomly-assigned *ngrok* URL may get assigned to another free *ngrok* user, in which case your webhook data would get sent there.
 
 ### Example: Testing `payslip.released` webhook event type
 
@@ -118,5 +118,5 @@ With the identifier, you can query the Remote API to get the most recent version
 
 > :information_source: The sample payslip file is only displayed for testing purposes since it can take some time to have payslips in the test environment, and it does not reflect an actual payslip, as these may have different formats and information depending on each country.
 
-When you’re ready to release your integration, replace the domain with `https://gateway.remote.com`.  
+When you’re ready to release your integration, replace the domain with `https://gateway.remote.com`.\
 You can find the API documentation for the `/v1/webhook-callbacks` endpoint [here](https://remote.com/resources/api/reference#tag/Webhook-Callbacks).
