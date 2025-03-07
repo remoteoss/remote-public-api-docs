@@ -26,9 +26,9 @@ The one-minute time window starts counting from the first request. After one min
 
 The following three headers are always present in authenticated requests, regardless of whether it's successful. 
 
-- `x-ratelimit-count`: the number of requests performed within the rate limit period. This counter resets every time `x-ratelimit-reset` reaches `0`.
-- `x-ratelimit-remaining`: the number of requests you can make before you have to wait for rate limit period to reset. This counter decrements to `0`, and resets after `x-ratelimit-reset` reaches `0`.
-- `x-ratelimit-reset`**:** the number of milliseconds before your remaining number of requests (`x-ratelimit-remaining`) resets to the maximum limit and the number of requests you've made within the current rate limit period (`x-ratelimit-count`) resets back to `0`.
+* `x-ratelimit-count`: the number of requests performed within the rate limit period. This counter resets every time `x-ratelimit-reset` reaches `0`.
+* `x-ratelimit-remaining`: the number of requests you can make before you have to wait for rate limit period to reset. This counter decrements to `0`, and resets after `x-ratelimit-reset` reaches `0`.
+* `x-ratelimit-reset`**:** the number of milliseconds before your remaining number of requests (`x-ratelimit-remaining`) resets to the maximum limit and the number of requests you've made within the current rate limit period (`x-ratelimit-count`) resets back to `0`.
 
 **Example of a successful response, containing the rate limit headers**
 
