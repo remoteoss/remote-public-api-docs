@@ -36,7 +36,7 @@ This means you must **multiply the input value by 100** before sending it to the
 
 ## Currency
 
-In some endpoints, you’ll be asked to also specify the currency code. Unless said otherwise, the currency code follows the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217) with _three-letter code_. For example, `"EUR"`, `"USD"`, `"GBP"`, etc… 
+In some endpoints, you’ll be asked to also specify the currency code. Unless said otherwise, the currency code follows the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217) with *three-letter code*. For example, `"EUR"`, `"USD"`, `"GBP"`, etc… 
 
 ## JSON Schemas
 
@@ -117,6 +117,6 @@ fields.map(field) => {
 
 When you build your UI Form, always remember the following things, regardless if you use the  [`json-schema-form`](https://github.com/remoteoss/json-schema-form) library or not.
 
-- Before sending an input value to the API, **multiply the input value by 100.** Otherwise, you’ll be sending values 100x smaller than expected.
-- When pre-filling an input from the API, always **divide the API value by 100.** Otherwise, you’ll be showing an input with a value 100x bigger than expected.
-- We highly recommend you have **strong automated tests in your Money fields**, otherwise, you might be sending incorrect values. Imagine paying a salary 100 smaller than expected! 😱
+* Before sending an input value to the API, **multiply the input value by 100.** Otherwise, you’ll be sending values 100x smaller than expected.
+* When pre-filling an input from the API, always **divide the API value by 100.** Otherwise, you’ll be showing an input with a value 100x bigger than expected.
+* We highly recommend you have **strong automated tests in your Money fields**, otherwise, you might be sending incorrect values. Imagine paying a salary 100 smaller than expected! 😱
