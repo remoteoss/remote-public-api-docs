@@ -18,21 +18,7 @@ The flow is extensive but enables Remote and the API Partner to exchange tokens 
 
 The flow described below enables an existing Remote Company to grant permissions for an API Partner (through the partner's Client Application) to manage its resources. This sequence diagram shows a visual of the flow described below.
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/1c8f75c2baf2e498c551b7f44e795995a8380d571039116ce36448ec530afb8f-authorization_code_flow.png",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/1c8f75c2baf2e498c551b7f44e795995a8380d571039116ce36448ec530afb8f-authorization_code_flow.png" />
 
 > :information_source: Passing the `access_token` in the Authorization header is the only way to act on behalf of a Company Admin via the Remote API.
 
@@ -50,11 +36,11 @@ https://gateway.remote-sandbox.com/auth/oauth2/authorize?<configuration query st
 
 Here are the allowed configuration query strings:
 
-- `client_id`: It's a **required** param. API Partners should provide their `CLIENT_ID` in plain text. This is the same client ID used in the Client Credentials Flow. 
+* `client_id`: It's a **required** param. API Partners should provide their `CLIENT_ID` in plain text. This is the same client ID used in the Client Credentials Flow. 
   > :information_source: Please, notice that the `CLIENT_SECRET` **should never be exposed externally**. The `CLIENT_ID` is the sole piece of information that must be used in this case.
-- `redirect_uri`: It's a **required** param. In the process of registering the API Credentials, API Partners are asked about the redirect URIs. For security reasons, we only allow URIs that exactly match one of the provided during Client Registration.
-- `state`: It's a **required** param. This parameter is crucial for security. The API Partner must generate a random string and pass it on the `state` param. When the Remote API redirects the user to the provided `redirect_uri`, it will include the untouched `state` value so that the API Partner can ensure the request's origin is trustful.
-- `scope`: This is an optional param. The scope tweak which permissions are being granted with the authorization. For now, the only valid value is `https://gateway.remote.com/company.manage` which grants permissions for managing the company data and its employments. The value **doesn't change** if you are using the sandbox domain.
+* `redirect_uri`: It's a **required** param. In the process of registering the API Credentials, API Partners are asked about the redirect URIs. For security reasons, we only allow URIs that exactly match one of the provided during Client Registration.
+* `state`: It's a **required** param. This parameter is crucial for security. The API Partner must generate a random string and pass it on the `state` param. When the Remote API redirects the user to the provided `redirect_uri`, it will include the untouched `state` value so that the API Partner can ensure the request's origin is trustful.
+* `scope`: This is an optional param. The scope tweak which permissions are being granted with the authorization. For now, the only valid value is `https://gateway.remote.com/company.manage` which grants permissions for managing the company data and its employments. The value **doesn't change** if you are using the sandbox domain.
 
 Here's an example of how to build a valid authorization URL:
 
@@ -99,8 +85,8 @@ The Company Admin is able to perform one of two actions: **approve** or **deny**
 
 After clicking Approve, the Authorization Server redirects the Company Admin to the URL provided in the `redirect_uri` param. It will, however, add additional query parameters to indicate that the request was successful. They are:
 
-- `state`: it contains the same value passed for the authorization endpoint described in section 1.
-- `code`: this is a token that must be exchanged for the authorization's `refresh_token`. This token doesn't need to be stored as it is for one-time use and expires within 5 minutes.
+* `state`: it contains the same value passed for the authorization endpoint described in section 1.
+* `code`: this is a token that must be exchanged for the authorization's `refresh_token`. This token doesn't need to be stored as it is for one-time use and expires within 5 minutes.
 
 The redirect URL would look like this:
 
@@ -118,14 +104,14 @@ After receiving a successful callback, the [Client](https://www.rfc-editor.org/r
 
 The exchange happens in a `POST` request to the Authorization Server as follows:
 
-- Send a `POST` request to `https://gateway.remote-sandbox.com/auth/oauth2/token`
-- Include the authorization header with basic authentication encoded with Base64:
-  - Generate the Base64 with both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
-  - Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
-- Include the `Content-Type: application/x-www-form-urlencoded` header in the request
-- In the payload, you need to tell the grant type and the code:
-  - `grant_type` filled with `authorization_code` — it's a constant value
-  - `code` filled with the value in the callback's query string (in the 2a step)
+* Send a `POST` request to `https://gateway.remote-sandbox.com/auth/oauth2/token`
+* Include the authorization header with basic authentication encoded with Base64:
+  * Generate the Base64 with both credentials separated by a colon (:) as shown here — `<client_id>:<client_secret>`
+  * Use the header `Authorization: Basic <client_id_and_client_secret_encoded_in_base64>`
+* Include the `Content-Type: application/x-www-form-urlencoded` header in the request
+* In the payload, you need to tell the grant type and the code:
+  * `grant_type` filled with `authorization_code` — it's a constant value
+  * `code` filled with the value in the callback's query string (in the 2a step)
 
 Assuming your `CLIENT_ID=your_client_id` and `CLIENT_SECRET=your_client_secret`, an example of what your request should look like is shown below.
 
@@ -170,9 +156,9 @@ When the `access_token` expires, the Client Application needs to request a new o
 
 As mentioned earlier, during steps 8 and 9, the Company Admin has the option to either approve or deny the integration. If the Company Admin clicks "Deny", the Authorization Server redirects the session to the provided `redirect_uri` with three query strings. They are:
 
-- `error`: the value is always “_denied_.”
-- `error_message`: the value is "_The authorization was denied._"
-- `state`: it contains the same value passed for the authorization endpoint described in section 1.
+* `error`: the value is always “*denied*.”
+* `error_message`: the value is "*The authorization was denied.*"
+* `state`: it contains the same value passed for the authorization endpoint described in section 1.
 
 The redirect URL would look like this:
 
