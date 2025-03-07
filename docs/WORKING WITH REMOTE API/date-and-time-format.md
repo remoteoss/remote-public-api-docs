@@ -18,21 +18,7 @@ Fields in the Remote API will frequently make use of Date and Time values. Howev
 
 The ISO8601 date and time format consists of two components: The date component and the time component. Here’s an example of a date and time value represented in ISO8601 format:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/52e4256-image.jpeg",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/52e4256-image.jpeg" />
 
 <br />
 
@@ -42,21 +28,7 @@ The date and time components are **always** separated by the letter `T`. The tim
 
 We can represent the date and time example above with a more generic format, which is generally what you will see in our documentation:
 
-[block:image]
-{
-  "images": [
-    {
-      "image": [
-        "https://files.readme.io/8c51922-image_1.jpeg",
-        "",
-        ""
-      ],
-      "align": "center"
-    }
-  ]
-}
-[/block]
-
+<Image align="center" src="https://files.readme.io/8c51922-image_1.jpeg" />
 
 ## Providing Only Date or Only Time Values
 
