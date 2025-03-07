@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-<br>
+<br/>
 
 The OAuth2 [Authorization Code Flow](https://www.notion.so/Authorization-Code-Flow-aedec3b9e42b46d2bf7afbffe601662d?pvs=21) allows Company Admins to connect their accounts securely with a Remote API Partner.
 
