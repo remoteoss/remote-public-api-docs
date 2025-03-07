@@ -1,3 +1,4 @@
 - get_show_probation_completion_letter
 - post_create_probation_completion_letter
 - employmentprobation_completion_lettercancelled
+- employmentprobation_completion_lettercompleted
