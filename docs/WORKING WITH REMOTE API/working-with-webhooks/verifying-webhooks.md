@@ -14,8 +14,8 @@ next:
 
 This article shows:
 
-- What security features Remote provides for webhooks
-- How webhooks can be verified
+* What security features Remote provides for webhooks
+* How webhooks can be verified
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ Before you get started, you should be familiar with [registering webhook callbac
 
 ## Webhook Security Features
 
-When you have an endpoint in your system that can accept requests from the outside world, it’s possible that bad actors will attempt to exploit this endpoint. This is a problem especially when such an endpoint accepts _and_ modifies data in your system.
+When you have an endpoint in your system that can accept requests from the outside world, it’s possible that bad actors will attempt to exploit this endpoint. This is a problem especially when such an endpoint accepts *and* modifies data in your system.
 
 To overcome this problem, you need a way to verify requests that are made to this endpoint, so that you can differentiate bad actors from expected requests. The Remote API allows you to verify the authenticity of a webhook request by using cryptographically-signed signatures.
 
@@ -61,7 +61,7 @@ When you receive a webhook request from Remote, it includes 2 custom HTTP header
 
 ### The Webhook Timestamp
 
-The webhook timestamp is a Unix timestamp of millisecond precision. Remote uses it to generate part of the signature sent in `X-Remote-Signature`. This timestamp represents the _first_ time Remote makes an attempt to send the webhook request. Once you verify the signature in `X-Remote-Signature`, you can use this timestamp to ignore old requests.
+The webhook timestamp is a Unix timestamp of millisecond precision. Remote uses it to generate part of the signature sent in `X-Remote-Signature`. This timestamp represents the *first* time Remote makes an attempt to send the webhook request. Once you verify the signature in `X-Remote-Signature`, you can use this timestamp to ignore old requests.
 
 > :information_source: Remote retries sending webhook requests if the recipient (i.e. the URL you provided for when registering the webhook callback) responds with `4xx` or `5xx`. In such cases, an old, retried webhook request will have an old timestamp, while a new webhook request for the same type of event will have a newer timestamp.
 >
@@ -71,9 +71,9 @@ The webhook timestamp is a Unix timestamp of millisecond precision. Remote uses 
 
 The webhook signature is a cryptographically-signed hash that is unique to every webhook request. Remote uses the following to generate the signature:
 
-- A [signing key](#the-signing-key) 
-- The unformatted, raw webhook request body
-- The timestamp included in the `X-Remote-Timestamp` header
+* A [signing key](#the-signing-key) 
+* The unformatted, raw webhook request body
+* The timestamp included in the `X-Remote-Timestamp` header
 
 Remote uses the Hash-based Message Authentication Code (HMAC) cryptographic technique to create these signatures, with SHA256 as the hash function. The signature included in the `X-Remote-Signature` header is Base 16 encoded.
 
@@ -127,7 +127,7 @@ From this webhook request, you would need the following:
    ```json
    {"company_id":"9e88cdac-4e57-46ca-a5a8-580150935cd8","completed_task":{"action":"identity_verification","completed_at":"2023-02-16T07:52:26Z","description":"To help us keep you and our platform safe.","name":"Verify your identity","required":true,"status":"completed"},"employment_id":"b6e66f7c-9026-4afc-9f43-37bb31a8e509","event_type":"employment.onboarding_task.completed"}
    ```
-   > :information_source: It's important that the raw request is unformatted. Otherwise, you won't get the same signature as the one Remote sends you.  
+   > :information_source: It's important that the raw request is unformatted. Otherwise, you won't get the same signature as the one Remote sends you.\
    > One way to ensure you’re using the raw request body is to compare its length to the `Content-Length` header. If they match, then you have the right data for the signature.
 2. The `X-Remote-Timestamp`: `1677816097219`
 3. The `X-Remote-Signature`: `e3f4092f158983aea32ab25f6fecc59f64b26d45fadbed6409893f3a882abef7`
