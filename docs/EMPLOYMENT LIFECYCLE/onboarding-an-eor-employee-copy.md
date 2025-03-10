@@ -18,8 +18,8 @@ next:
 
 Before you begin, ensure that you meet the following requirements:
 
-* You know the process of creating an employment record. If you need guidance, refer to [this guide on creating your first company and employment]().
-* You have obtained [company consent to act on their behalf](). A company-scoped access token is required to create and manage employments.
+* You know the process of creating an employment record. If you need guidance, refer to [this guide on creating your first company and employment](https://developer.remote.com/docs/creating-a-company#/).
+* You have obtained [company consent to act on their behalf](https://developer.remote.com/docs/getting-company-consent#/). A company-scoped access token is required to create and manage employments.
 
 ## Create employment
 
@@ -35,7 +35,7 @@ First, you will need to provide the employment's "basic information". The Remote
 
 #### Using JSON schema for expected payload
 
-The Remote API uses JSON schemas to define the expected basic information payload format. You can retrieve the `employment_basic_information` JSON schema for your country using the [show form schema endpoint](). This endpoint required two parameters: `country_code` and `form`. Let's say, your country of employment is Canada, your request will look like:
+The Remote API uses JSON schemas to define the expected basic information payload format. You can retrieve the `employment_basic_information` JSON schema for your country using the [show form schema endpoint](https://developer.remote.com/reference/get_show_form_country#/). This endpoint required two parameters: `country_code` and `form`. Let's say, your country of employment is Canada, your request will look like:
 
 ```curl
 $ curl --location \
@@ -45,14 +45,268 @@ $ curl --location \
 
 The resulting JSON schema provides the required fields, labels, descriptions, and validation rules.
 
-\{show json schema form here}
+```json
+{
+  "data": {
+    "additionalProperties": false,
+    "allOf": [
+      {
+        "else": {
+          "properties": {
+            "seniority_date": false
+          }
+        },
+        "if": {
+          "properties": {
+            "has_seniority_date": {
+              "const": "yes"
+            }
+          },
+          "required": [
+            "has_seniority_date"
+          ]
+        },
+        "then": {
+          "required": [
+            "seniority_date"
+          ]
+        }
+      }
+    ],
+    "properties": {
+      "department": {
+        "properties": {
+          "id": {
+            "description": "(Optional) Select a department or create one.",
+            "oneOf": [
+              {
+                "const": null
+              }
+            ],
+            "title": "Department",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-jsf-presentation": {
+              "creatableOn": "name",
+              "inputType": "select",
+              "meta": "departments",
+              "placeholder": "Search or create a department..."
+            }
+          },
+          "name": {
+            "description": "Name of the department to be created if none is selected",
+            "maxLength": 255,
+            "title": "Department name",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-jsf-presentation": {
+              "inputType": "text"
+            }
+          }
+        },
+        "title": "Department",
+        "type": [
+          "object",
+          "null"
+        ],
+        "x-jsf-order": [
+          "id",
+          "name"
+        ],
+        "x-jsf-presentation": {
+          "inputType": "fieldset"
+        }
+      },
+      "email": {
+        "description": "This is how the employee will access their account.",
+        "format": "email",
+        "maxLength": 255,
+        "title": "Personal email",
+        "type": "string",
+        "x-jsf-presentation": {
+          "inputType": "email"
+        }
+      },
+      "has_seniority_date": {
+        "description": "If the employee started working for your company before being added to Remote, then select Yes.",
+        "oneOf": [
+          {
+            "const": "yes",
+            "title": "Yes"
+          },
+          {
+            "const": "no",
+            "title": "No"
+          }
+        ],
+        "title": "Does the employee have a seniority date?",
+        "type": "string",
+        "x-jsf-presentation": {
+          "direction": "row",
+          "inputType": "radio"
+        }
+      },
+      "job_title": {
+        "description": "We can hire most roles but there are some we cannot support. This includes licensed roles, blue collar workers, and employees with certain C-level job titles.",
+        "maxLength": 255,
+        "pattern": "\\S",
+        "title": "Job title",
+        "type": "string",
+        "x-jsf-presentation": {
+          "inputType": "text"
+        }
+      },
+      "manager": {
+        "properties": {
+          "id": {
+            "description": "(Optional) The person who will manage this employee day-to-day on the Remote platform.",
+            "oneOf": [
+              {
+                "const": "48359c5f-ff4e-4a2c-83e9-5c6f6f22f8bb",
+                "title": "Easha Abid",
+                "x-jsf-presentation": {
+                  "meta": {
+                    "assigned_roles": [
+                      {
+                        "data_scope": "all",
+                        "name": "Owner",
+                        "slug": "6541dadb-d3e0-45a0-9e32-094df0e5ce95",
+                        "type": "owner"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "const": null
+              }
+            ],
+            "title": "Manager",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-jsf-presentation": {
+              "inputType": "select",
+              "meta": "team_members",
+              "placeholder": "Select a manager"
+            }
+          }
+        },
+        "title": "Manager",
+        "type": [
+          "object",
+          "null"
+        ],
+        "x-jsf-order": [
+          "id"
+        ],
+        "x-jsf-presentation": {
+          "inputType": "fieldset"
+        }
+      },
+      "name": {
+        "description": "Full employee name as it appears on identification document.",
+        "maxLength": 255,
+        "pattern": "\\S",
+        "title": "Full name",
+        "type": "string",
+        "x-jsf-presentation": {
+          "inputType": "text"
+        }
+      },
+      "provisional_start_date": {
+        "description": "The minimum onboarding time for Canada is 2 working days. We will confirm the start date once you invite the employee to do the self-enrollment. We strongly recommend a later start date if you plan to conduct background checks and want to lower termination risks and costs due to unsatisfactory results.",
+        "format": "date",
+        "maxLength": 255,
+        "title": "Provisional start date",
+        "type": "string",
+        "x-jsf-logic-validations": [
+          "blocked_date_validation"
+        ],
+        "x-jsf-presentation": {
+          "blockedDates": [],
+          "inputType": "date",
+          "meta": {
+            "mot": 2
+          },
+          "minDate": "2025-03-12",
+          "softBlockedDates": []
+        }
+      },
+      "seniority_date": {
+        "description": "Please indicate if different from contract start date",
+        "format": "date",
+        "title": "Seniority date",
+        "type": [
+          "string",
+          "null"
+        ],
+        "x-jsf-presentation": {
+          "inputType": "date"
+        }
+      },
+      "work_email": {
+        "description": "The employee's company email. For example, jane@company.com.",
+        "format": "email",
+        "maxLength": 255,
+        "title": "Work email",
+        "type": "string",
+        "x-jsf-presentation": {
+          "inputType": "email"
+        }
+      }
+    },
+    "required": [
+      "name",
+      "email",
+      "job_title",
+      "provisional_start_date",
+      "has_seniority_date"
+    ],
+    "type": "object",
+    "x-jsf-logic": {
+      "validations": {
+        "blocked_date_validation": {
+          "errorMessage": "Date is blocked due to the holiday season, and the limited availability of internal/external providers to process onboarding, payroll and benefits enrollments",
+          "rule": {
+            "!": {
+              "in": [
+                {
+                  "var": "provisional_start_date"
+                },
+                []
+              ]
+            }
+          }
+        }
+      }
+    },
+    "x-jsf-order": [
+      "name",
+      "email",
+      "work_email",
+      "job_title",
+      "department",
+      "provisional_start_date",
+      "has_seniority_date",
+      "seniority_date",
+      "manager"
+    ]
+  }
+}
+```
 
 > :warning: Since employment data schemes are dynamic, we highly recommend dynamically generating UI forms when using the Remote API in production. Learn more from [How JSON Schemas Work](doc:how-json-schemas-work) guide.
 
 #### Basic information constraints
 
 1. **Understanding`provisional_start_date` validations**\
-   While JSON schemas define validation rules for most fields, `provisional_start_date` includes additional complex rules that are only enforced by the API when calling the [create employment]() endpoint. Here's an example schema snippet:
+   While JSON schemas define validation rules for most fields, `provisional_start_date` includes additional complex rules that are only enforced by the API when calling the [create employment](https://developer.remote.com/reference/post_create_employment-2#/) endpoint. Here's an example schema snippet:
    ```json
    {
      "title": "Provisional start date",
@@ -121,12 +375,13 @@ Below is a list of possible stages in the employment lifecycle, represented by t
 * `employment_creation`: This is the initial stage when required fields are still missing. Employment data can be submitted once using [Create employment](ref:post_create_employment-2)and later completed via [Update employment](ref:patch_update_employment-2). Once all required information is provided, the stage automatically advances to `employment_self_enrollment`.
 * `employment_self_enrollment`: At this stage, the employee or contractor must log in to the Remote platform and complete the necessary forms, which vary by country. Some information can be pre-filled with the [Update employment](ref:patch_update_employment-2) endpoint. Refer to the API specification for details.
 * `right_to_work_check`: Remote verifies the employee's or contractor's work eligibility for the specified country. After passing this check, Remote will facilitate contract signing. There's no need for Remote API at this stage.
-* `contract_signing`: Once self-enrollment (and, the right-to-work check, if applicable) is complete, the employee remains in this stage until both parties sign the Employment Agreement Contract. This process takes place outside of the Remote API with Remote assisting as needed.
-* `remote_enrollment`: After contract signing is done, Remote handles benefits enrollment, payroll setup, and other administrative steps. No API action is required at this time. This is the final step before employment begins.
+* `contract_signing`: Once self-enrolment (and, the right-to-work check, if applicable) is complete, the employee remains in this stage until both parties sign the Employment Agreement Contract. This process takes place outside of the Remote API with Remote assisting as needed.
+* `remote_enrollment`: After contract signing is done, Remote handles benefits enrolment, payroll setup, and other administrative steps. No API action is required at this time. This is the final step before employment begins.
 * `onboarded`: The employee is officially ready to start work.
 * `offboarded`: The employment is archived, and the employee is offboarded.
 
   The transition to the `offboarded` stage takes time, as it requires both the employment to be archived and the `termination_date` to be reached. Here are some edge cases:
+
   * **Employee initiated resignation after`provisional_start_date`** :\
     If the employee resigns through Remote's platform and their `termination_date` is **after** the `provisional_start_date`, the `employment_lifecycle_stage` remains `onboarded` until the `termination_date` is reached.
     Once this `termination_date` passes, the employment status changes to `archived`, and the lifecycle stage is updated to `offboarded`.
@@ -204,7 +459,7 @@ Here are some new fields that you will notice in this definition:
 
 The `employment_lifecycle_stage` field tracks the employment's progress through different stages. Learn more from the [employment lifecycle stages](https://developer.remote.com/docs/employment-lifecycle-stages#/employment-lifecycle-stage) section.
 
-> **Sandbox testing**:
+> :test_tube: **Sandbox testing**:
 >
 > When providing an email address in sandbox environment, it is recommended to use a unique, valid email that can receive messages. This allows you to verify that the employee is receiving emails as expected.
 >
@@ -216,8 +471,8 @@ Now that we have an employment, we can get started with its onboarding.
 
 When an employment record is created, its initial `employment_lifecycle_stage` is `employment_creation`. To move to the next stage, you need to update the employment record to provide the following key details:
 
-* `contract_details`: This field contains employment contract information, which varies by country. To obtain the necessary fields for a specific country, you can query the [show form schema]() endpoint, passing both `country_code` and `contract_details` as path parameters.
-* `pricing_plan_details`: To obtain the necessary fields, you can query the [show form schema]() endpoint by passing the `country_code` and `pricing_plan_details` as the form type.
+* `contract_details`: This field contains employment contract information, which varies by country. To obtain the necessary fields for a specific country, you can query the [show form schema](https://developer.remote.com/reference/get_show_form_country#/) endpoint, passing both `country_code` and `contract_details` as path parameters.
+* `pricing_plan_details`: To obtain the necessary fields, you can query the [show form schema](https://developer.remote.com/reference/get_show_form_country#/) endpoint by passing the `country_code` and `pricing_plan_details` as the form type.
 
 You can provide these details using the [update employment](https://developer.remote.com/reference/patch_update_employment) endpoint. An already created employment, that is not deleted can be updated using this endpoint.
 
@@ -272,7 +527,7 @@ Once all the required data has been sent, you can proceed with inviting the empl
 
 ## Show employment
 
-After the invitation has been sent, if you want to check the status of the employment, you can call the [show employment]() endpoint and focus on `employment_lifecycle_stage` and `status` values.
+After the invitation has been sent, if you want to check the status of the employment, you can call the [show employment](https://developer.remote.com/reference/get_show_employment#/) endpoint and focus on `employment_lifecycle_stage` and `status` values.
 
 ```json
 {
