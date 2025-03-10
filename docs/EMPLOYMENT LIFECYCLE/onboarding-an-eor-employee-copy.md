@@ -37,7 +37,7 @@ First, you will need to provide the employment's "basic information". The Remote
 
 The Remote API uses JSON schemas to define the expected basic information payload format. You can retrieve the `employment_basic_information` JSON schema for your country using the [show form schema endpoint](). This endpoint required two parameters: `country_code` and `form`. Let's say, your country of employment is Canada, your request will look like:
 
-```
+```curl
 $ curl --location \
        --header 'Authorization: Bearer eyJraWQiO...' \
        --request GET 'https://gateway.remote-sandbox.com/v1/countries/CAN/employment_basic_information'
@@ -68,8 +68,8 @@ The resulting JSON schema provides the required fields, labels, descriptions, an
    1. **Minimum onboarding time (MOT)**: Each country has a minimum number of working days required to onboard an employee before their start date. The `meta.mot` field defines this in the schema. For example, if today is March 10 and the MOT is 3 days, then the selected date needs to be March 13 or after. This is included in the JSON Schema above.
    2. **Weekends**: Some countries do not allow start dates on weekends, which may differ globally.
    3. **Holidays**: National holidays may restrict start dates.
-   4. **Arbitrary dates**: Certain days (e.g., Christmas Eve) may be disallowed.
-   The Remote API enforces these rules and if a request violates any of them, an error response will explain the issue.
+   4. **Arbitrary dates**: Certain days (e.g., Christmas Eve) may be disallowed.\
+      The Remote API enforces these rules and if a request violates any of them, an error response will explain the issue.
 2. **Validation flow**\
    The onboarding process may take several days. You can use `meta.mot` to implement an expiration system that notifies customers if a selected start date becomes invalid. For example, let's say the MOT is 3 days, today is Monday and they selected the start date for Friday. The days have passed and now it’s Thursday but the customer hasn’t finished the flow yet. The start date is no longer valid, so through `meta.mot`, you can automatically notify your customer about it.
 
@@ -80,9 +80,9 @@ After retrieving the JSON schema, submit the data using the [create employment e
 ```json
 {
   "basic_information": {
-    "name": "John Smith",
-    "job_title": "API developer",
-    "email": "john_smith@abc.com",
+    "name": "Jane Smith",
+    "job_title": "Engineer",
+    "email": "jane_smith@abc.com",
     "provisional_start_date": "2025-04-01",
     "has_seniority_date": "no"
   },
@@ -90,3 +90,13 @@ After retrieving the JSON schema, submit the data using the [create employment e
   "country_code": "CAN"
 }
 ```
+
+On success, you will get the following response:
+
+```json
+{
+  verify
+}
+```
+
+The
