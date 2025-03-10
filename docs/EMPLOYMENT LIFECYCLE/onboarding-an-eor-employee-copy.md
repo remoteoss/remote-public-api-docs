@@ -543,3 +543,5 @@ After the invitation has been sent, if you want to check the status of the emplo
 	}
 }
 ```
+
+Congratulations! You have successfully created and invited a new employee. Next up, you can [set employment benefits](https://developer.remote.com/docs/setting-employment-benefits#/) for the created employment.
