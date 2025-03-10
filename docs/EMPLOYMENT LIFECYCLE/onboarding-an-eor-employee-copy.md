@@ -20,3 +20,9 @@ Before you begin, ensure that you meet the following requirements:
 
 * You know the process of creating an employment record. If you need guidance, refer to [this guide on creating your first company and employment]().
 * You have obtained [company consent to act on their behalf](). A company-scoped access token is required to create and manage employments.
+
+## Create employment
+
+### Check country availability
+
+Before proceeding, confirm that your desired country is supported by the Remote API. You can do this by calling the [list countries](https://developer.remote.com/reference/get_supported_country#/) endpoint. The API response of this call will include a list of supported countries along with their respective country codes. These codes are required to create an employment.
