@@ -1,5 +1,5 @@
 ---
-title: Onboarding an EOR Employee (COPY)
+title: Onboarding Employment
 deprecated: false
 hidden: true
 metadata:
@@ -75,28 +75,216 @@ The resulting JSON schema provides the required fields, labels, descriptions, an
 
 #### Send basic information to Remote
 
-After retrieving the JSON schema, submit the data using the [create employment endpoint](https://developer.remote.com/reference/post_create_employment-2#/).
+After retrieving the JSON schema, submit the data using the [create employment endpoint](https://developer.remote.com/reference/post_create_employment-2#/). The employment you create will be associated with the company-scoped access token of the company for which you are setting up the employment. Send the required fields as a JSON-encoded payload inside the `basic_information` object.
 
 ```json
 {
+  "employment": {
   "basic_information": {
-    "name": "Jane Smith",
+    "email": "jane@smith.com",
+    "has_seniority_date": "no",
     "job_title": "Engineer",
-    "email": "jane_smith@abc.com",
-    "provisional_start_date": "2025-04-01",
-    "has_seniority_date": "no"
+    "name": "Jane Smith",
+    "provisional_start_date": "2022-07-10"
   },
+  "company_id": "20a72f86-company-id-20a72f86",
+  "country_code": "AUS",
+  "created_at": "2023-02-01T15:42:03",
+  "employment_lifecycle_stage": "employment_creation",
+  "full_name": "Jane Smith",
+  "id": "663e0b79-c893-45ff-a1b2-f6dcabc098b5",
+  "job_title": "Engineer",
+  "personal_email": "jane@smith.com",
+  "provisional_start_date": "2022-07-10",
   "type": "employee",
-  "country_code": "CAN"
+  "updated_at": "2023-02-01T15:42:03"
+  }
 }
 ```
 
-On success, you will get the following response:
+In this request,
+
+* `basic_information`: includes an employee's basic data. The `basic_information` object may include additional dynamic fields based on the country, such as `has_seniority_date`. Because these fields vary per country, using JSON schemas is essential to ensure each country's specific data requirements are met.
+* `company_id`: corresponds to the unique company ID to which the employee needs to be added.
+* `country_code`: indicates the country where the employee is located.
+* `created_at`: marks the timestamp at which the new employment was created.
+* `employment_lifecycle_stage`: (Refer to the detailed section below).
+* `provisional_start_date`: refers to the official start date of the new employment.
+* `type`: indicates the type of employment being created. The employment can be an `employee` or a `contractor`.
+  > :information_source: For the employment types `contractor`, `global_payroll_employee` and `direct_employee`, only [List employments](ref:get_index_employment) and [Show employment](ref:get_show_employment) operations are available.
+* `updated_at`: refers to the timestamp at which the employment was last updated.
+
+**Employment lifecycle stage**:
+
+Below is a list of possible stages in the employment lifecycle, represented by the `employment_lifecycle_stage` field in the Employment resource of the Remote API.
+
+* `employment_creation`: This is the initial stage when required fields are still missing. Employment data can be submitted once using [Create employment](ref:post_create_employment-2)and later completed via [Update employment](ref:patch_update_employment-2). Once all required information is provided, the stage automatically advances to `employment_self_enrollment`.
+* `employment_self_enrollment`: At this stage, the employee or contractor must log in to the Remote platform and complete the necessary forms, which vary by country. Some information can be pre-filled with the [Update employment](ref:patch_update_employment-2) endpoint. Refer to the API specification for details.
+* `right_to_work_check`: Remote verifies the employee's or contractor's work eligibility for the specified country. After passing this check, Remote will facilitate contract signing. There's no need for Remote API at this stage.
+* `contract_signing`: Once self-enrollment (and, the right-to-work check, if applicable) is complete, the employee remains in this stage until both parties sign the Employment Agreement Contract. This process takes place outside of the Remote API with Remote assisting as needed.
+* `remote_enrollment`: After contract signing is done, Remote handles benefits enrollment, payroll setup, and other administrative steps. No API action is required at this time. This is the final step before employment begins.
+* `onboarded`: The employee is officially ready to start work.
+* `offboarded`: The employment is archived, and the employee is offboarded.
+
+  The transition to the `offboarded` stage takes time, as it requires both the employment to be archived and the `termination_date` to be reached. Here are some edge cases:
+  * **Employee initiated resignation after`provisional_start_date`** :\
+    If the employee resigns through Remote's platform and their `termination_date` is **after** the `provisional_start_date`, the `employment_lifecycle_stage` remains `onboarded` until the `termination_date` is reached.
+    Once this `termination_date` passes, the employment status changes to `archived`, and the lifecycle stage is updated to `offboarded`.
+  * **Termination or resignation before`provisional_start_date`** :\
+    If the employee is terminated or resigns before their `provisional_start_date` and has not started onboarding, Remote will delete the employee without triggering any webhooks.
+    After deletion, API calls to the [Employments](ref:employments) endpoints will return a 404 response.
+
+> :information_source: The `employment_creation` is the **only stage that requires data to be sent through the API**. The other stages will move forward automatically based on the events that happen in the Remote Platform or taken by any party — company, employment, or Remote.
+
+When an employment is created, the employment goes through a few stages as well. Let's take a look at what an employment body looks like after creation:
 
 ```json
 {
-  verify
+  "employment": {
+    "address_details": {},
+    "administrative_details": {},
+    "bank_account_details": [],
+    "basic_information": {},
+    "billing_address_details": {},
+    "company_id": "e31adae1-company-id-af5fba7dd803",
+    "contract_details": {},
+    "country": {
+      ...
+    },
+      "created_at": "2021-11-11T18:44:39",
+      "eligible_for_onboarding_cancellation": true,
+      "emergency_contact_details": {},
+      "files": [],
+      "full_name": "Jane Smith",
+      "id": "20a72f86-employment-id-9e4942a902ff",
+      "job_title": "Engineer",
+      "manager": "John Doe",
+      "manager_email": "john.doe@company.com",
+      "manager_employment_id": "20a72f86-employment-id-9e4942a902ff",
+      "onboarding_tasks": {
+        ...
+      },
+        "provisional_start_date": "2021-07-03",
+        "status": "created",
+        "type": "employee",
+        "updated_at": "2021-11-11T18:44:39",
+        "user_status": "active",
+        "work_email": "jane.smith@company.com"
+      }
 }
 ```
 
-The
+Here are some new fields that you will notice in this definition:
+
+* `status`:\
+  Here is a list of all possible values represented by `status` in the employment API.
+  * `created`: Indicates that the employment has been created. At this stage, employer can edit employee's data.
+  * `created_awaiting_reserve`: Indicates that the employment has been created but Remote is waiting for a reserve payment before an employer can invite the employee.
+  * `created_reserve_paid`: Indicates that the reserve payment has been paid by the employer.
+  * `invited`: Indicates that the employee has been invited but didn't start the onboarding process. At this stage, employer can no longer make changes to the employee's contract details.
+  * `initiated`: Indicates that the employee has started their onboarding.\
+    On completion of every onboarding task, the [employment.onboarding\_task.completed](ref:employmentonboarding_taskcompleted) event is triggered.
+  * `review`: Indicates that the employee has completed onboarding and are being reviewed by the Remote admin.
+  * `pending`: Indicates that employment is missing necessary fields while onboarding.
+  * `active`: Indicates that the employment is active. The status is set to active when all user tasks are completed and the user status is also `active`. (Learn more about user statuses in the section below).\
+    On `active`, the [employment.onboarding.completed](ref:employmentonboardingcompleted) event is triggered.
+  * `archived`: Indicates that the employment has been archived and no longer in use. When an employment is marked as archived, the user status changes to `inactive`.
+  * `deleted`: Indicates that the employment has been soft deleted by the admin. Accounts are deleted at the request of the users. When this is done, the user will no longer appear on the team page.
+* `user_status`:
+  * `created`: Indicates that a user was creates but did not start the onboarding.
+  * `initiated`: Indicates that a user has started their onboarding process.
+  * `active`: Indicates that a user has completed onboarding. This status is achieved when all onboarding user tasks are completed and the corresponding employment has a status `review`, `pending`, `active`, or `archived`.\
+    The [employment.user\_status.activated](ref:employmentuser_statusactivated) webhook is triggered when a user status changes to `active`.
+  * `cancelled`: Indicates that a user contract was canceled. At this stage, the user can still log in and access their data and documents.
+  * `deleted`: Indicates that a user has been deleted and can no longer log into Remote platform. Deleted users do not show up on the people page but can be searched in the Users table by a Remote admin.
+  * `inactive`: Indicates that a user was deactivated and their employment is suspended. At this stage, the user can still log into the platform to access their data and documents but their invoicing capabilities have been revoked. The employer can reactivate a user at any time.\
+    The [employment.user\_status.deactivated](ref:employmentuser_statusdeactivated) webhook is triggered every time a user status changes to `inactive`.
+
+> :information_source: If your company-scoped access token has expired, you'll receive an `Unauthorized` response. To obtain a new valid token, follow the [refresh token flow](https://developer.remote.com/docs/refresh-token-flow#/).
+
+The `employment_lifecycle_stage` field tracks the employment's progress through different stages. Learn more from the [employment lifecycle stages](https://developer.remote.com/docs/employment-lifecycle-stages#/employment-lifecycle-stage) section.
+
+> **Sandbox testing**:
+>
+> When providing an email address in sandbox environment, it is recommended to use a unique, valid email that can receive messages. This allows you to verify that the employee is receiving emails as expected.
+>
+> If you're using Gmail, GSuite, or Outlook, you can create unique email addresses by appending `+randomtext` to your existing address. For example, if your email is `bob@example.com`, you can use `bob+1@example.com`. This ensures uniqueness while still delivering emails to the same inbox.
+
+Now that we have an employment, we can get started with its onboarding.
+
+## Update employment
+
+When an employment record is created, its initial `employment_lifecycle_stage` is `employment_creation`. To move to the next stage, you need to update the employment record to provide the following key details:
+
+* `contract_details`: This field contains employment contract information, which varies by country. To obtain the necessary fields for a specific country, you can query the [show form schema]() endpoint, passing both `country_code` and `contract_details` as path parameters.
+* `pricing_plan_details`: To obtain the necessary fields, you can query the [show form schema]() endpoint by passing the `country_code` and `pricing_plan_details` as the form type.
+
+You can provide these details using the [update employment](https://developer.remote.com/reference/patch_update_employment) endpoint. An already created employment, that is not deleted can be updated using this endpoint.
+
+In order to update the employment, you will need to send a `PATCH` request by passing the `id` you received when creating the employment. Here's what an example request will look like:
+
+```json
+'{
+    "contract_details": {
+        "available_pto": 33,
+        "annual_gross_salary": 100000,
+        "benefits": {
+            "employee_assistance_program": "no",
+            "health": "Basic - Employee Only (Canada Life - Basic Health Employee Only; Canada Life - Basic Dental Employee Only; Canada Life - Basic Vision; Canada Life - Basic Life; Canada Life - Basic AD&D)",
+            "retirement": "Basic Retirement (Canada Life - Basic Retirement)"
+        },
+        "bonus_details": "every year",
+        "commissions_details": "15% every year",
+        "contract_duration": "Permanent",
+        "company_business_description": "We are a consulting company, helping businesses implement the best APIs out there.",
+        "experience_level": "Level 3 - Associate - Employees who perform independently tasks and/or with coordination and control functions",
+        "equity_compensation": {
+            "offer_equity_compensation": "no"
+        },
+        "has_bonus": "yes",
+        "has_commissions": "yes",
+        "has_signing_bonus": "yes",
+        "probation_length": 3,
+        "role_description": "Manage a quickly growing and business-critical team. Contribute to hiring and retaining product designers; help to shape the team culture.",
+        "province_of_residency": "AB",
+        "signing_bonus_amount": 15000,
+        "supervisor_name": "Sally",
+        "work_address_is_home_address": "yes"
+    },
+    "pricing_plan_details": {
+        "frequency": "annually"
+    }
+}'
+```
+
+You can also use this endpoint to make edits to other fields as well. When updating an employment, the following events are triggered depending on what change was made to the employment.
+
+* [employment.start\_date.changed](https://developer.remote.com/reference/employmentstart_datechanged): Triggered when an employer changes an employment's starting date.
+* [employment.personal\_information.updated](https://developer.remote.com/reference/employmentpersonal_informationupdated): This event is triggered every time an employment's personal information is changed.
+* [employment.details.updated](https://developer.remote.com/reference/employmentdetailsupdated): Triggered when an employment's department or manager is updated.
+* [employment.account.updated](https://developer.remote.com/reference/employmentaccountupdated): Triggered whenever an employment's email account is updated.
+
+Employment data can only be updated through the Remote API before an invitation is sent to the employee. After the onboarding process is complete, only a limited set of employment details — such as `emergency_contact_details` — can be modified. So, if you need to make changes to the employment record, make sure to do so before sending the invite. Updates are blocked once the invitation has been sent because in certain cases, employees need to agree to the amendments made, for example, changes to their `contract_details`, etc.
+
+## Invite employee
+
+Once all the required data has been sent, you can proceed with inviting the employee using the [invite employment](https://developer.remote.com/reference/post_invite_employment_invitation#/) endpoint. On a successful call, the employee will receive an email from `no-reply@remote-sandbox.com`. Upon receiving that email, the employee will begin their self-enrolment process, where they provide any missing details, such as administrative information, home address, and other necessary data.
+
+## Show employment
+
+After the invitation has been sent, if you want to check the status of the employment, you can call the [show employment]() endpoint and focus on `employment_lifecycle_stage` and `status` values.
+
+```json
+{
+	"data": {
+    "employment": {
+      ...,
+      "employment_lifecycle_stage": "employee_self_enrollment",
+      ...,
+      "id": "9fb23136-bb7c-488a-b5dc-37d3b7c9033b",
+      ...
+      "status": "invited",
+    }
+	}
+}
+```
