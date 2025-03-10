@@ -43,4 +43,26 @@ $ curl --location \
        --request GET 'https://gateway.remote-sandbox.com/v1/countries/CAN/employment_basic_information'
 ```
 
+The resulting JSON schema provides the required fields, labels, descriptions, and validation rules.
+
 \{show json schema form here}
+
+> :warning: Since employment data schemes are dynamic, we highly recommend dynamically generating UI forms when using the Remote API in production. Learn more from [How JSON Schemas Work](doc:how-json-schemas-work) guide.
+
+#### Basic information constraints
+
+1. **Understanding`provisional_start_date` validations**\
+   While JSON schemas define validation rules for most fields, `provisional_start_date` includes additional complex rules that are only enforced by the API when calling the [create employment]() endpoint. Here's an example schema snippet:
+   ```
+   {
+     "title": "Provisional start date",
+     "format": "date",
+     "x-jsf-presentation": {
+       "inputType": "date",
+       "meta": { "mot": 3 },
+       "minDate": "2023-09-23"
+     }
+   }
+   ```
+   Key validation rules include:
+   1. **Minimum onboarding time (MOT)**: Each country has a minimum number of working days required to onboard an employee
