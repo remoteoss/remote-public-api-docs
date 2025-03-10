@@ -1,4 +1,0 @@
----
-title: Sandbox
-hidden: false
----
