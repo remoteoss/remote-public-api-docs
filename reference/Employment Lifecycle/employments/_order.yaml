@@ -9,6 +9,7 @@
 - employmenteor_hiringproof_of_payment_accepted
 - employmentno_longer_eligible_for_onboarding_cancellation
 - employmentstart_datechanged
+- employmentuser_statusinitiated
 - employmentonboardingcompleted
 - employmentonboarding_taskcompleted
 - employmentuser_statusdeactivated
