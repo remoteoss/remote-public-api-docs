@@ -42,3 +42,5 @@ $ curl --location \
        --header 'Authorization: Bearer eyJraWQiO...' \
        --request GET 'https://gateway.remote-sandbox.com/v1/countries/CAN/employment_basic_information'
 ```
+
+\{show json schema form here}
