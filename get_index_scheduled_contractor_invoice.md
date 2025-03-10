@@ -1,0 +1,8 @@
+---
+title: List Contractor Invoice Schedules
+excerpt: Lists Contractor Invoice Schedule records.
+api:
+  file: remote-api.json
+  operationId: get_index_scheduled_contractor_invoice
+hidden: false
+---

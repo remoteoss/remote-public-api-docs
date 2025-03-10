@@ -1,0 +1,8 @@
+---
+title: Show Incentive
+excerpt: Show an Incentive's details
+api:
+  file: remote-api.json
+  operationId: get_show_incentive
+hidden: false
+---

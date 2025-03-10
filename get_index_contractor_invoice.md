@@ -1,0 +1,8 @@
+---
+title: List Contractor Invoices
+excerpt: Lists Contractor Invoice records.
+api:
+  file: remote-api.json
+  operationId: get_index_contractor_invoice
+hidden: false
+---
