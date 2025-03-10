@@ -1,5 +1,5 @@
 ---
-title: Creating Companies
+title: Getting Company Consent
 excerpt: ''
 deprecated: false
 hidden: false
