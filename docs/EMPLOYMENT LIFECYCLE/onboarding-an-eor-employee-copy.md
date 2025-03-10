@@ -34,3 +34,11 @@ Before proceeding, confirm that your desired country is supported by the Remote 
 First, you will need to provide the employment's "basic information". The Remote API requires this information for every supported country. As the required payload may cary by country, you will have to look up the expected payload.
 
 #### Using JSON schema for expected payload
+
+The Remote API uses JSON schemas to define the expected basic information payload format. You can retrieve the `employment_basic_information` JSON schema for your country using the [show form schema endpoint](). This endpoint required two parameters: `country_code` and `form`. Let's say, your country of employment is Canada, your request will look like:
+
+```
+$ curl --location \
+       --header 'Authorization: Bearer eyJraWQiO...' \
+       --request GET 'https://gateway.remote-sandbox.com/v1/countries/CAN/employment_basic_information'
+```
