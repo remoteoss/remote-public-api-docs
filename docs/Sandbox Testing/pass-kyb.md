@@ -1,5 +1,5 @@
 ---
-title: Pass KYB
+title: Pass KYB Checks
 deprecated: false
 hidden: true
 metadata:
