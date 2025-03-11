@@ -18,7 +18,7 @@ In the sandbox environment, you can perform two actions on contract amendments:
 
 The [Approve contract amendment](https://developer.remote.com/reference/put_approve_contract_amendment#/) endpoint allows approval of a contract amendment employment request within the sandbox environment. These approvals are processed **immediately**, irrespective of the effective date specified when the amendment was created.
 
-To approve a contract amendment, pass the contract amendment request ID in the path parameter. This ID is the `amendment_contract_id` returned when the contract amendment was created.
+To approve a contract amendment, pass the contract amendment request ID in the path parameter. This ID is the `id` returned when the contract amendment was created.
 
 In response, you will get a detailed breakdown of the contract amendment, which includes the changes made to the contract, and its status.
 
@@ -63,6 +63,6 @@ In response, you will get a detailed breakdown of the contract amendment, which 
 
 The [Cancel contract amendment](https://developer.remote.com/reference/put_cancel_contract_amendment#/) endpoint allows the cancellation of a contract amendment request within the sandbox environment. When canceled, the original contract remains unchanged.
 
-To cancel the amendment, pass the `contract_amendment_request_id`, which maps to the `amendment_contract_id` returned when the contract amendment request is created.
+To cancel the amendment, pass the `contract_amendment_request_id`, which maps to the `id` returned when the contract amendment request is created.
 
 If successful, the response will return a `"status": "ok"` message and the [contract\_amendment.canceled](https://developer.remote.com/reference/contract_amendmentcanceled#/) webhook is triggered.
