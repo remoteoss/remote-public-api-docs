@@ -146,12 +146,25 @@ When listing countries, if a country has `has_additional_fields` set to true, yo
                     }
                 }
             },
-            "required": [ "contract_duration_type" ],
+            "required": [  
+              "benefit-acfe1bee-f7b0-4462-b039-ff2b09d82c30",  
+              "benefit-d4446a62-e587-4c66-bc1e-63df4d6bb053",  
+              "benefit-2b85e1f9-f22b-47e6-9f90-65c0096d405b"  
+            ],
             "type": "object",
             "x-jsf-order": [ "contract_duration_type" ]
         }
     }
 ```
+
+### Include benefits
+
+You can also include benefits in cost estimation with the help of the [Show Region Fields](https://developer.remote.com/reference/get_show_region_field) endpoint. In the above response, there is a `required` field that specifies the benefit types for employees of that region. To process these benefits, you need the `benefit_group_slug` and `benefit_tier_slug` for each selected benefit type. In the above response, all three benefit types require these identifiers. Let's say, one of the benefits includes health insurance for employees. In that case,
+
+* `benefit_group_slug`: `benefit-d4446a62-e587-4c66-bc1e-63df4d6bb053`
+* `benefit_tier_slug`: `c9bdad71-670b-4704-bc90-c8f7173e22da` for Family - Allianz Standard 2024 (Family) - 166 USD - 326 USD/mo
+
+This information can be used to create a cost estimate, explained in the next step.
 
 ## Create a cost estimate
 
