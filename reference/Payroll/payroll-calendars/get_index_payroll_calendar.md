@@ -1,5 +1,5 @@
 ---
-title: List Payroll Calendar
+title: List Company Payroll Calendar
 excerpt: List all payroll calendars for the company within the requested cycle.
 api:
   file: remote-api.json
