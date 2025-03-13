@@ -18,6 +18,8 @@ Before proceeding, ensure you have one of the following:
 1. **Client credentials for sandbox**: This is the recommended approach. For this flow, you will need to [create a company](https://developer.remote.com/docs/creating-a-company#/) in sandbox using [client credentials](https://developer.remote.com/docs/client-credentials-flow-for-partners#/).
 2. **Company and its refresh token**: If you already have a company created in sandbox, you can use its refresh token to bypass verification.
 
+To get API access token, log into sandbox. Go to **Company settings** > **Integrations & APIs** > **Remote API**. Click on **Add** > **Generate API token**. This will create a token starting with `ra_` which implies that it can only be used in sandbox.
+
 ## Bypass checks
 
 To bypass KYB and credit risk checks, call the [Pass KYB](https://developer.remote.com/reference/post_bypass_eligibility_checks_company#/) endpoint in sandbox by providing the `company_id` and a valid access token to authenticate the request.
