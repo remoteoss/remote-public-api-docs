@@ -161,7 +161,7 @@ When listing countries, if a country has `has_additional_fields` set to true, yo
 
 You can also include benefits in cost estimation with the help of the [Show Region Fields](https://developer.remote.com/reference/get_show_region_field) endpoint.
 
-> :information_source: Including benefits in cost estimation is disabled by default. To use this feature, please reach out to our \[support team]\(
+> :information_source: Including benefits in cost estimation is disabled by default. To use this feature, please reach out to our support team at [api-support@remote.com](mailto:api-support@remote.com).
 
 In the above response, there is a `required` field that specifies the benefit types for employees of that region. To process these benefits, you need the `benefit_group_slug` and `benefit_tier_slug` for each selected benefit type. In the above response, all three benefit types require these identifiers. Let's say, one of the benefits includes health insurance for employees. In that case,
 
