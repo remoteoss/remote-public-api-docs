@@ -15,8 +15,8 @@ The Pass KYB feature allows you to bypass KYB (Know Your Business) and credit ri
 
 Before proceeding, ensure you have one of the following:
 
-1. **Client credentials for sandbox**: This is the recommended approach. For this flow, you will need to [create a company](https://developer.remote.com/docs/creating-a-company#/) using [client credentials](https://developer.remote.com/docs/client-credentials-flow-for-partners#/).
-2. **Company and its refresh token**: If you already have a company, you can [use its refresh token to obtain an access token](https://developer.remote.com/docs/refresh-token-flow#/).
+1. **Client credentials for sandbox**: This is the recommended approach. For this flow, you will need to [create a company](https://developer.remote.com/docs/creating-a-company#/) in sandbox using [client credentials](https://developer.remote.com/docs/client-credentials-flow-for-partners#/).
+2. **Company and its refresh token**: If you already have a company created in sandbox, you can use its refresh token to bypass verification.
 
 ## Bypass checks
 
