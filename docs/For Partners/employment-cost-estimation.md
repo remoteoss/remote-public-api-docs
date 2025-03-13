@@ -205,7 +205,7 @@ In this request, you have:
   * `age`: Age of the employee for which cost estimation is required.
   * `annual_gross_salary`: Refers to the decided annual salary of the employee.
   * `annual_gross_salary_in_employer_currency`: Refers to the same gross annual salary but in the employer’s currency.
-  * `benefits`: Is an array that specifies employee benefits through `benefit_group_slug` and `benefit_tier_slug`. These values can be retrieved by calling the [get employment benefit offers](https://developer.remote.com/reference/get_index_benefit_offer) endpoint.
+  * `benefits`: Is an array that specifies employee benefits through `benefit_group_slug` and `benefit_tier_slug`. These values are retrieved in the [previous step](#include-benefits).
   * `employment_term`: Determines the type of employment the employee is going to be hired for. The choice is between `fixed` and `indefinite`.
   * `region_slug`: This is a required parameter that represents a specific geographical region within a country.
   * `regional_to_employer_exchange_rate`: Represents the exchange rate used to convert amounts from a regional/local currency to the employer's billing currency.
