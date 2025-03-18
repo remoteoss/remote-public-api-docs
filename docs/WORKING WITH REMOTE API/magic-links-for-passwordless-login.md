@@ -2,7 +2,7 @@
 title: Magic Links for Passwordless Login
 excerpt: ''
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   title: ''
   description: ''
