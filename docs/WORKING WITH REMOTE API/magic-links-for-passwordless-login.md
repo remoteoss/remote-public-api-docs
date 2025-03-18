@@ -18,13 +18,13 @@ The Magic Links endpoint allows company admins and employees to log in to the Re
 
 ## Create Magic Link
 
-The [generate magic link](https://developer.remote.com/reference/post_generate_magic_link#/) endpoint allows you to create a new magic link for passwordless authentication. Any company manager with a company-scoped access token can create a magic link for company admins and employees by providing their ID.
+The [Generate magic link](https://developer.remote.com/reference/post_generate_magic_link#/) endpoint allows you to create a new magic link for passwordless authentication. Any company manager with a company-scoped access token can create a magic link for company admins and employees by providing their ID.
 
 > :information_source: Magic links can only be created for employees that have `invited` status, meaning they have access to the Remote platform.
 
 For a successful call, provide a `user_id` with `path` parameter or an `employment_id` with `path`. These parameters are:
 
-* `user_id`: To generate a magic link request for a company manager, their user ID needs to be provided. This ID can be retrieved by calling the [List Company Managers](https://developer.remote.com/reference/get_index_company_manager) endpoint.
+* `user_id`: To generate a magic link request for a company manager, their user ID needs to be provided. This ID can be retrieved by calling the [List company managers](https://developer.remote.com/reference/get_index_company_manager) endpoint.
 * `employment_id`: To generate a magic link request for an employee, provide their employment ID. This ID corresponds to the `id` returned when the employment was created.
 * `path`: This represents the URL path to which the user will be redirected after logging in. A few important points to note about this parameter:
   * This is an optional parameter. If a value is not specified, `/dashboard` will be used by default.
