@@ -37,10 +37,10 @@ For a successful call, provide a `user_id` with `path` parameter or an `employme
   * Multiple query key-value pairs can be separated using `&`.
   * Query keys require at least one valid character. Values are optional, and the `=` sign may be omitted.
   Taking these points into consideration, some valid values for the `path` parameter are:
-* `/dashboard`
-* `/dashboard/people/new/full_time/663e0b79-c893-45ff-a1b2-f6dcabc098b5`
-* `/dashboard/people/hiring?filters%5B0%5D%5Bid%5D=exclude_linked_drafts&filters%5B0%5D%5Bvalue%5D=true`
-* `/dashboard?key=value&foo=bar`
+  * `/dashboard`
+  * `/dashboard/people/new/full_time/663e0b79-c893-45ff-a1b2-f6dcabc098b5`
+  * `/dashboard/people/hiring?filters%5B0%5D%5Bid%5D=exclude_linked_drafts&filters%5B0%5D%5Bvalue%5D=true`
+  * `/dashboard?key=value&foo=bar`
 
 A valid API call looks like this:
 
