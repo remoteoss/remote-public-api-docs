@@ -36,7 +36,8 @@ For a successful call, provide a `user_id` with `path` parameter or an `employme
   7. Query keys and values may include alphanumeric characters, underscore `_`, hyphen `-`, or percent-encoded values (e.g., `%20` for space).
   8. Multiple query key-value pairs can be separated using `&`.
   9. Query keys require at least one valid character. Values are optional, and the `=` sign may be omitted.
-  Taking these points into consideration, some valid values for the \`path\` parameter are:
+     <br />
+     Taking these points into consideration, some valid values for the \`path\` parameter are:
 * `/dashboard`
 * `/dashboard/people/new/full_time/663e0b79-c893-45ff-a1b2-f6dcabc098b5`
 * `/dashboard/people/hiring?filters%5B0%5D%5Bid%5D=exclude_linked_drafts&filters%5B0%5D%5Bvalue%5D=true`
