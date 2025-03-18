@@ -47,8 +47,8 @@ A valid API call looks like this:
 
 ```json API call
 {
-	"user_id": "fcfe5f21-8a08-4c9a-9f97-29d2fd6a27b9",
-	"path": "/dashboard/people/hiring?filters%5B0%5D%5Bid%5D=exclude_linked_drafts&filters%5B0%5D%5Bvalue%5D=true"
+  "user_id": "fcfe5f21-8a08-4c9a-9f97-29d2fd6a27b9",
+  "path": "/dashboard/people/hiring?filters%5B0%5D%5Bid%5D=exclude_linked_drafts&filters%5B0%5D%5Bvalue%5D=true"
 }
 ```
 
