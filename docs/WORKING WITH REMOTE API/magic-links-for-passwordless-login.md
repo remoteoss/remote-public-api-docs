@@ -27,17 +27,15 @@ For a successful call, provide a `user_id` with `path` parameter or an `employme
 * `user_id`: To generate a magic link request for a company manager, their user ID needs to be provided. This ID can be retrieved by calling the [List Company Managers](https://developer.remote.com/reference/get_index_company_manager) endpoint.
 * `employment_id`: To generate a magic link request for an employee, provide their employment ID. This ID corresponds to the `id` returned when the employment was created.
 * `path`: This represents the URL path to which the user will be redirected after logging in. A few important points to note about this parameter:
-  * This is an optional parameter. If a value is not specified, `/dashboard` will be used by default.
-  * Maximum length of this string is 255 characters.
-  * The string must begin with a `/` and contain at least one path segment. For example `/dashboard`.
-  * The string value cannot end with a `/`.
-  * Path segments can only include alphanumeric characters, underscore `_`, and hyphen `-`.
-  * An optional query string can be included starting with a `?`.
-  * Query keys and values may include alphanumeric characters, underscore `_`, hyphen `-`, or percent-encoded values (e.g., `%20` for space).
-  * Multiple query key-value pairs can be separated using `&`.
-  * Query keys require at least one valid character. Values are optional, and the `=` sign may be omitted.
-  <br />
-  \<br> &#x20;
+  1. This is an optional parameter. If a value is not specified, `/dashboard` will be used by default.
+  2. Maximum length of this string is 255 characters.
+  3. The string must begin with a `/` and contain at least one path segment. For example `/dashboard`.
+  4. The string value cannot end with a `/`.
+  5. Path segments can only include alphanumeric characters, underscore `_`, and hyphen `-`.
+  6. An optional query string can be included starting with a `?`.
+  7. Query keys and values may include alphanumeric characters, underscore `_`, hyphen `-`, or percent-encoded values (e.g., `%20` for space).
+  8. Multiple query key-value pairs can be separated using `&`.
+  9. Query keys require at least one valid character. Values are optional, and the `=` sign may be omitted.
   Taking these points into consideration, some valid values for the \`path\` parameter are:
   * `/dashboard`
   * `/dashboard/people/new/full_time/663e0b79-c893-45ff-a1b2-f6dcabc098b5`
