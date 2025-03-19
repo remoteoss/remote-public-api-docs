@@ -25,7 +25,7 @@ The [Generate magic link](https://developer.remote.com/reference/post_generate_m
 For a successful call, provide a `user_id` with `path` parameter or an `employment_id` with `path`. These parameters are:
 
 * `user_id`: To generate a magic link request for a company manager, their user ID needs to be provided. This ID can be retrieved by calling the [List company managers](https://developer.remote.com/reference/get_index_company_manager) endpoint.
-* `employment_id`: To generate a magic link request for an employee, provide their employment ID. This ID corresponds to the `id` returned when the employment was created.
+* `employment_id`: To generate a magic link request for an employee, provide their employment ID. This ID corresponds to the `id` returned when the employment was created. You can call the [List employments](https://developer.remote.com/reference/get_index_employment#/) endpoint to retrieve it from the response.
 * `path`: This represents the URL path to which the user will be redirected after logging in. A few important points to note about this parameter:
   * This is an optional parameter. If a value is not specified, `/dashboard` will be used by default.
   * Maximum length of this string is 255 characters.
