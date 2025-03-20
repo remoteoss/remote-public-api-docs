@@ -366,7 +366,7 @@ In this request,
 
 > :test_tube: **Sandbox testing**:
 >
-> To test employment creation in a sandbox environment, use the [Create employment](https://developer.remote.com/reference/post_create_employment#/) endpoint. It allows you to create an employment without `provisional_start_date` validation, which means you can add a date that's in the past as well.
+> To test employment creation in a sandbox environment, use the [Create employment](https://developer.remote.com/reference/post_create_employment#/) endpoint. It allows you to create an employment while bypassing the `provisional_start_date` validation, which means you can add a date that's in the past as well.
 
 #### Employment lifecycle stage
 
