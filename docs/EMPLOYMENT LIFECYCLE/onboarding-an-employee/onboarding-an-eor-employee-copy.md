@@ -29,9 +29,9 @@ Before proceeding, confirm that your desired country is supported by the Remote 
 
 > :information_source: If your desired country is not on the list of supported countries, you can reach out to your Remote contact or email us at [api-support@remote.com](mailto:api-support@remote.com) to express your interest in hiring in that country.
 
-### Provide basic information
+### Populate basic information
 
-First, you will need to provide the employment's "basic information". The Remote API requires this information for every supported country. As the required payload may cary by country, you will have to look up the expected payload.
+First, you will need to populate the employment with employee's "basic information". The Remote API requires this information for every supported country. As the required payload may cary by country, you will have to look up the expected payload.
 
 #### Using JSON schema for expected payload
 
@@ -327,7 +327,7 @@ The resulting JSON schema provides the required fields, labels, descriptions, an
 2. **Validation flow**\
    The onboarding process may take several days. You can use `meta.mot` to implement an expiration system that notifies customers if a selected start date becomes invalid. For example, let's say the MOT is 3 days, today is Monday and they selected the start date for Friday. The days have passed and now it’s Thursday but the customer hasn’t finished the flow yet. The start date is no longer valid, so through `meta.mot`, you can automatically notify your customer about it.
 
-#### Send basic information to Remote
+### Create employment
 
 After retrieving the JSON schema, submit the data using the [create employment endpoint](https://developer.remote.com/reference/post_create_employment-2#/). The employment you create will be associated with the company-scoped access token of the company for which you are setting up the employment. Send the required fields as a JSON-encoded payload inside the `basic_information` object.
 
@@ -368,7 +368,11 @@ In this request,
   > :information_source: For the employment types `contractor`, `global_payroll_employee` and `direct_employee`, only [List employments](ref:get_index_employment) and [Show employment](ref:get_show_employment) operations are available.
 * `updated_at`: refers to the timestamp at which the employment was last updated.
 
-**Employment lifecycle stage**:
+> :test_tube: **Sandbox testing**:
+>
+> To test employment creation in a sandbox environment, use the [Create employment](https://developer.remote.com/reference/post_create_employment#/) endpoint. It allows you to create an employment without `provisional_start_date` validation, which means you can add a date that's in the past as well.
+
+#### Employment lifecycle stage
 
 Below is a list of possible stages in the employment lifecycle, represented by the `employment_lifecycle_stage` field in the Employment resource of the Remote API.
 
@@ -391,7 +395,7 @@ Below is a list of possible stages in the employment lifecycle, represented by t
 
 > :information_source: The `employment_creation` is the **only stage that requires data to be sent through the API**. The other stages will move forward automatically based on the events that happen in the Remote Platform or taken by any party — company, employment, or Remote.
 
-When an employment is created, the employment goes through a few stages as well. Let's take a look at what an employment body looks like after creation:
+When an employment is created, it goes through a few stages as well. Let's take a look at what an employment body looks like after creation:
 
 ```json
 {
@@ -469,14 +473,42 @@ Now that we have an employment, we can get started with its onboarding.
 
 ## Update employment
 
-When an employment record is created, its initial `employment_lifecycle_stage` is `employment_creation`. To move to the next stage, you need to update the employment record to provide the following key details:
+When an employment record is created, its initial `employment_lifecycle_stage` is `employment_creation`. To move to the next stage, you need to update the employment record. Employment data can only be updated through the Remote API before an invitation is sent to the employee using the [Update employment](https://developer.remote.com/reference/patch_update_employment#/) endpoint.
 
+### Add / modify employment information
+
+An already created employment, that is not deleted can be updated at any time. Through this endpoint, you can modify all information submitted during the creation step and add additional details like home address, bank details, emergency contact, etc. But once the onboarding process is complete, only a limited set of employment details such as `emergency_contact_details` can be modified. So, if you need to make changes to the employment record, make sure to do so before sending the invite.
+
+> :information_source: Updates are blocked once the invitation has been sent because in certain cases, employees need to agree to the amendments made, for example, changes to their `contract_details`, etc.
+
+To make the required edits, simply make a [patch request](https://developer.remote.com/reference/patch_update_employment#/) by passing the `employment_id`. When updating an employment, the following events are triggered depending on what change was made to the employment.
+
+* [employment.start\_date.changed](https://developer.remote.com/reference/employmentstart_datechanged): Triggered when an employer changes an employment's starting date.
+* [employment.personal\_information.updated](https://developer.remote.com/reference/employmentpersonal_informationupdated): This event is triggered every time an employment's personal information is changed.
+* [employment.details.updated](https://developer.remote.com/reference/employmentdetailsupdated): Triggered when an employment's department or manager is updated.
+* [employment.account.updated](https://developer.remote.com/reference/employmentaccountupdated): Triggered whenever an employment's email account is updated.
+
+A few important points to keep in mind while using this endpoint:
+
+* For `created` employment, you can update all basic parameters, onboarding tasks, as well as `basic_information`.
+* For `active` employment, you can update manager information, emergency contact details, and address details using this endpoint.
+* Before modifying country-specific data, we recommend viewing the [JSON form schema](https://gateway.remote.com/eor/v1/docs/openapi.html#tag/Countries/operation/get_show_form_country) because a country's compliance requirements change frequently, which results in a change in required and returned fields.
+* If you are using this endpoint to build an integration, make sure to dynamically collect the latest parameters for each country by calling the [show form schema](https://gateway.remote.com/eor/v1/docs/openapi.html#tag/Countries/operation/get_show_form_country) endpoint.
+* Updating contractors' details via API is not yet supported. Please reach out to your Remote contact for assistance.
+
+> :test_tube: **Sandbox testing**:
+>
+> In a sandbox environment, you can call the [Update employment](https://developer.remote.com/reference/patch_update_employment-3#/) endpoint to only edit the employment status of an employee.
+
+### Update employment to automatically invite employee
+
+You can also use this endpoint to automatically send an invitation to the created employee by submitting the following details:
+
+* `employment_id`: This is the `id` returned when you created the employment.
 * `contract_details`: This field contains employment contract information, which varies by country. To obtain the necessary fields for a specific country, you can query the [show form schema](https://developer.remote.com/reference/get_show_form_country#/) endpoint, passing both `country_code` and `contract_details` as path parameters.
 * `pricing_plan_details`: To obtain the necessary fields, you can query the [show form schema](https://developer.remote.com/reference/get_show_form_country#/) endpoint by passing the `country_code` and `pricing_plan_details` as the form type.
 
-You can provide these details using the [update employment](https://developer.remote.com/reference/patch_update_employment) endpoint. An already created employment, that is not deleted can be updated using this endpoint.
-
-In order to update the employment, you will need to send a `PATCH` request by passing the `id` you received when creating the employment. Here's what an example request will look like:
+Here's what an example request will look like:
 
 ```json
 '{
@@ -512,14 +544,7 @@ In order to update the employment, you will need to send a `PATCH` request by pa
 }'
 ```
 
-You can also use this endpoint to make edits to other fields as well. When updating an employment, the following events are triggered depending on what change was made to the employment.
-
-* [employment.start\_date.changed](https://developer.remote.com/reference/employmentstart_datechanged): Triggered when an employer changes an employment's starting date.
-* [employment.personal\_information.updated](https://developer.remote.com/reference/employmentpersonal_informationupdated): This event is triggered every time an employment's personal information is changed.
-* [employment.details.updated](https://developer.remote.com/reference/employmentdetailsupdated): Triggered when an employment's department or manager is updated.
-* [employment.account.updated](https://developer.remote.com/reference/employmentaccountupdated): Triggered whenever an employment's email account is updated.
-
-Employment data can only be updated through the Remote API before an invitation is sent to the employee. After the onboarding process is complete, only a limited set of employment details — such as `emergency_contact_details` — can be modified. So, if you need to make changes to the employment record, make sure to do so before sending the invite. Updates are blocked once the invitation has been sent because in certain cases, employees need to agree to the amendments made, for example, changes to their `contract_details`, etc.
+Once `contract_details` and `pricing_plan_details` are submitted, Remote will automatically send an invite to that employee.
 
 ## Invite employee
 
