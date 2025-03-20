@@ -27,7 +27,7 @@ Before you begin, ensure that you meet the following requirements:
 
 Before proceeding, confirm that your desired country is supported by the Remote API. You can do this by calling the [list countries](https://developer.remote.com/reference/get_supported_country#/) endpoint. The API response of this call will include a list of supported countries along with their respective country codes. These codes are required to create an employment.
 
-> :information_source: If your desired country is not on the list of supported countries, you can reach out to your Remote contact or email \[] to express your interest in hiring in that country.
+> :information_source: If your desired country is not on the list of supported countries, you can reach out to your Remote contact or email us at [api-support@remote.com](mailto:api-support@remote.com) to express your interest in hiring in that country.
 
 ### Provide basic information
 
