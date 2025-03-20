@@ -12,7 +12,7 @@ next:
 ---
 <br/>
 
-# Overview
+# Overview.
 
 In this guide, you will learn how to set a benefit offer when updating an employment.
 
