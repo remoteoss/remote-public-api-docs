@@ -395,7 +395,7 @@ Below is a list of possible stages in the employment lifecycle, represented by t
 
 > :information_source: The `employment_creation` is the **only stage that requires data to be sent through the API**. The other stages will move forward automatically based on the events that happen in the Remote Platform or taken by any party — company, employment, or Remote.
 
-When an employment is created, it goes through a few stages as well. Let's take a look at what an employment body looks like after creation:
+When an employment is created, it goes through different stages. Let's take a look at what an employment body looks like after creation:
 
 ```json
 {
