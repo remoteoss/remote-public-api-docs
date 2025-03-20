@@ -494,7 +494,7 @@ A few important points to keep in mind while using this endpoint:
 
 > :test_tube: **Sandbox testing**:
 >
-> In a sandbox environment, you can call the [Update employment](https://developer.remote.com/reference/patch_update_employment-3#/) endpoint to only edit the employment status of an employee.
+> In a sandbox environment, you can call the [Update employment](https://developer.remote.com/reference/patch_update_employment-3#/) endpoint that allows you to edit the employment status of an employee.
 
 ### Update employment to automatically invite employee
 
