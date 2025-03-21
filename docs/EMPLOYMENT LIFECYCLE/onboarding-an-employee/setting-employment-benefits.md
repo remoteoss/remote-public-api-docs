@@ -10,17 +10,15 @@ metadata:
 next:
   description: ''
 ---
-<br/>
-
-# Overview.
+## Overview
 
 In this guide, you will learn how to set a benefit offer when updating an employment.
 
-# Before you get started
+## Before you get started
 
 Before you begin, make sure that you have already created an employment, as benefits can only be added through updates to an existing employment.
 
-# How to work with benefits
+## How to work with benefits
 
 When updating an employment, it's possible to add the `benefits` under the  `contract_details` field.
 
@@ -32,11 +30,11 @@ In certain countries, regulations stipulate that once an employer defines an off
 
 In some countries, employers are not required to offer certain benefits. In such cases, there may be an option to indicate that no benefit will be offered to employees. In countries with multiple groups, this selection can be made on a per-group basis.
 
-# Single-Question vs Multi-Questions
+## Single-Question vs Multi-Questions
 
 Depending on the country, employers may choose either one benefit tier or make a selection from multiple groups.
 
-## Single-Question
+### Single-Question
 
 Refers to a scenario (country) where the employer selects only one tier from one list of options.
 
@@ -54,7 +52,7 @@ $ curl --location --request PATCH 'https://gateway.remote-sandbox.com/v1/employm
 }'
 ```
 
-## Multi-Questions
+### Multi-Questions
 
 Refers to a scenario (country) where the employer selects one tier for each question/group (like Pension, Health Insurance, Meal Cards, etc).
 
@@ -76,7 +74,7 @@ $ curl --location --request PATCH 'https://gateway.remote-sandbox.com/v1/employm
 }'
 ```
 
-# Understanding the JSON Schema structure
+## Understanding the JSON Schema structure
 
 ### Looking up the benefits schema
 
@@ -84,13 +82,13 @@ It's possible to find the schema for a benefit by checking for the JSON schema o
 
 This `benefits` field comes with extra information that you can use to enhance the UI of the field in your Form. Let’s take as an example **Canada.**
 
-By the end, you’ll be able to transform your UI Form using [json-schema-form](https://www.notion.so/json-schema-form-Usage-at-Remote-4f390236948b4b2e8b7350ebcd488ca6?pvs=21)…
+By the end, you’ll be able to transform your UI Form using [json-schema-form](https://www.notion.so/json-schema-form-Usage-at-Remote-4f390236948b4b2e8b7350ebcd488ca6?pvs=21)
 
-…from this (native) example
+from this (native) example
 
 ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/3e4757df-5168-4ddf-843a-4ce3b4b2b4e2/Untitled.png)
 
-…into this (enhanced) example
+into this (enhanced) example
 
 ![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/8fb862d6-5337-4396-afc7-77bc19655364/Untitled.png)
 
@@ -98,14 +96,9 @@ By the end, you’ll be able to transform your UI Form using [json-schema-form](
 
 To better help you understand the `benefits` structure, here’s a full JSON Schema example:
 
-* Dummy example JSON Schema (click to expand)
-    <aside>
-    🌐 **Benefits are dynamic** and can change often. All the JSON Schema examples are dummy responses and their values are not a match to reality. The structure is the important part.
-  <br/>
-    </aside>
-  <br/>
-  ```
-  ```
+Dummy example JSON Schema (click to expand)
+    
+🌐 **Benefits are dynamic** and can change often. All the JSON Schema examples are dummy responses and their values are not a match to reality. The structure is the important part.
 
 **Terminology**
 
@@ -267,10 +260,8 @@ These subgroups are documented under the Group `["x-jsf-presentation"].meta`. Ea
 
 ## Extending the UI Field (Frontend with `json-schema-form`)
 
-<aside>
 🚧 ⚠️ You must have at least version **0.4.0-beta.0** of `json-schema-form`
-Related: [[json-schema-form] Usage at Remote](https://www.notion.so/json-schema-form-Usage-at-Remote-4f390236948b4b2e8b7350ebcd488ca6?pvs=21)
+Related: [`json-schema-form` Usage at Remote](https://www.notion.so/json-schema-form-Usage-at-Remote-4f390236948b4b2e8b7350ebcd488ca6?pvs=21)
 
-</aside>
 
 The following demo uses React with Formik. Check [the codesandbox](https://codesandbox.io/s/json-schema-form-getting-started-z3sls?file=/src/App.js) and look for the component `FancyBenefitComponent` and how it is integrated into `createHeadlessForm()`.
