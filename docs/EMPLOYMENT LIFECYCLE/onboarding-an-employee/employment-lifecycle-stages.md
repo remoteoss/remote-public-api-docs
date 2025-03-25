@@ -496,9 +496,7 @@ A few important points to keep in mind while using this endpoint:
 >
 > In a sandbox environment, you can call the [Update employment](https://developer.remote.com/reference/patch_update_employment-3#/) endpoint that allows you to edit the employment status of an employee.
 
-### Update employment to automatically invite employee
-
-You can also use this endpoint to automatically send an invitation to the created employee by submitting the following details:
+For example, here's how you can use this endpoint to add contract and pricing details to the employment. For this call, you need to provide:
 
 * `employment_id`: This is the `id` returned when you created the employment.
 * `contract_details`: This field contains employment contract information, which varies by country. To obtain the necessary fields for a specific country, you can query the [show form schema](https://developer.remote.com/reference/get_show_form_country#/) endpoint, passing both `country_code` and `contract_details` as path parameters.
@@ -539,8 +537,6 @@ Here's what an example request will look like:
     }
 }'
 ```
-
-Once `contract_details` and `pricing_plan_details` are submitted, Remote will automatically send an invite to that employee.
 
 ## Invite employee
 
