@@ -1,7 +1,7 @@
 ---
 title: Pass KYB Checks
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   robots: index
 ---
