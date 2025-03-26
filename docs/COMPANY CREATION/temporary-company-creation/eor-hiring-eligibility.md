@@ -24,7 +24,31 @@ The following schema outlines three categories of signals related to EOR (Employ
 * ### Red Level Signals
   Indicate that the checks have failed, and no further steps can be taken to remediate the situation.
 
-<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share" title="iframe" provider="embed.figma.com" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share" typeOfEmbed="iframe" height="450px" width="100%" iframe="true" />
+<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=1-2&embed-host=share" typeOfEmbed="iframe" height="450px" width="100%" iframe="true" />
+
+### Pass KYB checks in sandbox
+
+The Pass KYB feature allows you to bypass KYB (Know Your Business) and credit risk checks for a company without requiring the intervention of a Remote admin.
+
+> :information_source: This endpoint is only available for testing in the **sandbox environment**. If used in production, it will return a `404 Not Found` response.
+
+To use the [pass KYB](https://developer.remote.com/reference/post_bypass_eligibility_checks_company#/) endpoint, you need to have:
+
+1. **Client credentials for sandbox**: This is the recommended approach. For this flow, you will need to [create a company](https://developer.remote.com/docs/creating-a-company#/) in sandbox using [client credentials](https://developer.remote.com/docs/client-credentials-flow-for-partners#/).
+2. **Company and its refresh token**: If you already have a company created in sandbox, you can use its refresh token to bypass verification.
+
+To get API access token, follow [these steps](https://developer.remote.com/docs/authorization-for-customers#/create-your-access-token). This will create a token starting with `ra_test` which implies that it can only be used in sandbox.
+
+To bypass KYB and credit risk checks, call the [Pass KYB](https://developer.remote.com/reference/post_bypass_eligibility_checks_company#/) endpoint in sandbox by providing the `company_id` and a valid access token to authenticate the request.
+
+```json
+curl --request POST \
+     --url https://gateway.remote-sandbox.com/v1/sandbox/companies/5bdc2cb9-6bda-4cf7-bc6e-0b122791e52a/bypass-eligibility-checks \
+     --header 'accept: application/json' \
+     --header 'authorization: Bearer ra_test_30c8a4ac9f4840558a8df4b76cc5f828_b2f5eaa2109b49dab0ed8768a33fc1122'
+```
+
+On success, you will get a `"status": "ok"` response which indicates the required checks have been bypassed.
 
 ## Event Descriptions
 
@@ -44,10 +68,10 @@ The diagram below visually represents possible scenarios. Circles represent user
 
 In this case, the company is created and successfully verified. Since no additional action is needed, the employer is able to proceed with employee onboarding.
 
-<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share" title="iframe" provider="embed.figma.com" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share" typeOfEmbed="iframe" height="300px" width="100%" iframe="true" />
+<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-25&embed-host=share" typeOfEmbed="iframe" height="300px" width="100%" iframe="true" />
 
 ### Scenario: Additional Steps Required
 
 In this case, the company needs to make a deposit to proceed with onboarding. Additionally, the company must provide documents to verify its status. Once the employer provides the necessary information, creates the employment, and submits proof of payment, onboarding can proceed after the payment is validated.
 
-<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share" title="iframe" provider="embed.figma.com" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share" typeOfEmbed="iframe" height="400px" width="100%" iframe="true" />
+<Embed url="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share" href="https://embed.figma.com/board/SWrGLXIRE7vol6456yHunD/EOR-Hiring-Eligibility?node-id=74-216&embed-host=share" typeOfEmbed="iframe" height="400px" width="100%" iframe="true" />
