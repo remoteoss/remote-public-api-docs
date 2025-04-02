@@ -1,0 +1,11 @@
+- get_show_company_schema-1
+- get_show_company-1
+- patch_update_company-2-1
+- patch_update_company-1
+- get_index_company-1
+- post_create_company-1
+- companyeor_hiringverification_completed-1
+- companyactivated-1
+- companyeor_hiringadditional_information_required-1
+- companyarchived-1
+- companyeor_hiringreserve_payment_requested-1
