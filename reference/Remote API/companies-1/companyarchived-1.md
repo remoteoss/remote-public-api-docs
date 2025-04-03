@@ -1,9 +1,0 @@
----
-title: company.archived
-excerpt: This event is triggered when a company is archived.
-api:
-  file: test.json
-  operationId: company.archived
-  webhook: true
-hidden: false
----
