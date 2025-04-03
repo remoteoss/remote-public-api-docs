@@ -45,3 +45,7 @@ metadata:
 next:
   description: ''
 ---
+Use [this](https://developer.remote.com/docs/creating-a-company#/) guide to learn how to:
+
+Request authorization from companies that you would like to manage on their behalf.\
+Create your first company and obtain a company-scoped access token at the same time.
