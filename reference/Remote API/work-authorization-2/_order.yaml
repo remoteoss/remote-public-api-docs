@@ -1,0 +1,10 @@
+- get_show_work_authorization_request-2
+- patch_update_work_authorization_request-2-2
+- patch_update_work_authorization_request-3
+- get_index_work_authorization_request-2
+- work_authorizationapproved_by_manager-1
+- work_authorizationcancelled-1
+- work_authorizationdeclined_by_remote-1
+- work_authorizationdeclined_by_manager-1
+- work_authorizationrequested-1
+- work_authorizationapproved_by_remote-1
