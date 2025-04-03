@@ -1,0 +1,6 @@
+- get_details_sso_configuration-3
+- get_show_sso_configuration-3
+- post_create_sso_configuration-3
+- sso_configurationupdated-2
+- sso_configurationdisabled-2
+- sso_configurationenabled-2
