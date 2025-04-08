@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-The List Payroll Calendar endpoint allows you to retrieve all payroll calendars associated with your organization for a specific cycle (month/year). This guide walks you through how to use this endpoint.
+The List Payroll Calendar API allows you to retrieve payroll calendars associated with your organization for a specific cycle (month/year) or all EOR payroll calendars. This guide walks you through how to use these endpoints.
 
 ## Prerequisites
 
