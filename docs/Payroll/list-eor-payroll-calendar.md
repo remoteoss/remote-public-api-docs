@@ -5,7 +5,7 @@ hidden: true
 metadata:
   robots: index
 ---
-## List EOR payroll calendars
+## Overview
 
 The [List EOR Payroll Calendar](https://developer.remote.com/reference/get_index_eor_payroll_calendar#/) endpoint allows partners to retrieve generic payroll schedule information for countries where Remote is the Employer of Record (EOR), regardless of whether the employer has employees onboarded in those regions.
 
@@ -66,4 +66,4 @@ To get the list of all active EOR payroll calendars, you need to request for an 
 }
 ```
 
-##
+In this response, you have country information, region information, payroll cycle frequency, and the payroll cycle schedule in detail.
