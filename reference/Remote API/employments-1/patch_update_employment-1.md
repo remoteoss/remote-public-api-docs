@@ -10,7 +10,7 @@ excerpt: >
 
 
   **For `active` employments:** You can update the manager (`manager_id` field),
-  emergency_contact_details and address_details.
+  emergency_contact_details, address_details and work_email.
 
 
   After onboarding, only a limited set of employment data will be available for
