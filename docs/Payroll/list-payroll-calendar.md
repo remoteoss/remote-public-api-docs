@@ -20,18 +20,16 @@ Before you make the endpoint call, you will need:
 * **Authentication**: An [OAuth2 token](https://developer.remote.com/docs/authorization-for-customers) for authentication.
 * **Environment setup**: Either use the production URL `https://gateway.remote.com` or Remote sandbox `https://gateway.remote-sandbox.com`. We recommend using sandbox before querying live data.
 
-## Understanding the Endpoint
+## List company payroll calendars
 
-This endpoint retrieves payroll calendar information for a specific cycle. This cycle determines the time period (e.g. November 2024) for which payroll calendars will be listed.
+The [List Company Payroll Calendar](https://developer.remote.com/reference/get_index_payroll_calendar#/) endpoint retrieves payroll calendar information for a specific cycle. This cycle determines the time period (e.g. November 2024) for which payroll calendars will be listed.
 
-List Payroll Calendar has two scopes:
+This endpoint has two scopes:
 
 * `https://gateway.remote.com/employment.manage` that lets you create, read, update, and delete employments.
 * `https://gateway.remote.com/employment.read` that only allows reading the employment data.
 
 To better understand this endpoint, let's say you are managing payroll for your company and you need to review all payroll calendars for *November 2024* to ensure payroll events and schedules align with your processing deadlines. Here's how you will structure your endpoint call:
-
-### Request Structure
 
 The request structure for this endpoint looks like the following:
 
@@ -50,8 +48,6 @@ These are the required parameters to make a successful endpoint call. You can al
 ```text
 GET https://gateway.remote-sandbox.com/v1/payroll-calendars/2024-11?page=1&page_size=10
 ```
-
-### Response
 
 A successful request returns a `200 OK` status with the requested list of payroll calendars.
 
@@ -97,7 +93,68 @@ Here's what each parameter indicates:
 * `total_count`: the total number of records
 * `total_pages`: the total number of pages to go through
 
-### Troubleshooting
+## List EOR payroll calendars
+
+The [List EOR Payroll Calendar](https://developer.remote.com/reference/get_index_eor_payroll_calendar#/) endpoint allows partners to retrieve generic payroll schedule information for countries where Remote is the Employer of Record (EOR), regardless of whether the employer has employees onboarded in those regions.
+
+**Use case**: This endpoint is for you if you want to inform employers about payroll schedules about a region before they start onboarding employees there, enabling partners to offer proactive guidance and planning support to their users.
+
+> :information_source: This endpoint does not support the refresh token authorization flow.
+
+To get the list of all active EOR payroll calendars, you need to request for an access token through [client credentials authorization flow](https://developer.remote.com/docs/client-credentials-flow-for-partners#/). Once you have a token, call the [List EOR Payroll Calendar](https://developer.remote.com/reference/get_index_eor_payroll_calendar#/) endpoint to get a similar response:
+
+```json
+{
+  "current_page": 1,
+  "payroll_calendars": [
+    {
+      "country": {
+        "alpha_2_code": "PT",
+        "code": "PRT",
+        "country_subdivisions": [
+          {
+            "code": "PT-06",
+            "name": "Coimbra",
+            "subdivision_type": "District"
+          },
+          {
+            "code": "PT-11",
+            "name": "Lisboa",
+            "subdivision_type": "District"
+          }
+        ],
+        "name": "Portugal",
+        "region": "Europe",
+        "subregion": "Southern Europe",
+        "supported_json_schemas": [
+          "additional_documents",
+          "address_details",
+          "administrative_details",
+          "employment-basic-information",
+          "bank_account_details",
+          "contract_details",
+          "emergency_contact"
+        ]
+      },
+      "cycle_frequency": "monthly",
+      "cycles": [
+        {
+          "employee_inclusion_cutoff_date": "2021-01-20",
+          "end_date": "2021-01-31",
+          "input_cutoff_date": "2021-01-15",
+          "payment_date": "2021-01-25",
+          "start_date": "2021-01-01"
+        }
+      ],
+      "id": "8f7d9b2e-3a1c-4f5d-9e8b-7c6d5a4b3f2e"
+    }
+  ],
+  "total_count": 1,
+  "total_pages": 1
+}
+```
+
+## Troubleshooting
 
 * `401` Unauthorized: This error occurs when the API call has a missing or invalid OAuth2 token. To fix this, verify that you have a valid token and that it is included in the authorization header.
 * `404` Not Found: This error occurs if there are no payroll calendars found for the provided cycle. If you are sure this shouldn't be the case, double-check that you provided the correct cycle.
