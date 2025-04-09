@@ -2,7 +2,7 @@
 title: List Payroll Calendar
 excerpt: ''
 deprecated: false
-hidden: false
+hidden: true
 metadata:
   title: ''
   description: ''
