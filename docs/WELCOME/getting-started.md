@@ -1,5 +1,5 @@
 ---
-title: 'Getting Started with Remote '
+title: Getting Started with Remote
 excerpt: ''
 deprecated: false
 hidden: false
