@@ -2,3 +2,4 @@
 - get_show_billing_document
 - get_get_breakdown_billing_document
 - get_download_pdf_billing_document
+- billing_documentissued
