@@ -4,3 +4,8 @@
 - get_show_incentive
 - patch_update_incentive-2
 - patch_update_incentive
+- incentivecreated
+- incentivedeleted
+- incentivepaid
+- incentiveprocessing_started
+- incentiveupdated
