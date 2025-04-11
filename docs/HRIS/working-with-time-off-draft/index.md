@@ -137,18 +137,41 @@ This event is triggered whenever an employee changes the requested dates of the 
 
 > :information_source: Currently, it is not possible to cancel a time off request through the Remote API if its status is `taken`. However, the employee can cancel it using the [Remote Platform](https://support.remote.com/hc/en-us/articles/7070684194829-How-to-cancel-a-time-off-request).
 
-If an already `approved` time off request needs to be canceled, the [Cancel Time Off](ref:post_create_cancellation) endpoint is used. Simply update the `status` to `canceled` and provide a `cancel_reason`.
+There are two ways to cancel an already `approved` time off request that is not a public holiday:
+
+1. By the company admin using Remote API
+2. By the employee requesting cancellation through Remote portal
+
+### Time off request cancellation by company API
+
+A company admin can quickly cancel an already approved time off request through the [Cancel Time Off](ref:post_create_cancellation) endpoint. Simply update the `status` to `canceled` and provide a `cancel_reason`.
 
 ```
 --data '{
   "status": "cancelled",
-  "cancel_reason": "Not taking this leave anymore."
+  "cancel_reason": "Not eligible for this leave anymore."
 }'
 ```
 
-### timeoff.canceled webhook
+#### timeoff.canceled webhook
 
-This event is triggered when an employee changes the `status` of a time off request from `approved` to `canceled`.
+The [timeoff.canceled](https://developer.remote.com/reference/timeoffcanceled-1#/) event is triggered whenever an admin changes the `status` of a time off request from `approved` to `canceled`.
+
+### Time off cancellation requested by employee
+
+Employees can request for cancellation of an approved time off request [through the UI](https://support.remote.com/hc/en-us/articles/7070684194829-How-to-cancel-a-time-off-request). When an employee requests for cancellation, the status of their request changes from `approved` or `taken` to `cancel_requested`.
+
+#### timeoff\_cancellation.requested
+
+Every time an employee puts a time off cancellation request, the [timeoff\_cancellation.requested]() event is triggered, notifying the admin that action is required on their end.
+
+#### Approve time off cancellation request
+
+When a new time off cancellation request comes in from an employee, the company admins can use the [Approve time off cancellation request](https://developer.remote.com/reference/post_approve_cancellation_request#/) endpoint to approve the request. Once approved, the status of the request changes from `cancel_requested` to `canceled`. On this status change, the [timeoff.canceled](https://developer.remote.com/reference/timeoffcanceled-1#/) event is triggered.
+
+#### Decline time off cancellation request
+
+A company admin can also choose to decline an incoming time off cancellation request by using the [Decline time off cancellation request](https://developer.remote.com/reference/post_decline_cancellation_request#/) endpoint. Simply provide the `timeoff_id` and a `decline_reason`. Once successfully declined, status of the request reverts to `approved` or `taken`.
 
 ## timeoff.taken Webhook
 
