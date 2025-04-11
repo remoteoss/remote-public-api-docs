@@ -9,3 +9,12 @@
 - post_approve_cancellation_request
 - post_decline_cancellation_request
 - post_create_decline
+- timeoffapproved
+- timeoffcanceled
+- timeoffcancellation_requested
+- timeoffdate_changed
+- timeoffdeclined
+- timeoffrequested
+- timeoffstarted
+- timeofftaken
+- timeoffupdated
