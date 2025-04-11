@@ -1,3 +1,9 @@
 - get_index_offboarding
 - post_create_offboarding
 - get_show_offboarding
+- offboardingcompleted
+- offboardingdeleted
+- offboardingdone
+- offboardingreview_started
+- offboardingsubmitted
+- offboardingsubmitted_to_payroll
