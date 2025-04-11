@@ -1,0 +1,6 @@
+- work_authorizationapproved_by_manager
+- work_authorizationapproved_by_remote
+- work_authorizationcancelled
+- work_authorizationdeclined_by_manager
+- work_authorizationdeclined_by_remote
+- work_authorizationrequested
