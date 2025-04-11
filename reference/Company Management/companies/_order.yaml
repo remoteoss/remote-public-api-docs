@@ -4,3 +4,11 @@
 - get_show_company
 - patch_update_company-2
 - patch_update_company
+- companyactivated
+- companyarchived
+- companyeor_hiringadditional_information_required
+- companyeor_hiringreserve_payment_requested
+- companyeor_hiringverification_completed
+- companymanager_created
+- companymanager_deleted
+- companymanager_updated
