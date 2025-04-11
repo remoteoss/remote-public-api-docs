@@ -3,3 +3,6 @@
 - get_show_offboarding
 - patch_update_offboarding-2
 - patch_update_offboarding
+- get_index_offboarding-1
+- post_create_offboarding-1
+- get_show_offboarding-1
