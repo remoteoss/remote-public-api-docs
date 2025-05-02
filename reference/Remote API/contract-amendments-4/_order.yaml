@@ -1,0 +1,5 @@
+- get_index_contract_amendment-3
+- post_create_contract_amendment-3
+- get_show_contract_amendment-3
+- post_automatable_contract_amendment-3
+- get_show_contract_amendment_schema-3
