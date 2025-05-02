@@ -1,4 +1,0 @@
----
-title: Payslips
-hidden: false
----
