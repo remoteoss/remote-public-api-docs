@@ -1,0 +1,4 @@
+---
+title: Resignation
+hidden: false
+---
