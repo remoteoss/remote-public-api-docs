@@ -1,5 +1,5 @@
 ---
-title: Getting Started with Remote
+title: Getting Started
 excerpt: ''
 deprecated: false
 hidden: false
