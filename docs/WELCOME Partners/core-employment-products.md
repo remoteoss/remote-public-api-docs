@@ -63,9 +63,250 @@ Remote's HRIS integrations connect external HR systems with Remote, enabling aut
 
 ## Product Comparison
 
-<br />
+<Table align={["left","left","left","left","left"]}>
+  <thead>
+    <tr>
+      <th>
+        Feature
+      </th>
 
-| Feature | EOR | Global Payroll | Contractor Management |    |
-| :------ | :-- | :------------- | :-------------------- | :- |
-|         |     |                |                       |    |
-|         |     |                |                       |    |
+      <th>
+        EOR
+      </th>
+
+      <th>
+        Global Payroll
+      </th>
+
+      <th>
+        Contractor Management
+      </th>
+
+      <th>
+        HRIS
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td>
+        Legal employer
+      </td>
+
+      <td>
+        Remote
+      </td>
+
+      <td>
+        Customer
+      </td>
+
+      <td>
+        Neither
+      </td>
+
+      <td>
+        N/A
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Local legal entity required
+      </td>
+
+      <td>
+        :x:
+      </td>
+
+      <td>
+        :white_check_mark:
+      </td>
+
+      <td>
+        :x:
+      </td>
+
+      <td>
+        :x:
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Who manages HR and compliance
+      </td>
+
+      <td>
+        Remote
+      </td>
+
+      <td>
+        Customer
+      </td>
+
+      <td>
+        Customer
+      </td>
+
+      <td>
+        Shared
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Who manages payroll
+      </td>
+
+      <td>
+        Remote
+      </td>
+
+      <td>
+        Remote
+      </td>
+
+      <td>
+        Remote (for contract payouts)
+      </td>
+
+      <td>
+        N/A
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Worker type
+      </td>
+
+      <td>
+        Full-time employees
+      </td>
+
+      <td>
+        Full-time employees
+      </td>
+
+      <td>
+        Contractors/freelancers
+      </td>
+
+      <td>
+        N/A
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Contract ownership
+      </td>
+
+      <td>
+        Remote
+      </td>
+
+      <td>
+        Customer
+      </td>
+
+      <td>
+        Customer (via Remote templates)
+      </td>
+
+      <td>
+        N/A
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Misclassification risk coverage
+      </td>
+
+      <td>
+        :white_check_mark:
+      </td>
+
+      <td>
+        :x:
+      </td>
+
+      <td>
+        :white_check_mark: (Plus plan)
+      </td>
+
+      <td>
+        :x:
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Time off tracking
+      </td>
+
+      <td>
+        :white_check_mark:
+      </td>
+
+      <td>
+        :white_check_mark:
+      </td>
+
+      <td>
+        :x:
+      </td>
+
+      <td>
+        :white_check_mark: (via sync)
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Data sync with external systems
+      </td>
+
+      <td>
+        :x:
+      </td>
+
+      <td>
+        :x:
+      </td>
+
+      <td>
+        :x:
+      </td>
+
+      <td>
+        :white_check_mark:
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        Best for companies that..
+      </td>
+
+      <td>
+        Don't have a local entity but want to hire globally
+      </td>
+
+      <td>
+        Have local entities but want to outsource payroll
+      </td>
+
+      <td>
+        Hire international contractors directly
+      </td>
+
+      <td>
+        Use other HR systems but want to connect them to Remote
+      </td>
+    </tr>
+  </tbody>
+</Table>
