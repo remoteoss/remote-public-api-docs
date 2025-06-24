@@ -106,3 +106,7 @@ Security is critical in all partner integrations. Remote enforces strict standar
   * Include identifying headers or JWT claims
   * Log all API activity
   * Use explicit consent mechanisms where possible
+
+***
+
+If you're unsure which flow to use or need help with your setup, contact your Remote integration partner or refer to the \[guides] for further details.
