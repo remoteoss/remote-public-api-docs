@@ -77,3 +77,32 @@ Access tokens are scoped to control the level of access to Remote APIs. Partners
 > * Scopes are assigned during the token exchange process.
 > * Use the minimum necessary scopes to reduce risks.
 > * Do not attempt to access data for companies or employees not linked to your integration.
+
+## Credential Provisioning
+
+Partners can obtain sandbox and production credentials through Remote. The provisioning process ensures the security and compliance of all integrations.
+
+1. Request access via the Remote Developer Portal or through a manual onboarding process.
+2. Complete a lead form with your integration details.
+3. Accept the integration terms and conditions, after which Remote will conduct an internal review.
+4. Once approved, credentials are provisioned.
+
+## Partner vs Customer authentication
+
+| Feature           | Partner authentication                   | Customer authentication             |
+| :---------------- | :--------------------------------------- | :---------------------------------- |
+| Credential origin | Issued by Remote during onboarding       | Created by customer in Remote UI    |
+| Access scope      | Multiple managed companies               | One company                         |
+| Permissions       | Can create and manage companies          | Limited to company-specific actions |
+| Consent mechanism | Often requires OAuth from company admins | Managed directly by customer        |
+
+## Security and auditing best practices
+
+Security is critical in all partner integrations. Remote enforces strict standards for authentication and recommends best practices to keep systems secure at all times.
+
+* Always store credentials in a secure backend environment. Never expose secrets in frontend, mobile, or borwser apps.
+* Use access scopes to limit over-privileged tokens.
+* When impersonating users (via assertion flow or embedded credentials):
+  * Include identifying headers or JWT claims
+  * Log all API activity
+  * Use explicit consent mechanisms where possible
