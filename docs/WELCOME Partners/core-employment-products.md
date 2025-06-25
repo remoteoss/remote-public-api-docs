@@ -20,6 +20,10 @@ With Remote's EOR, your customers can hire employees in countries where they don
 * Work permits (where needed)
 * Worker classification and IP protection
 
+### Remote's global coverage
+
+EOR services are available in 90+ countries, where Remote uses its own fully owned legal entities (not third parties) for compliance and service quality. For a complete list of supported countries, please visit the [Remote country explorer for EOR](https://remote.com/country-explorer).
+
 ## Global Payroll
 
 Remote's Global Payroll lets companies run compliant, centralized payroll across multiple companies while remaining the legal employer in each location. It is designed for businesses that already own legal entities but want to simplify how they manage payroll globally.
@@ -33,6 +37,10 @@ Remote serves as the local payroll processor while your customer retains full em
 * Country-specific payroll reports and banking files
 * Support from local payroll experts
 * Enterprise-grade compliance and data protection (SOC 1/2/3, ISO, GDPR, etc.)
+
+### Remote's global coverage
+
+Remote serves as the local payroll processor for clients with their own entities in countries like UK, US, Netherlands, Spain, Portugal, Mexico, Ireland, South Africa, etc. To get a detailed list of these countries, please visit the [Remote country explorer for Global Payroll](https://remote.com/country-explorer).
 
 ## Contractor Management
 
@@ -48,6 +56,10 @@ Remote's Contractor Management helps your customers onboard, manage, and pay int
 * Tax documentation and localized compliance support
 
 > :information_source: Transparent pricing starts at $29/month per active contractor, with an enhances plan (Contractor Management Plus) for $99/month offering additional protections. Learn more about pricing plans [here]().
+
+### Remote's global coverage
+
+Remote's Contractor Management is available in 170+ countries worldwide, enabling onboarding, management,
 
 ## HRIS
 
