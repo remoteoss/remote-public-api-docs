@@ -18,6 +18,13 @@ Magic links are unique, time-limited URLs that authenticate a user and take them
 
 Partners can use Magic Links to redirect to redirect users into Remote for tasks such as onboarding employees, or syncing data, eliminating the need for complex OAuth flows or deep API integrations. These links are single-use and expire shortly after creation to ensure security.
 
+## Prerequisites
+
+Partners need to ensure the following criteria is met before they can use magic links.
+
+* Every external user must have a matching user in Remote.
+* The company is created.
+
 ## Core Benefits
 
 * **Frictionless access**: Users don't need to remember passwords or create new accounts, reducing barriers to entry and support overhead.
@@ -40,7 +47,7 @@ Partners can use Magic Links to redirect to redirect users into Remote for tasks
 
 > :information_source: **Important**: A company must already be created in Remote and have received a `201` response before a magic link can be generated.
 
-To learn more about how Magic links work and can be generated, please refer to [this guide]().
+To learn more about how Magic links work and can be generated, please refer to [this guide](https://developer.remote.com/docs/magic-links-for-passwordless-login#/).
 
 ## Special considerations
 
@@ -80,4 +87,8 @@ Admins can use magic link to access Remote directly. The can also log in using t
 
 ### How do magic links work for EOR employees?
 
-Magic links for EOR employees
+Any EOR employee that has the `invited` or `active` state is eligible for magic links login. The magic links creation method and usage remain the same for an EOR employee.
+
+### How does magic link authentication work technically?
+
+It provides a temporary, tokenized login session. If no other session is active, the user is logged in directly. If another user is logged in, that session will end.
