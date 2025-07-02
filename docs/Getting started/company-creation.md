@@ -74,6 +74,8 @@ Companies in high-risk industries or with politically exposed persons (PEPs) may
 * **Signup source tracking**:
   * Remote tracks the signup source for all company accounts. This is used for attribution (e.g., referral, partner-generated), marketplace access and eligibility, and revenue and partner performance reporting.
 
+***
+
 ## Company creation via Partner API
 
 For embedded partners integrating directly with Remote's API, the company creation flow begins with an authenticated API call and hands off to Remote's onboarding interface.
