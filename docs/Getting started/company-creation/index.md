@@ -57,6 +57,67 @@ Companies in high-risk industries or with politically exposed persons (PEPs) may
 
 > Entities that do not pass fraud or credit risk evaluation cannot access full Remote services or onboard employees.
 
+### Know Your Business (KYB) checks
+
+**Purpose and timing**:
+
+* Ensures that business clients are genuine, authorized, not prohobited or sanctioned, and presents no fraud or money laundering risk.
+* These checks are mandatory in regulated sectors (finance, payroll payments, cross-border payments) but we strongly recommend going through these as it is best practice for any business partnership involving money movement or sensitive data.
+* KYB is triggered when a business first attempts to engage in payments (such as hiring contractors, running payroll), or in some workflows when the first employee/contractor is invited.
+
+**What is verified in these checks**:
+
+* **Business identity**: Company name, registration number, address, articles of incorporation, registry extracts, etc.
+* **Legal representatives**: Identity and authority of those acting on behalf of the company.
+* **Ultimate Beneficial Owners (UBOs)**: Individuals with significant ownership or control (often >25%).
+* **Tax IDs and bank details**: VAT, EIN, NIF, and company bank account information.
+* **Business activity**: Screening to ensure the sector is permitted.
+* **sanctions and watchlists**: Company and personnel are screened against global lists for sanctions, PEPs, and adverse media.
+* **Website/domain validation**: Used to validate that the business has a legitimate, operational presence.
+* **Proof of address**: Recent utility bill, bank statement, or insurance document to check provided address is legitimate. The documents needed to verify address must usually be less than 90 days old.
+* **Authority validation**: Ensures that the account administrator has legal authority on behalf of the company. Sometimes Power of Attorney is required as well.
+
+**Process flow and statuses**:
+
+* KYB initiation is usually automates, with initial information taken from the registration flow.
+* Submissions are reviewed by compliance analysts.
+* Statuses include:
+  * "Not Started"
+  * "Ready": uploaded docs are ready for review
+  * "In Progress": analyst is reviewing the documents
+  * "Pass": approved
+  * "Fail": company failed verification or became unresponsive
+* Requests for additional documentation are sent by dashboard/email, and unresponsive customers may fail the process.
+* Some payment providers perform separate KYB reviews in parallel for certain products. In this cases, both Remote and provider KYB checks must be passed before company activation.
+
+**Advanced/enhanced due diligence**:
+
+* Escalated if high risk factors are present, e.g., PEPs, complex ownership, high dollar volume, and suspicious activity.
+* May require full source-of-funds audit, multi-layer UBO tracing, or notarized documents.
+* Ongoing periodic review for active accounts can occur with update triggers for material changes, transactions over a threshold, or new red flags are noticed.
+
+### Know Your Customer (KYC) checks
+
+**Purpose and timing**:
+
+* Identifies and verifies users—employees, contractors, or company admins tied to business accounts.
+* Required before onboarding anyone as an employee or contractor (especially for payment-enabled functions).
+
+**What is verified**:
+
+* **Personal identity**: Legal name, date/place of birth, nationality, ID document (passport, ID card, driver's license).
+* **Selfie/liveness check**: Usually through a third-party tool for biometric matching against ID.
+* **Proof of address**: Utility bill or bank statement, depending on risk/country.
+* **Sanctions/adverse media screening**: Checked against global criminal, sanctions, and PEP lists.
+* **Special requirements**: For some high-risk or sanctioned countries, more documentation is needed, and KYC may be manually verified.
+
+**Process and statuses**:
+
+* Initiated via invite email or via platform for contractors and employees.
+* Workflow is usually automated, but manual compliance review is triggered for mismatches, failed liveness, or documents from higher-risk places.
+* The KYV team is responsible for handling exceptions, redos, and escalations.
+* Contractors/employees cannot be hired or paid until KYC is passed.
+
 ## Testing and sandbox
 
 ...
