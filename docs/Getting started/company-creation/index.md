@@ -118,6 +118,13 @@ Companies in high-risk industries or with politically exposed persons (PEPs) may
 * The KYV team is responsible for handling exceptions, redos, and escalations.
 * Contractors/employees cannot be hired or paid until KYC is passed.
 
+### Operational insights
+
+* KY/KYC are legal requirements for RegTech, global payroll, and payments. Even when not strictly mandated, they are a commercial best practice for fraud and risk management.
+* If KYB or KYC fails, the account cannot proceed. This means that for companies, they can't hire or pay anyone, and employees/contractors cannot be onboarded.
+* Both company and individual identities are periodically screened and reviewed against updated lists.
+* Most requests for information are delivered through the dashboard, with reminders and notifications. Delays in document uploads or unclear answered slow down verification and account activation.
+
 ## Testing and sandbox
 
 ...
