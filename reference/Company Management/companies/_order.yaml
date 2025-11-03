@@ -12,3 +12,6 @@
 - companymanager_created
 - companymanager_deleted
 - companymanager_updated
+- companyeor_hiringno_reserve_payment_requested
+- companyeor_hiringreferred
+- companypartner_offboarded
