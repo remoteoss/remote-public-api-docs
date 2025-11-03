@@ -13,11 +13,17 @@ excerpt: >+
 
   - employment_basic_information 
 
+  - contractor_basic_information 
+
+  - contractor_contract_details 
+
   - billing_address_details 
 
   - contract_details 
 
   - emergency_contact 
+
+  - emergency_contact_details 
 
   - employment_document_details 
 
