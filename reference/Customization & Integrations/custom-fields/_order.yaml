@@ -3,3 +3,5 @@
 - patch_update_employment_custom_field_value
 - get_index_employment_custom_field_value
 - custom_fieldvalue_updated
+- get_index_employment_custom_field-1
+- post_create_employment_custom_field-1
