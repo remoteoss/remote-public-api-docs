@@ -5,5 +5,6 @@ excerpt: |
 api:
   file: .privopenapieorreadmeopenapi_testing.json
   operationId: get_index_data_sync
+deprecated: true
 hidden: false
 ---

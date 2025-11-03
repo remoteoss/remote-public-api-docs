@@ -16,5 +16,6 @@ excerpt: >
 api:
   file: .privopenapieorreadmeopenapi_testing.json
   operationId: post_create_data_sync
+deprecated: true
 hidden: false
 ---
