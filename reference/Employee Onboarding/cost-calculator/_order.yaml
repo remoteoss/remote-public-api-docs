@@ -3,3 +3,8 @@
 - post_create_estimation_pdf
 - get_show_region_field
 - post_create_estimation_csv
+- get_index_country-1
+- post_create_estimation-1
+- post_create_estimation_csv-1
+- post_create_estimation_pdf-1
+- get_show_region_field-1
