@@ -1,0 +1,9 @@
+---
+title: travel_letter.requested
+excerpt: This event is triggered when a travel letter authorization is requested
+api:
+  file: openapi_contracts_legal.json
+  operationId: travel_letter.requested
+  webhook: true
+hidden: false
+---
