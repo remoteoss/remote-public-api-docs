@@ -1,3 +1,6 @@
 - post_create_contract_document
 - post_sign_contract_document
 - get_show_contract_document
+- post_create_contract_document-1
+- post_sign_contract_document-1
+- get_show_contract_document-1
