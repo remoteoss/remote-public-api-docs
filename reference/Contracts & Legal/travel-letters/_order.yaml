@@ -7,3 +7,12 @@
 - travel_letterdeclined_by_manager
 - travel_letterdeclined_by_remote
 - travel_letterrequested
+- get_index_travel_letter_request-1
+- get_show_travel_letter_request-1
+- patch_update_travel_letter_request-2-1
+- patch_update_travel_letter_request-1
+- travel_letterapproved_by_manager-1
+- travel_letterapproved_by_remote-1
+- travel_letterdeclined_by_manager-1
+- travel_letterdeclined_by_remote-1
+- travel_letterrequested-1
