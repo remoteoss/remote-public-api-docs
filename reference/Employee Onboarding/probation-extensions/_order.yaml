@@ -3,3 +3,8 @@
 - employmentprobation_period_extensioncancelled
 - employmentprobation_period_extensioncompleted
 - employmentprobation_period_extensionsubmitted
+- post_create_probation_extension-1
+- get_show_probation_extension-1
+- employmentprobation_period_extensioncancelled-1
+- employmentprobation_period_extensioncompleted-1
+- employmentprobation_period_extensionsubmitted-1

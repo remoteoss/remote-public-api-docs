@@ -2,3 +2,7 @@
 - post_decline_identity_verification
 - post_verify_identity_verification
 - identity_verificationverification_required
+- get_get_identity_verification_data_identity_verification-1
+- post_decline_identity_verification-1
+- post_verify_identity_verification-1
+- identity_verificationverification_required-1
