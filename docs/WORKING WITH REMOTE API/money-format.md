@@ -18,9 +18,9 @@ In summary, all monetary values that Remote handles have two fraction decimals, 
 
 # Format
 
-A monetary value is an `integer`, which means it does not accept decimals. For that reason, we store monetary values as units that include the two fraction decimals. This format is the same across the API. 
+A monetary value is an `integer`, which means it does not accept decimals. For that reason, we store monetary values as units that include the two fraction decimals. This format is the same across the API.
 
-Here are a few examples of input value (what users perceive) vs the API value:
+Here are a few examples of input value (what users perceive) vs the actual API value:
 
 | Input value | API value |
 | ----------- | --------- |
@@ -32,7 +32,7 @@ Here are a few examples of input value (what users perceive) vs the API value:
 
 ## Currency
 
-In some endpoints, you’ll be asked to also specify the currency code. Unless said otherwise, the currency code follows the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217) with *three-letter code*. For example, `"EUR"`, `"USD"`, `"GBP"`, etc. 
+In some endpoints, you’ll be asked to also specify the currency code. Unless said otherwise, the currency code follows the [ISO 4217 standard](https://en.wikipedia.org/wiki/ISO_4217) with _three-letter code_. For example, `"EUR"`, `"USD"`, `"GBP"`, etc.
 
 ## JSON Schemas
 
@@ -53,7 +53,7 @@ When working with JSON Schemas, fields asking for a monetary value are identifie
 }
 ```
 
-> :warning: When you submit a monetary value, it MUST contain the cents. If you send 5000, it means 50.00€ (fifty euros), not *five thousand* euros — Remember to always multiply by 100!
+> :warning: When you submit a monetary value, it MUST contain the cents. If you send 5000, it means 50.00€ (fifty euros), not _five thousand_ euros — Remember to always multiply by 100!
 
 ```json
 {
@@ -84,9 +84,9 @@ Some fields may come with validations. The example below says the minimum annual
 }
 ```
 
-Additionally, the field includes the keyword `x-jsf-errorMessage` which contains a friendly error message. 
+Additionally, the field includes the keyword `x-jsf-errorMessage` which contains a friendly error message.
 
-> :information_source: Note that this keyword is not native in JSON Schema. It’s used by [`json-schema-form`](https://github.com/remoteoss/json-schema-form) library to show the error message when necessary. 
+> :information_source: Note that this keyword is not native in JSON Schema. It’s used by [`json-schema-form`](https://github.com/remoteoss/json-schema-form) library to show the error message when necessary.
 
 Check the [JSF Playground](https://json-schema-form.vercel.app/?path=/docs/playground--playground) to see it in action.
 
@@ -96,7 +96,7 @@ JSF playground using the JSON Schema example previously mentioned.
 
 ### Identifying monetary fields
 
-A monetary field can easily be identified by checking its `inputType: "money"`. 
+A monetary field can easily be identified by checking its `inputType: "money"`.
 
 If you use [`json-schema-form`](https://github.com/remoteoss/json-schema-form), you can access it in the returned `fields`.
 
