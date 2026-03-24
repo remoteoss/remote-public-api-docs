@@ -20,7 +20,7 @@ In summary, all monetary values that Remote handles have two fraction decimals, 
 
 A monetary value is an `integer`, which means it does not accept decimals. For that reason, we store monetary values as units that include the two fraction decimals. This format is the same across the API.
 
-Here are a few examples of input value (what users perceive) vs the actual API value:
+Here are a few examples of input value (what users perceive) vs the API value:
 
 | Input value | API value |
 | ----------- | --------- |
